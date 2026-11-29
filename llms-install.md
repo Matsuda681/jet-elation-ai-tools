@@ -1,0 +1,42 @@
+# Install Jet Elation AI Tools in Cline
+
+This is a hosted remote MCP server. Add it to Cline as a remote MCP server:
+
+```json
+{
+  "mcpServers": {
+    "jet-elation-ai-tools": {
+      "type": "http",
+      "url": "https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor"
+    }
+  }
+}
+```
+
+On first connection, complete Apify OAuth. No API key is required for OAuth clients.
+
+## Tools
+
+- `jet_elation--unified-3d-pbr-asset-search` — 3D models, PBR textures, HDRIs, CC0 license flags, direct download URLs
+- `jet_elation--multichain-token-safety-auditor` — EVM/Solana honeypot, rug-pull, mint authority, LP lock, holder concentration
+- `jet_elation--unified-svg-icons-and-brand-logos` — raw SVG, recolored SVG, React TSX, data URIs, license signals
+- `jet_elation--global-hazard-supply-chain-radar` — earthquakes, floods, cyclones, wildfires near factories, ports, suppliers
+- `jet_elation--startup-brand-domain-registry-auditor` — domain, npm, PyPI, GitHub, GitLab, Bluesky availability
+
+## Example prompts
+
+```text
+Find a CC0 wooden chair 3D model with a direct glTF URL and commercial-use license.
+
+Check this EVM token for honeypot and rug-pull risk: 0x... Return the 0-100 score and critical flags.
+
+Get the Stripe logo as a React TSX component in the official brand color, plus the raw SVG and license.
+
+Which earthquakes, floods, or cyclones are within 300 km of Tokyo Port and 150 km of Rotterdam today?
+
+Check whether "veloxpulse" is available as a .com/.io domain, npm package, PyPI package, GitHub org, and Bluesky handle.
+```
+
+## Pricing
+
+Pay-per-event. Current prices: 3D asset $0.005/record, token $0.01/token, SVG $0.003/icon, hazard $0.01/record, startup name $0.02/candidate. See each Actor page for current pricing.
