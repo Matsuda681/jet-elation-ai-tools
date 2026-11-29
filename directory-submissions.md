@@ -29,6 +29,8 @@ Last checked: 2026-11-29.
 
 The Official MCP Registry is the canonical source. If the entry is active there, aggregators can pull it. Glama already did. PulseMCP and mcp.so may lag or require manual submission.
 
+Run `.\check-distribution.ps1` to check these automatically.
+
 ---
 
 ## Listing copy

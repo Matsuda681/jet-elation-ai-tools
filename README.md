@@ -74,7 +74,7 @@ Published on the Official MCP Registry as [`io.github.Matsuda681/jet-elation-ai-
 
 This repository contains the manifest in `server.json`. If the repository owner changes, update the `name` and `repository` fields before publishing a new version.
 
-See `directory-submissions.md` for the full submission checklist.
+See `directory-submissions.md` for the full submission checklist. Run `.\check-distribution.ps1` to check the Official MCP Registry, Glama, PulseMCP, mcp.so, and the five Apify Actors.
 
 ## Pricing
 
