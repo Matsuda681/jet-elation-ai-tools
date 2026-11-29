@@ -1,0 +1,51 @@
+# GitHub MCP Registry nomination
+
+GitHub's MCP Registry is curated. After publishing to the Official MCP Registry, GitHub asks authors to email **partnerships@github.com** and request inclusion. There is no self-serve form.
+
+Send this from the email address associated with the GitHub account.
+
+---
+
+**To:** partnerships@github.com
+
+**Subject:** MCP Registry nomination: Jet Elation AI Tools (io.github.Matsuda681/jet-elation-ai-tools)
+
+**Body:**
+
+```text
+Hi GitHub MCP Registry team,
+
+I would like to nominate my remote MCP server for the GitHub MCP Registry and the VS Code @mcp gallery.
+
+Name: Jet Elation AI Tools
+Registry name: io.github.Matsuda681/jet-elation-ai-tools
+Registry entry: https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.Matsuda681/jet-elation-ai-tools
+Repository: https://github.com/Matsuda681/jet-elation-ai-tools
+Endpoint: https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor
+Transport: Streamable HTTP
+Authentication: OAuth via Apify
+
+Description: Five Apify Actors for 3D assets, token safety, SVG icons, supply-chain risk, and startup names. The server exposes 3D asset search across Poly Haven, ambientCG, and Sketchfab; EVM/Solana token safety checks; SVG icon and brand-logo search; supply-chain hazard alerts; and startup name/domain availability checks.
+
+The server is published in the Official MCP Registry and answers MCP initialize/tools/list. The repository includes README.md, server.json, plugin.json, mcp.json, an MIT license, and setup examples for Claude, Cursor, VS Code, and Cline.
+
+Thank you,
+Matsuda681
+```
+
+---
+
+## What to include if GitHub asks for more
+
+- Official Registry search URL
+- Public GitHub repository URL
+- Endpoint URL and transport
+- Authentication method
+- Short description (under 100 characters)
+- A test account or OAuth notes, if requested
+
+## Status
+
+- [ ] Email sent
+- [ ] GitHub MCP Registry listing confirmed
+- [ ] VS Code `@mcp` gallery verified
