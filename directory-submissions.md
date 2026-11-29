@@ -14,6 +14,23 @@ The museum-art Actor is private and is not included until it is published.
 
 ---
 
+## Where to check pickup
+
+Last checked: 2026-11-29.
+
+| Destination | Where to look | Status |
+|---|---|---|
+| **Official MCP Registry** | https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.Matsuda681/jet-elation-ai-tools | ✅ active, v1.0.0 |
+| **Glama** | https://glama.ai/mcp/connectors/io.github.Matsuda681/jet-elation-ai-tools | ✅ auto-listed as MCP Connector (untested) |
+| **PulseMCP** | https://www.pulsemcp.com/servers?search=jet-elation-ai-tools | ⏳ not listed yet; submissions paused, registry pickup may take time |
+| **mcp.so** | https://mcp.so/servers?q=jet-elation-ai-tools | ⏳ not listed yet; manual submission required |
+| **Apify MCP** | https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor | ✅ actors live and callable |
+| **Smithery** | https://smithery.ai | closed (MCP proxy shut down 2026-10-31) |
+
+The Official MCP Registry is the canonical source. If the entry is active there, aggregators can pull it. Glama already did. PulseMCP and mcp.so may lag or require manual submission.
+
+---
+
 ## Listing copy
 
 **Name**
