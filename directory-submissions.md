@@ -25,11 +25,26 @@ Last checked: 2026-11-29.
 | **PulseMCP** | https://www.pulsemcp.com/servers?search=jet-elation-ai-tools | ⏳ not listed yet; submissions paused, registry pickup may take time |
 | **mcp.so** | https://mcp.so/servers?q=jet-elation-ai-tools | ⏳ not listed; paid-only $39; account deletion requested |
 | **Apify MCP** | https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor | ✅ actors live and callable |
+| **mcpservers.org** | https://mcpservers.org/ | ✅ free submission sent 2026-11-29; review within 2 weeks |
+| **mcp.directory** | https://mcp.directory/ | ✅ free submission sent 2026-11-29; review within 24 hours |
+| **MCP Market** | https://mcpmarket.com/ | ⏳ free queue not available on the form; $29 paid option only; skipped |
+| **Cursor Directory** | https://cursor.directory/plugins/new | ⏳ free; GitHub OAuth authorization pending |
+| **Cline** | https://github.com/cline/mcp-marketplace | ⏳ free; requires logo + Cline installation test |
+| **GitHub MCP Registry** | https://github.com/mcp | ⏳ free but curated; not immediate |
 | **Smithery** | https://smithery.ai | closed (MCP proxy shut down 2026-10-31) |
 
 The Official MCP Registry is the canonical source. If the entry is active there, aggregators can pull it. Glama already did. PulseMCP and mcp.so may lag or require manual submission.
 
 Run `.\check-distribution.ps1` to check these automatically.
+
+### Free submissions executed (2026-11-29)
+
+- **mcpservers.org** — free submission sent. Category: Development. Remote URL and OAuth scheme included. Confirmation: “送信完了”. Review within 2 weeks.
+- **mcp.directory** — free submission sent for `https://github.com/Matsuda681/jet-elation-ai-tools`. Confirmation: “Server Submitted!”. Review within 24 hours.
+- **MCP Market** — skipped. The form only offers the $29 paid listing; no free queue is exposed.
+- **Cursor Directory** — free, but GitHub OAuth authorization is pending. The repo now includes `.mcp.json`.
+- **Cline** — not submitted. Requires a 400×400 logo and a Cline installation test.
+- **GitHub MCP Registry** — not submitted. Curated onboarding; not immediate.
 
 ---
 
