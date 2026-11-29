@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Matsuda681/jet-elation-ai-tools",
+  "title": "Jet Elation AI Tools",
+  "description": "Apify tools for 3D assets, token safety, SVG icons, supply-chain risk, and startup names.",
+  "repository": {
+    "url": "https://github.com/Matsuda681/jet-elation-ai-tools",
+    "source": "github"
+  },
+  "websiteUrl": "https://apify.com/jet_elation",
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor"
+    }
+  ]
+}

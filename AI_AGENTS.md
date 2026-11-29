@@ -1,0 +1,212 @@
+# Jet Elation AI Tools for AI Agents
+
+Five Apify Actors, one MCP connection. Give Claude, Cursor, VS Code, Cline, or your own agent access to:
+
+- **3D asset search** across Poly Haven, ambientCG, and Sketchfab
+- **Token safety** checks for EVM and Solana tokens
+- **SVG icon and brand logo** search across Iconify, SVGL, and Simple Icons
+- **Supply-chain hazard** proximity alerts from USGS, NASA EONET, and GDACS
+- **Startup name** availability across domains, npm, PyPI, GitHub, and more
+
+All five use limited permissions and return structured JSON for agents.
+
+---
+
+## One connection, five tools
+
+```json
+{
+  "mcpServers": {
+    "jet-elation-ai-tools": {
+      "type": "http",
+      "url": "https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor"
+    }
+  }
+}
+```
+
+The first connection opens Apify OAuth. No API token belongs in the config.
+
+Clients that use a Bearer token instead of OAuth can add:
+
+```json
+{
+  "headers": {
+    "Authorization": "Bearer YOUR_APIFY_TOKEN"
+  }
+}
+```
+
+> The museum-art Actor (`cc0-public-domain-museum-art-hub`) is currently private. It is not included in the public combined URL. Once published, append `,jet_elation/cc0-public-domain-museum-art-hub` to the `tools` list.
+
+The server also loads the run/storage tools needed to read results: `get-actor-run`, `get-dataset-items`, `get-key-value-store-record`, and `abort-actor-run`.
+
+---
+
+## Tools
+
+| MCP tool | Use it for | Example prompt | Pricing |
+|---|---|---|---|
+| `jet_elation--unified-3d-pbr-asset-search` | 3D models, PBR textures, HDRIs, CC0/commercial license flags, direct download URLs | “Find a CC0 wooden chair 3D model with a direct glTF URL and commercial-use license. Return the top 3 with thumbnails and licenses.” | $0.005 per asset record |
+| `jet_elation--multichain-token-safety-auditor` | EVM and Solana honeypot, rug-pull, mint/freeze authority, LP lock, holder concentration, liquidity risk | “Check this EVM token for honeypot and rug-pull risk: 0x… Return the 0–100 score and critical flags.” | $0.01 per token |
+| `jet_elation--unified-svg-icons-and-brand-logos` | Raw SVG, recolored SVG, React TSX, data URIs, SPDX license signals | “Get the Stripe logo as a React TSX component in the official brand color, plus the raw SVG and license.” | $0.003 per icon |
+| `jet_elation--global-hazard-supply-chain-radar` | Earthquakes, floods, cyclones, wildfires, volcanoes, droughts, landslides near factories, ports, and suppliers | “Which earthquakes, floods, or cyclones are within 300 km of Tokyo Port and 150 km of Rotterdam today? Return only orange/red alerts.” | $0.01 per hazard record |
+| `jet_elation--startup-brand-domain-registry-auditor` | Domain availability via RDAP/DNS, npm, PyPI, crates.io, RubyGems, Docker Hub, GitHub, GitLab, Bluesky | “Check whether ‘veloxpulse’ is available as a .com/.io domain, npm package, PyPI package, GitHub org, and Bluesky handle. Return the Brand Readiness Score.” | $0.02 per candidate |
+
+Pricing is pay-per-event. Always fetch the current price from the Actor's `.md` page before the first paid run of a session.
+
+---
+
+## Example agent workflows
+
+### 1. 3D asset retrieval for Blender, Unity, or Unreal
+
+```text
+Find a CC0 wooden chair 3D model with a direct glTF download URL.
+Prefer Poly Haven. Return the top 3 with thumbnails, license, and polygon count if available.
+```
+
+The agent calls `jet_elation--unified-3d-pbr-asset-search` with:
+
+```json
+{
+  "query": "wooden chair",
+  "assetType": "models",
+  "cc0Only": true,
+  "maxResults": 5
+}
+```
+
+Then it reads `downloads[].url` from the selected record.
+
+### 2. Token safety before a trade
+
+```text
+Before I swap, check this token for honeypot, mint authority, LP lock,
+top-10 holder concentration, and buy/sell tax. Give me the score and red flags.
+```
+
+### 3. React icon generation
+
+```text
+Get the Stripe logo as a React TSX component using the official brand color.
+Include the raw SVG, license, and trademark notice.
+```
+
+### 4. Supply-chain risk check
+
+```text
+Which earthquakes, floods, or cyclones are within 300 km of Tokyo Port
+and 150 km of our Rotterdam DC in the last 7 days?
+Return only orange/red alerts, nearest first.
+```
+
+### 5. Startup name availability
+
+```text
+Check whether "veloxpulse" is available as a .com/.io domain, npm package,
+PyPI package, GitHub org, and Bluesky handle. Return the Brand Readiness Score
+and the exact evidence for each check.
+```
+
+---
+
+## Client setup
+
+### Claude Desktop / Claude Code
+
+Add the combined config from “One connection, five tools” to the MCP configuration. On first connection, complete the Apify OAuth flow.
+
+### Cursor
+
+Create or edit `.cursor/mcp.json` and add the same `mcpServers` entry.
+
+### VS Code
+
+Recent VS Code versions use a `servers` key instead of `mcpServers`:
+
+```json
+{
+  "servers": {
+    "jet-elation-ai-tools": {
+      "type": "http",
+      "url": "https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor"
+    }
+  }
+}
+```
+
+For client-specific instructions, use the official configurator at [mcp.apify.com](https://mcp.apify.com).
+
+### Local stdio
+
+For clients that cannot use a remote MCP server:
+
+```json
+{
+  "mcpServers": {
+    "jet-elation-ai-tools": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@apify/actors-mcp-server@latest",
+        "--tools",
+        "jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor"
+      ],
+      "env": {
+        "APIFY_TOKEN": "YOUR_APIFY_TOKEN"
+      }
+    }
+  }
+}
+```
+
+---
+
+## Cost and safety
+
+- Every Actor is **pay-per-event**. The agent should state the pricing model and a cost estimate before the first paid run of a session.
+- Limit work with the Actor's own input (`maxResults`, `maxItems`, `candidateNames`, etc.). Those fields control how much work is done.
+- Limit the bill with `maxTotalChargeUsd` in `callOptions` when using `call-actor`, or as a query parameter on the REST run endpoints. It is not an Actor input field.
+- All five public Actors use **limited permissions**. None requires a browser, proxy, or API key for its upstream data sources.
+- Token safety output is **not financial advice** and is not a formal smart-contract audit.
+- Museum art records are CC0, but always verify the source page before commercial use.
+
+---
+
+## Discovery
+
+Agents can also find the Actors through the Apify MCP `search-actors` tool. Useful search terms:
+
+- `polyhaven`, `ambientcg`, `sketchfab`, `3d model`, `hdri`, `pbr texture`
+- `token safety`, `honeypot`, `rug pull`, `solana token`
+- `svg icon`, `brand logo`, `iconify`, `simple icons`
+- `supply chain risk`, `earthquake`, `flood`, `natural disaster`
+- `startup name`, `domain availability`, `brand name checker`
+
+Actor markdown pages:
+
+- https://apify.com/jet_elation/unified-3d-pbr-asset-search.md
+- https://apify.com/jet_elation/multichain-token-safety-auditor.md
+- https://apify.com/jet_elation/unified-svg-icons-and-brand-logos.md
+- https://apify.com/jet_elation/global-hazard-supply-chain-radar.md
+- https://apify.com/jet_elation/startup-brand-domain-registry-auditor.md
+
+Directory and registry status:
+
+- **Official MCP Registry:** manifest template in `server.json`; publish with `mcp-publisher`.
+- **mcp.so:** submit the remote server URL at https://mcp.so/submit
+- **Glama:** add the server at https://glama.ai/mcp/servers
+- **PulseMCP:** submissions are temporarily paused; use the Official MCP Registry.
+- **Smithery:** its MCP proxy/managed identity shut down on 2026-10-31; skip it.
+
+See `directory-submissions.md` for prepared submission copy.
+
+---
+
+## Files
+
+- `jet-elation-ai-tools.json` — combined MCP config
+- `server.json` — Official MCP Registry manifest template
+- `directory-submissions.md` — submission copy and checklist
+- `launch-kit.md` — X/LinkedIn/Reddit copy, tutorial outline, and demo script
