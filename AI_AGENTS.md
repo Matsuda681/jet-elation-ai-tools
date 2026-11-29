@@ -194,7 +194,7 @@ Actor markdown pages:
 
 Directory and registry status:
 
-- **Official MCP Registry:** manifest template in `server.json`; publish with `mcp-publisher`.
+- **Official MCP Registry:** [published](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.Matsuda681/jet-elation-ai-tools)
 - **mcp.so:** submit the remote server URL at https://mcp.so/submit
 - **Glama:** add the server at https://glama.ai/mcp/servers
 - **PulseMCP:** submissions are temporarily paused; use the Official MCP Registry.

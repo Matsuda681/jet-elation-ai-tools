@@ -108,6 +108,8 @@ Startup: https://apify.com/jet_elation/startup-brand-domain-registry-auditor.md
 
 ## 1. Official MCP Registry (primary)
 
+**Status: ✅ Published** as `io.github.Matsuda681/jet-elation-ai-tools` version 1.0.0.
+
 The Official MCP Registry is the best first step. PulseMCP and other aggregators pick it up automatically.
 
 1. Create a public GitHub repository, for example `jet-elation-ai-tools`.
@@ -226,6 +228,7 @@ startup name, domain availability, brand name checker
 
 ## Pre-submission checklist
 
+- [x] Published to the Official MCP Registry as `io.github.Matsuda681/jet-elation-ai-tools`.
 - [ ] All five public Actors are reachable through the combined MCP URL.
 - [ ] OAuth connection works in at least one client (Claude Desktop, Cursor, or VS Code).
 - [ ] Each Actor page has the new title and SEO description.

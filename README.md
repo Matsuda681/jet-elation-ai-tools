@@ -70,7 +70,9 @@ Check whether "veloxpulse" is available as a .com/.io domain, npm package, PyPI 
 
 ## Registry
 
-This repository contains the Official MCP Registry manifest in `server.json` for `io.github.Matsuda681/jet-elation-ai-tools`. If the repository owner changes, update the `name` and `repository` fields before publishing.
+Published on the Official MCP Registry as [`io.github.Matsuda681/jet-elation-ai-tools`](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.Matsuda681/jet-elation-ai-tools).
+
+This repository contains the manifest in `server.json`. If the repository owner changes, update the `name` and `repository` fields before publishing a new version.
 
 See `directory-submissions.md` for the full submission checklist.
 
