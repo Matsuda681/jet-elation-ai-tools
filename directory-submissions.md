@@ -32,7 +32,7 @@ Last checked: 2026-11-29.
 | **Cline** | https://github.com/cline/mcp-marketplace | ⏳ free; requires logo + Cline installation test |
 | **GitHub MCP Registry** | https://github.com/mcp | ⏳ free but curated; not immediate |
 | **Awesome Remote MCP Servers** | https://github.com/punkpeye/awesome-remote-mcp-servers/pull/6420 | ✅ PR #6420 created; CI check passed; pending review |
-| **LobeHub** | https://lobehub.com/mcp | ⏳ login required; device code expired twice; no account created |
+| **LobeHub** | https://lobehub.com/mcp | ✅ published 2026-11-29 as `matsuda681-jet-elation-ai-tools@0.23.0`; enrichment processing |
 | **Smithery** | https://smithery.ai | closed (MCP proxy shut down 2026-10-31) |
 
 The Official MCP Registry is the canonical source. If the entry is active there, aggregators can pull it. Glama already did. PulseMCP and mcp.so may lag or require manual submission.
@@ -46,7 +46,7 @@ Run `.\check-distribution.ps1` to check these automatically.
 - **MCP Market** — skipped. The form only offers the $29 paid listing; no free queue is exposed.
 - **Cursor Directory** — free plugin submitted at https://cursor.directory/plugins/jet-elation-ai-tools. It is hidden until the security scan finishes.
 - **Awesome Remote MCP Servers** — PR #6420 opened with the Glama connector badge. The `check-submission` CI passed. Pending maintainer review.
-- **LobeHub** — free, but login was attempted twice and the device code expired before authorization. No LobeHub account was created.
+- **LobeHub** — published as `matsuda681-jet-elation-ai-tools@0.23.0`. Status is `not_validated` while repository enrichment runs; the public page appears after validation.
 - **Cline** — not submitted. Requires a 400×400 logo and a Cline installation test.
 - **GitHub MCP Registry** — not submitted. Curated onboarding; not immediate.
 
