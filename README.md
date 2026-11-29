@@ -78,7 +78,7 @@ See `directory-submissions.md` for the full submission checklist. Run `.\check-d
 
 ## Revenue check
 
-Run `.\check-revenue.ps1` to summarize charged events and revenue from recent Actor runs. The authoritative views are:
+Run `.\check-revenue.ps1` to summarize charged events and revenue from recent Actor runs. It also breaks revenue down by run origin: `MCP` (Apify MCP server), `APIFY_AI` (Apify AI), `API`, `CLI`, and others. The authoritative views are:
 
 - **Revenue, costs, profit, users:** https://console.apify.com/actors/insights/analytics
 - **Payout invoices and billing details:** https://console.apify.com/actors/insights/payouts

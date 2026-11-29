@@ -35,6 +35,8 @@ foreach ($id in $actorNames.Keys) {
     }
 }
 
+$originStats = @{}
+
 Write-Host 'Fetching recent Actor runs...' -ForegroundColor Cyan
 $uri = 'https://api.apify.com/v2/actor-runs?desc=1&limit=1000'
 $response = Invoke-RestMethod -Uri $uri -Headers @{ Authorization = "Bearer $Token" }
@@ -69,6 +71,26 @@ foreach ($run in $runs) {
     if ($runRevenue -gt 0) {
         $s.RevenueUsd += $runRevenue
     }
+
+    $origin = if ($run.meta -and $run.meta.origin) { [string]$run.meta.origin } else { 'UNKNOWN' }
+    if (-not $originStats.ContainsKey($origin)) {
+        $originStats[$origin] = [pscustomobject]@{
+            Origin        = $origin
+            Runs          = 0
+            ChargedRuns   = 0
+            ChargedEvents = 0
+            RevenueUsd    = 0.0
+        }
+    }
+    $o = $originStats[$origin]
+    $o.Runs += 1
+    if ($chargedCount -gt 0) {
+        $o.ChargedRuns += 1
+        $o.ChargedEvents += $chargedCount
+    }
+    if ($runRevenue -gt 0) {
+        $o.RevenueUsd += $runRevenue
+    }
 }
 
 Write-Host ''
@@ -87,6 +109,17 @@ Write-Host ("Total charged events: {0}" -f $totalCharged)
 Write-Host ("Total revenue in these runs: `${0:N4}" -f $totalRevenue) -ForegroundColor Green
 
 Write-Host ''
+Write-Host 'Revenue by run origin' -ForegroundColor Cyan
+$originStats.Values |
+    Sort-Object RevenueUsd -Descending |
+    Select-Object Origin,
+        Runs,
+        ChargedRuns,
+        ChargedEvents,
+        @{ Name = 'RevenueUsd'; Expression = { [math]::Round($_.RevenueUsd, 4) } } |
+    Format-Table -AutoSize
+
+Write-Host ''
 Write-Host 'Where to see the authoritative numbers' -ForegroundColor Cyan
 Write-Host '  Analytics (revenue, costs, profit, users):'
 Write-Host '    https://console.apify.com/actors/insights/analytics'
@@ -97,6 +130,9 @@ Write-Host '    https://console.apify.com/view/runs/<run-id>'
 
 Write-Host ''
 Write-Host 'Notes' -ForegroundColor Cyan
+Write-Host '  - MCP = runs started through the Apify MCP server (Claude, Cursor, etc.).'
+Write-Host '  - APIFY_AI = runs started through Apify AI.'
+Write-Host '  - API includes agents using the REST/JS/Python API; not every API run is an AI agent.'
 Write-Host '  - eventUsage is omitted for runs started by the Actor owner, so your own tests do not show as revenue.'
 Write-Host '  - Only paid-plan external users count toward profit.'
 Write-Host '  - Profit = 0.8 * revenue - platform costs.'
