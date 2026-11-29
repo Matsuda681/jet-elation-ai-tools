@@ -1,0 +1,3726 @@
+{
+  "author": "Matsuda681",
+  "authorUrl": "https://github.com/Matsuda681",
+  "cloudEndpoint": "https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor",
+  "description": "Five Apify Actors for 3D assets, token safety, SVG icons, supply-chain risk, and startup names.",
+  "homepage": "https://github.com/Matsuda681/jet-elation-ai-tools",
+  "icon": "https://raw.githubusercontent.com/Matsuda681/jet-elation-ai-tools/main/logo.png",
+  "identifier": "matsuda681-jet-elation-ai-tools",
+  "name": "Jet Elation AI Tools",
+  "prompts": [],
+  "resources": [
+    {
+      "name": "dataset-items",
+      "uriTemplate": "https://api.apify.com/v2/datasets/{datasetId}/items{?limit,offset,clean,fields,format}",
+      "description": "Items of a dataset, read via resources/read (the server injects the Apify token). Page with limit/offset; format defaults to JSON — responses inline up to 256 KB, larger ones return a download URL."
+    },
+    {
+      "name": "key-value-store-record",
+      "uriTemplate": "https://api.apify.com/v2/key-value-stores/{storeId}/records/{recordKey}",
+      "description": "A single record, returned whole in its stored Content-Type via resources/read. Not pageable — a record over 256 KB returns a download URL instead."
+    },
+    {
+      "name": "key-value-store-keys",
+      "uriTemplate": "https://api.apify.com/v2/key-value-stores/{storeId}/keys{?limit,exclusiveStartKey}",
+      "description": "Keys of a key-value store. Page with limit/exclusiveStartKey (not offset).",
+      "mimeType": "application/json"
+    },
+    {
+      "name": "actor-run",
+      "uriTemplate": "https://api.apify.com/v2/actor-runs/{runId}",
+      "description": "Metadata of an Actor run: status, storage IDs, usage.",
+      "mimeType": "application/json"
+    },
+    {
+      "name": "actor-run-log",
+      "uriTemplate": "https://api.apify.com/v2/logs/{runId}",
+      "description": "Log of an Actor run. Inlines up to 256 KB, larger returns a download URL.",
+      "mimeType": "text/plain"
+    }
+  ],
+  "tools": [
+    {
+      "name": "jet_elation--unified-3d-pbr-asset-search",
+      "title": "jet_elation/unified-3d-pbr-asset-search",
+      "description": "This tool calls the Actor \"jet_elation/unified-3d-pbr-asset-search\" and retrieves its output results.\nActor description: One request searches Poly Haven, ambientCG, and Sketchfab, then returns a normalized JSON schema with license signals, direct download URLs, and AI-agent-friendly metadata.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "title": "Search query",
+            "description": "**REQUIRED** What to search for across 3D models, PBR textures, and HDRIs (for example: 'wooden chair', 'mossy stone wall', 'forest HDRI'). Poly Haven results are filtered locally by this query; ambientCG and Sketchfab use their official search endpoints.\nExample values: \"wooden chair\"",
+            "type": "string",
+            "prefill": "wooden chair",
+            "examples": [
+              "wooden chair"
+            ]
+          },
+          "sources": {
+            "title": "Sources",
+            "description": "Choose one or more free public sources. Poly Haven and ambientCG provide CC0 assets with direct download links. Sketchfab provides search metadata only; its binary downloads require the official page or an OAuth token.\nExample values: [\"polyhaven\",\"ambientcg\",\"sketchfab\"]",
+            "type": "array",
+            "default": [
+              "polyhaven",
+              "ambientcg",
+              "sketchfab"
+            ],
+            "items": {
+              "type": "string",
+              "enum": [
+                "polyhaven",
+                "ambientcg",
+                "sketchfab"
+              ],
+              "enumTitles": [
+                "Poly Haven (CC0, direct downloads)",
+                "ambientCG (CC0, direct downloads)",
+                "Sketchfab (search metadata, OAuth needed for downloads)"
+              ]
+            },
+            "examples": [
+              "polyhaven",
+              "ambientcg",
+              "sketchfab"
+            ]
+          },
+          "assetType": {
+            "title": "Asset type",
+            "description": "Filter by asset kind. 'models' returns 3D models, 'textures' returns PBR materials/textures, 'hdris' returns environment maps, and 'all' searches every supported kind.\nExample values: \"all\"",
+            "type": "string",
+            "enum": [
+              "all",
+              "models",
+              "textures",
+              "hdris"
+            ],
+            "default": "all",
+            "examples": [
+              "all"
+            ]
+          },
+          "preferredResolution": {
+            "title": "Preferred resolution",
+            "description": "Preferred texture/HDRI/model resolution. If a source does not offer this exact resolution, the adapter falls back to the closest available resolution and reports the actual resolution for every download.\nExample values: \"1k\"",
+            "type": "string",
+            "enum": [
+              "1k",
+              "2k",
+              "4k"
+            ],
+            "default": "1k",
+            "examples": [
+              "1k"
+            ]
+          },
+          "commercialSafeOnly": {
+            "title": "Commercial-safe licenses only",
+            "description": "Keep only records that are safe for commercial use. Poly Haven and ambientCG are CC0. For Sketchfab, this restricts the upstream query to CC0, CC BY, and CC BY-SA and also verifies the returned license locally. Turn off to include non-commercial Sketchfab results with `commercialUseAllowed: false`.\nExample values: true",
+            "type": "boolean",
+            "default": true,
+            "examples": [
+              true
+            ]
+          },
+          "cc0Only": {
+            "title": "CC0 only",
+            "description": "Keep only CC0 records. This removes Sketchfab CC BY, CC BY-SA, and non-commercial results. Poly Haven and ambientCG assets are CC0. CC0 has no attribution requirement, but source attribution is still included in the output.",
+            "type": "boolean",
+            "default": false
+          },
+          "maxResults": {
+            "title": "Maximum results",
+            "description": "Maximum number of normalized asset records to write to the dataset, from 1 to 200. Sources are interleaved fairly so one API cannot fill the whole result set. Pay-per-event charging occurs only for records actually written.\nExample values: 20",
+            "type": "integer",
+            "default": 20,
+            "examples": [
+              20
+            ]
+          },
+          "useMockData": {
+            "title": "Use offline mock data",
+            "description": "Use cached API responses from `fixtures/mock_data.json` instead of making any network requests. Useful for offline demos, CI, and pay-per-event tests. License filtering, normalization, deduplication, dataset writes, and charging still run normally.",
+            "type": "boolean",
+            "default": false
+          },
+          "waitSecs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 45,
+            "default": 30,
+            "description": "Max seconds (0–45, default 30) to cap the wait for the Actor run to reach terminal state. For long-running Actors the response returns at the cap with the current run status; follow `nextStep` to poll via get-actor-run. Set to 0 to fire-and-forget."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "3D Asset Search: Poly Haven, ambientCG, Sketchfab",
+        "description": "Search Poly Haven, ambientCG, and Sketchfab in one call. Start with only `query`; every other field has an MCP-friendly default. Results are normalized into one JSON schema with license signals and direct download URLs where the source permits them.",
+        "additionalProperties": false,
+        "$id": "https://apify.com/mcp/jet_elation--unified-3d-pbr-asset-search/schema.json"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "runId": {
+            "type": "string",
+            "description": "Actor run ID"
+          },
+          "apifyConsoleUrl": {
+            "type": "string",
+            "description": "Personalized Apify Console link to the run; present only for Console sessions"
+          },
+          "actorId": {
+            "type": "string",
+            "description": "Stable Apify Actor ID from the run record"
+          },
+          "actorName": {
+            "type": "string",
+            "description": "\"username/actor-name\""
+          },
+          "status": {
+            "type": "string",
+            "description": "Run status: READY | RUNNING | TIMING-OUT | TIMED-OUT | ABORTING | ABORTED | SUCCEEDED | FAILED"
+          },
+          "statusMessage": {
+            "type": "string",
+            "description": "Pass-through from Apify run.statusMessage"
+          },
+          "exitCode": {
+            "type": "number",
+            "description": "Actor process exit code; populated for terminal states (especially FAILED)"
+          },
+          "startedAt": {
+            "type": "string",
+            "description": "ISO timestamp when the run started"
+          },
+          "finishedAt": {
+            "type": "string",
+            "description": "ISO timestamp when the run finished (terminal states only)"
+          },
+          "stats": {
+            "type": "object",
+            "description": "Run statistics",
+            "properties": {
+              "runTimeSecs": {
+                "type": "number"
+              },
+              "computeUnits": {
+                "type": "number"
+              },
+              "memMaxBytes": {
+                "type": "number"
+              }
+            }
+          },
+          "storages": {
+            "type": "object",
+            "description": "Dataset and key-value store metadata, keyed by alias. \"default\" is always the primary entry.",
+            "properties": {
+              "datasets": {
+                "type": "object",
+                "description": "Map of dataset alias → metadata. Key \"default\" is always the run's primary dataset.",
+                "properties": {
+                  "default": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "Dataset ID"
+                      },
+                      "apifyConsoleUrl": {
+                        "type": "string",
+                        "description": "Personalized Apify Console link to the dataset; present only for Console sessions"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "itemCount": {
+                        "type": "number"
+                      },
+                      "inflatedBytes": {
+                        "type": "number",
+                        "description": "Approximate uncompressed byte size of the dataset. Use with itemCount to pick limit/fields before fetching."
+                      },
+                      "fields": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Paths that work as a fields selection (e.g. [\"results\", \"metadata.url\"]); an array field appears by its top-level name."
+                      },
+                      "itemsSchema": {
+                        "type": "object",
+                        "description": "JSON Schema for rows in the dataset at `storages.datasets.default.id`: the field names and types the Actor declares. It describes the row shape and is not part of the response, which does not include the rows either. Its top-level field names work in the `fields` selection of `get-dataset-items`.",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "source": {
+                            "type": "string"
+                          },
+                          "sourceAssetId": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "assetType": {
+                            "type": "string"
+                          },
+                          "license": {
+                            "type": "string"
+                          },
+                          "commercialUseAllowed": {
+                            "type": "boolean"
+                          },
+                          "attributionRequired": {
+                            "type": "boolean"
+                          },
+                          "attributionText": {
+                            "type": "string"
+                          },
+                          "tags": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "thumbnailUrl": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "previewPageUrl": {
+                            "type": "string"
+                          },
+                          "directDownloadAvailable": {
+                            "type": "boolean"
+                          },
+                          "downloads": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "resolution": {
+                                  "type": "string"
+                                },
+                                "format": {
+                                  "type": "string"
+                                },
+                                "mapType": {
+                                  "type": "string"
+                                },
+                                "url": {
+                                  "type": "string"
+                                },
+                                "sizeBytes": {
+                                  "type": [
+                                    "integer",
+                                    "null"
+                                  ]
+                                },
+                                "variant": {
+                                  "type": "string"
+                                },
+                                "md5": {
+                                  "type": "string"
+                                },
+                                "include": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "metadata": {
+                            "type": "object",
+                            "properties": {
+                              "downloadCount": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ]
+                              },
+                              "faceCount": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ]
+                              },
+                              "vertexCount": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ]
+                              },
+                              "authors": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "isRigged": {
+                                "type": [
+                                  "boolean",
+                                  "null"
+                                ]
+                              },
+                              "animationCount": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ]
+                              },
+                              "licenseSlug": {
+                                "type": "string"
+                              },
+                              "licenseLabel": {
+                                "type": "string"
+                              },
+                              "downloadNote": {
+                                "type": "string"
+                              },
+                              "sourcePageUrl": {
+                                "type": "string"
+                              },
+                              "apiAttribution": {
+                                "type": "string"
+                              },
+                              "viewCount": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ]
+                              },
+                              "likeCount": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ]
+                  }
+                },
+                "required": [
+                  "default"
+                ],
+                "additionalProperties": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Dataset ID"
+                    },
+                    "apifyConsoleUrl": {
+                      "type": "string",
+                      "description": "Personalized Apify Console link to the dataset; present only for Console sessions"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "itemCount": {
+                      "type": "number"
+                    },
+                    "inflatedBytes": {
+                      "type": "number",
+                      "description": "Approximate uncompressed byte size of the dataset. Use with itemCount to pick limit/fields before fetching."
+                    },
+                    "fields": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Paths that work as a fields selection (e.g. [\"results\", \"metadata.url\"]); an array field appears by its top-level name."
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              },
+              "keyValueStores": {
+                "type": "object",
+                "description": "Map of key-value store alias → metadata. Key \"default\" is always the run's primary store.",
+                "properties": {
+                  "default": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "Key-value store ID"
+                      },
+                      "apifyConsoleUrl": {
+                        "type": "string",
+                        "description": "Personalized Apify Console link to the store; present only for Console sessions"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "keyCount": {
+                        "type": "number",
+                        "description": "Total number of keys (omitted when truncated)"
+                      },
+                      "keys": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Up to 50 key names"
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ]
+                  }
+                },
+                "required": [
+                  "default"
+                ],
+                "additionalProperties": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Key-value store ID"
+                    },
+                    "apifyConsoleUrl": {
+                      "type": "string",
+                      "description": "Personalized Apify Console link to the store; present only for Console sessions"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "keyCount": {
+                      "type": "number",
+                      "description": "Total number of keys (omitted when truncated)"
+                    },
+                    "keys": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Up to 50 key names"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              }
+            }
+          },
+          "tip": {
+            "type": "object",
+            "description": "Advisory guidance RAG Web Browser wrote to its key-value store under the reserved \"TIP\" key",
+            "properties": {
+              "message": {
+                "type": "string",
+                "description": "Truncated to 300 characters, with a trailing ellipsis if the Actor's message was longer"
+              },
+              "level": {
+                "type": "string",
+                "enum": [
+                  "info",
+                  "warning"
+                ],
+                "description": "Omitted when the Actor wrote an unrecognized level"
+              },
+              "recommendedActorId": {
+                "type": "string",
+                "description": "Apify Actor ID the tip recommends, when it names one"
+              },
+              "caveat": {
+                "type": "string",
+                "description": "Present when this session cannot run the Actor the tip recommends"
+              }
+            },
+            "required": [
+              "message"
+            ]
+          },
+          "summary": {
+            "type": "string",
+            "description": "Past-tense summary of the run state"
+          },
+          "nextStep": {
+            "type": "string",
+            "description": "One primary follow-up action with identifiers interpolated"
+          }
+        },
+        "required": [
+          "runId",
+          "actorId",
+          "status",
+          "storages",
+          "summary",
+          "nextStep"
+        ]
+      },
+      "annotations": {
+        "title": "jet_elation/unified-3d-pbr-asset-search",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "optional"
+      }
+    },
+    {
+      "name": "jet_elation--multichain-token-safety-auditor",
+      "title": "jet_elation/multichain-token-safety-auditor",
+      "description": "This tool calls the Actor \"jet_elation/multichain-token-safety-auditor\" and retrieves its output results.\nActor description: Audit EVM and Solana tokens in one call and get a deterministic 0-100 safety score. Combines DEX Screener liquidity, GoPlus honeypot and owner checks, and RugCheck mint/freeze authorities, holder concentration, and LP locks.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tokenAddresses": {
+            "title": "Token addresses",
+            "description": "**REQUIRED** EVM ERC-20 contract addresses (0x followed by 40 hex characters) or Solana SPL mint addresses (32-44 base58 characters). Invalid formats are skipped, written to the SUMMARY diagnostics, and never charged. Duplicate addresses are removed case-insensitively for EVM.\nExample values: [\"So11111111111111111111111111111111111111112\",\"0x532f27101965dd16442E59d40670FaF5eBB142E4\"]",
+            "type": "array",
+            "prefill": [
+              "So11111111111111111111111111111111111111112",
+              "0x532f27101965dd16442E59d40670FaF5eBB142E4"
+            ],
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "examples": [
+              "So11111111111111111111111111111111111111112",
+              "0x532f27101965dd16442E59d40670FaF5eBB142E4"
+            ]
+          },
+          "chainHint": {
+            "title": "Chain hint",
+            "description": "Use 'auto' to detect the chain from the address format and the deepest DEX Screener pair. Pin 'solana' or an EVM chain to restrict pair selection and skip unnecessary cross-chain lookups. A hint that does not match the address format rejects that address without charging.\nExample values: \"auto\"",
+            "type": "string",
+            "enum": [
+              "auto",
+              "solana",
+              "ethereum",
+              "base",
+              "bsc",
+              "arbitrum",
+              "polygon"
+            ],
+            "default": "auto",
+            "examples": [
+              "auto"
+            ]
+          },
+          "maxTokens": {
+            "title": "Maximum tokens to audit",
+            "description": "Maximum number of valid, unique token addresses to audit in this run, from 1 to 100. Additional valid addresses are reported as truncated and are not processed or charged.\nExample values: 20",
+            "type": "integer",
+            "default": 20,
+            "examples": [
+              20
+            ]
+          },
+          "useMockData": {
+            "title": "Use offline mock data",
+            "description": "Use bundled DEX Screener, GoPlus, and RugCheck fixtures instead of making network requests. Normalization, scoring, dataset writes, and pay-per-event charging still run. Useful for local development, CI, and MCP integration tests.",
+            "type": "boolean",
+            "default": false
+          },
+          "waitSecs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 45,
+            "default": 30,
+            "description": "Max seconds (0–45, default 30) to cap the wait for the Actor run to reach terminal state. For long-running Actors the response returns at the cap with the current run status; follow `nextStep` to poll via get-actor-run. Set to 0 to fire-and-forget."
+          }
+        },
+        "required": [
+          "tokenAddresses"
+        ],
+        "title": "Token Safety Checker: Honeypot & Rug Pull",
+        "description": "Audit EVM ERC-20 and Solana SPL tokens in one call. Paste addresses, optionally pin a chain, and receive one normalized record per valid token with a 0-100 safety score, risk level, critical flags, warnings, and source statuses. No API keys, browser, proxy, or RPC endpoint are required.",
+        "additionalProperties": false,
+        "$id": "https://apify.com/mcp/jet_elation--multichain-token-safety-auditor/schema.json"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "runId": {
+            "type": "string",
+            "description": "Actor run ID"
+          },
+          "apifyConsoleUrl": {
+            "type": "string",
+            "description": "Personalized Apify Console link to the run; present only for Console sessions"
+          },
+          "actorId": {
+            "type": "string",
+            "description": "Stable Apify Actor ID from the run record"
+          },
+          "actorName": {
+            "type": "string",
+            "description": "\"username/actor-name\""
+          },
+          "status": {
+            "type": "string",
+            "description": "Run status: READY | RUNNING | TIMING-OUT | TIMED-OUT | ABORTING | ABORTED | SUCCEEDED | FAILED"
+          },
+          "statusMessage": {
+            "type": "string",
+            "description": "Pass-through from Apify run.statusMessage"
+          },
+          "exitCode": {
+            "type": "number",
+            "description": "Actor process exit code; populated for terminal states (especially FAILED)"
+          },
+          "startedAt": {
+            "type": "string",
+            "description": "ISO timestamp when the run started"
+          },
+          "finishedAt": {
+            "type": "string",
+            "description": "ISO timestamp when the run finished (terminal states only)"
+          },
+          "stats": {
+            "type": "object",
+            "description": "Run statistics",
+            "properties": {
+              "runTimeSecs": {
+                "type": "number"
+              },
+              "computeUnits": {
+                "type": "number"
+              },
+              "memMaxBytes": {
+                "type": "number"
+              }
+            }
+          },
+          "storages": {
+            "type": "object",
+            "description": "Dataset and key-value store metadata, keyed by alias. \"default\" is always the primary entry.",
+            "properties": {
+              "datasets": {
+                "type": "object",
+                "description": "Map of dataset alias → metadata. Key \"default\" is always the run's primary dataset.",
+                "properties": {
+                  "default": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "Dataset ID"
+                      },
+                      "apifyConsoleUrl": {
+                        "type": "string",
+                        "description": "Personalized Apify Console link to the dataset; present only for Console sessions"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "itemCount": {
+                        "type": "number"
+                      },
+                      "inflatedBytes": {
+                        "type": "number",
+                        "description": "Approximate uncompressed byte size of the dataset. Use with itemCount to pick limit/fields before fetching."
+                      },
+                      "fields": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Paths that work as a fields selection (e.g. [\"results\", \"metadata.url\"]); an array field appears by its top-level name."
+                      },
+                      "itemsSchema": {
+                        "type": "object",
+                        "description": "JSON Schema for rows in the dataset at `storages.datasets.default.id`: the field names and types the Actor declares. It describes the row shape and is not part of the response, which does not include the rows either. Its top-level field names work in the `fields` selection of `get-dataset-items`.",
+                        "properties": {
+                          "inputAddress": {
+                            "type": "string"
+                          },
+                          "detectedChain": {
+                            "type": "string"
+                          },
+                          "symbol": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "name": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "priceUsd": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "liquidityUsd": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "marketCapUsd": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "volume24hUsd": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "fdvUsd": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "pairAgeHours": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "pairAddress": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "dexId": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "pairUrl": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "holderCount": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "socialsPresent": {
+                            "type": "boolean"
+                          },
+                          "safetyScore": {
+                            "type": "integer"
+                          },
+                          "riskLevel": {
+                            "type": "string"
+                          },
+                          "criticalFlags": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "warnings": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "securityDetails": {
+                            "type": "object",
+                            "properties": {
+                              "mintable": {
+                                "type": [
+                                  "boolean",
+                                  "null"
+                                ]
+                              },
+                              "freezable": {
+                                "type": [
+                                  "boolean",
+                                  "null"
+                                ]
+                              },
+                              "honeypot": {
+                                "type": [
+                                  "boolean",
+                                  "null"
+                                ]
+                              },
+                              "buyTaxPct": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "sellTaxPct": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "openSource": {
+                                "type": [
+                                  "boolean",
+                                  "null"
+                                ]
+                              },
+                              "top10HoldersPct": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "lpLockedPct": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              }
+                            }
+                          },
+                          "scoreBreakdown": {
+                            "type": "object",
+                            "properties": {
+                              "startingScore": {
+                                "type": "integer"
+                              },
+                              "totalDeductions": {
+                                "type": "number"
+                              },
+                              "scoreBeforeCaps": {
+                                "type": "integer"
+                              },
+                              "capsApplied": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "finalScore": {
+                                "type": "integer"
+                              },
+                              "riskLevel": {
+                                "type": "string"
+                              },
+                              "deductions": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "code": {
+                                      "type": "string"
+                                    },
+                                    "points": {
+                                      "type": "number"
+                                    },
+                                    "message": {
+                                      "type": "string"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "sourceStatuses": {
+                            "type": "object",
+                            "properties": {
+                              "dexscreener": {
+                                "type": "string"
+                              },
+                              "goplus": {
+                                "type": "string"
+                              },
+                              "rugcheck": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "dataQuality": {
+                            "type": "string"
+                          },
+                          "rugcheckScore": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "rugcheckScoreNormalised": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "rugcheckRiskCount": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "auditedAt": {
+                            "type": "string"
+                          },
+                          "disclaimer": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ]
+                  }
+                },
+                "required": [
+                  "default"
+                ],
+                "additionalProperties": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Dataset ID"
+                    },
+                    "apifyConsoleUrl": {
+                      "type": "string",
+                      "description": "Personalized Apify Console link to the dataset; present only for Console sessions"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "itemCount": {
+                      "type": "number"
+                    },
+                    "inflatedBytes": {
+                      "type": "number",
+                      "description": "Approximate uncompressed byte size of the dataset. Use with itemCount to pick limit/fields before fetching."
+                    },
+                    "fields": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Paths that work as a fields selection (e.g. [\"results\", \"metadata.url\"]); an array field appears by its top-level name."
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              },
+              "keyValueStores": {
+                "type": "object",
+                "description": "Map of key-value store alias → metadata. Key \"default\" is always the run's primary store.",
+                "properties": {
+                  "default": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "Key-value store ID"
+                      },
+                      "apifyConsoleUrl": {
+                        "type": "string",
+                        "description": "Personalized Apify Console link to the store; present only for Console sessions"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "keyCount": {
+                        "type": "number",
+                        "description": "Total number of keys (omitted when truncated)"
+                      },
+                      "keys": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Up to 50 key names"
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ]
+                  }
+                },
+                "required": [
+                  "default"
+                ],
+                "additionalProperties": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Key-value store ID"
+                    },
+                    "apifyConsoleUrl": {
+                      "type": "string",
+                      "description": "Personalized Apify Console link to the store; present only for Console sessions"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "keyCount": {
+                      "type": "number",
+                      "description": "Total number of keys (omitted when truncated)"
+                    },
+                    "keys": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Up to 50 key names"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              }
+            }
+          },
+          "tip": {
+            "type": "object",
+            "description": "Advisory guidance RAG Web Browser wrote to its key-value store under the reserved \"TIP\" key",
+            "properties": {
+              "message": {
+                "type": "string",
+                "description": "Truncated to 300 characters, with a trailing ellipsis if the Actor's message was longer"
+              },
+              "level": {
+                "type": "string",
+                "enum": [
+                  "info",
+                  "warning"
+                ],
+                "description": "Omitted when the Actor wrote an unrecognized level"
+              },
+              "recommendedActorId": {
+                "type": "string",
+                "description": "Apify Actor ID the tip recommends, when it names one"
+              },
+              "caveat": {
+                "type": "string",
+                "description": "Present when this session cannot run the Actor the tip recommends"
+              }
+            },
+            "required": [
+              "message"
+            ]
+          },
+          "summary": {
+            "type": "string",
+            "description": "Past-tense summary of the run state"
+          },
+          "nextStep": {
+            "type": "string",
+            "description": "One primary follow-up action with identifiers interpolated"
+          }
+        },
+        "required": [
+          "runId",
+          "actorId",
+          "status",
+          "storages",
+          "summary",
+          "nextStep"
+        ]
+      },
+      "annotations": {
+        "title": "jet_elation/multichain-token-safety-auditor",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "optional"
+      }
+    },
+    {
+      "name": "jet_elation--unified-svg-icons-and-brand-logos",
+      "title": "jet_elation/unified-svg-icons-and-brand-logos",
+      "description": "This tool calls the Actor \"jet_elation/unified-svg-icons-and-brand-logos\" and retrieves its output results.\nActor description: One query searches Iconify, SVGL, and Simple Icons, then returns ready-to-use SVG code, recolored SVGs, React TSX components, data URIs, and SPDX license signals.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "title": "Search query",
+            "description": "**REQUIRED** Icon or brand to search for (for example: 'stripe', 'rocket', 'github', 'credit card'). Iconify uses its search API; SVGL and Simple Icons are filtered locally from their catalogs.\nExample values: \"stripe\"",
+            "type": "string",
+            "prefill": "stripe",
+            "examples": [
+              "stripe"
+            ]
+          },
+          "sources": {
+            "title": "Sources",
+            "description": "Choose one or more icon catalogs. Iconify provides UI icons and collection licenses; SVGL provides brand logos under an MIT catalog license; Simple Icons provides CC0 brand icons with trademark notices.\nExample values: [\"iconify\",\"svgl\",\"simple-icons\"]",
+            "type": "array",
+            "default": [
+              "iconify",
+              "svgl",
+              "simple-icons"
+            ],
+            "items": {
+              "type": "string",
+              "enum": [
+                "iconify",
+                "svgl",
+                "simple-icons"
+              ],
+              "enumTitles": [
+                "Iconify (UI icon collections)",
+                "SVGL (brand and technology logos)",
+                "Simple Icons (CC0 brand icons)"
+              ]
+            },
+            "examples": [
+              "iconify",
+              "svgl",
+              "simple-icons"
+            ]
+          },
+          "customColor": {
+            "title": "Custom color",
+            "description": "Optional color applied to monochrome SVGs, such as '#2563EB' or 'currentColor'. Hex, currentColor, CSS color names, rgb(), and hsl() are accepted. Multi-color brand logos keep their original colors and include a color note in metadata.",
+            "type": "string"
+          },
+          "includeReactComponent": {
+            "title": "Include React TSX component",
+            "description": "Generate a ready-to-paste React/TypeScript component with JSX-safe camelCase attributes, className support, and SVGProps overrides.\nExample values: true",
+            "type": "boolean",
+            "default": true,
+            "examples": [
+              true
+            ]
+          },
+          "includeDataUri": {
+            "title": "Include data URI",
+            "description": "Generate a data:image/svg+xml;utf8,... URI from the final SVG code for inline CSS, img src, or agent-friendly embedding.",
+            "type": "boolean",
+            "default": false
+          },
+          "maxResults": {
+            "title": "Maximum results",
+            "description": "Maximum number of normalized icon records to write to the dataset, from 1 to 100. Only successfully fetched SVG records are emitted and charged.\nExample values: 20",
+            "type": "integer",
+            "default": 20,
+            "examples": [
+              20
+            ]
+          },
+          "useMockData": {
+            "title": "Use offline mock data",
+            "description": "Use bundled API-shaped fixtures instead of network requests. Useful for offline testing, CI, and pay-per-event verification. SVG processing, record validation, dataset writes, and charging still run normally.",
+            "type": "boolean",
+            "default": false
+          },
+          "waitSecs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 45,
+            "default": 30,
+            "description": "Max seconds (0–45, default 30) to cap the wait for the Actor run to reach terminal state. For long-running Actors the response returns at the cap with the current run status; follow `nextStep` to poll via get-actor-run. Set to 0 to fire-and-forget."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "SVG Icon Search: Iconify, SVGL, Simple Icons",
+        "description": "Search Iconify, SVGL, and Simple Icons in one request. Only `query` is required; all other options have defaults. Results include SVG source code, optional React TSX and data URI output, plus license and trademark signals for safe use by humans and AI coding agents.",
+        "additionalProperties": false,
+        "$id": "https://apify.com/mcp/jet_elation--unified-svg-icons-and-brand-logos/schema.json"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "runId": {
+            "type": "string",
+            "description": "Actor run ID"
+          },
+          "apifyConsoleUrl": {
+            "type": "string",
+            "description": "Personalized Apify Console link to the run; present only for Console sessions"
+          },
+          "actorId": {
+            "type": "string",
+            "description": "Stable Apify Actor ID from the run record"
+          },
+          "actorName": {
+            "type": "string",
+            "description": "\"username/actor-name\""
+          },
+          "status": {
+            "type": "string",
+            "description": "Run status: READY | RUNNING | TIMING-OUT | TIMED-OUT | ABORTING | ABORTED | SUCCEEDED | FAILED"
+          },
+          "statusMessage": {
+            "type": "string",
+            "description": "Pass-through from Apify run.statusMessage"
+          },
+          "exitCode": {
+            "type": "number",
+            "description": "Actor process exit code; populated for terminal states (especially FAILED)"
+          },
+          "startedAt": {
+            "type": "string",
+            "description": "ISO timestamp when the run started"
+          },
+          "finishedAt": {
+            "type": "string",
+            "description": "ISO timestamp when the run finished (terminal states only)"
+          },
+          "stats": {
+            "type": "object",
+            "description": "Run statistics",
+            "properties": {
+              "runTimeSecs": {
+                "type": "number"
+              },
+              "computeUnits": {
+                "type": "number"
+              },
+              "memMaxBytes": {
+                "type": "number"
+              }
+            }
+          },
+          "storages": {
+            "type": "object",
+            "description": "Dataset and key-value store metadata, keyed by alias. \"default\" is always the primary entry.",
+            "properties": {
+              "datasets": {
+                "type": "object",
+                "description": "Map of dataset alias → metadata. Key \"default\" is always the run's primary dataset.",
+                "properties": {
+                  "default": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "Dataset ID"
+                      },
+                      "apifyConsoleUrl": {
+                        "type": "string",
+                        "description": "Personalized Apify Console link to the dataset; present only for Console sessions"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "itemCount": {
+                        "type": "number"
+                      },
+                      "inflatedBytes": {
+                        "type": "number",
+                        "description": "Approximate uncompressed byte size of the dataset. Use with itemCount to pick limit/fields before fetching."
+                      },
+                      "fields": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Paths that work as a fields selection (e.g. [\"results\", \"metadata.url\"]); an array field appears by its top-level name."
+                      },
+                      "itemsSchema": {
+                        "type": "object",
+                        "description": "JSON Schema for rows in the dataset at `storages.datasets.default.id`: the field names and types the Actor declares. It describes the row shape and is not part of the response, which does not include the rows either. Its top-level field names work in the `fields` selection of `get-dataset-items`.",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "source": {
+                            "type": "string"
+                          },
+                          "category": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "collectionOrBrand": {
+                            "type": "string"
+                          },
+                          "license": {
+                            "type": "string"
+                          },
+                          "commercialUseAllowed": {
+                            "type": "boolean"
+                          },
+                          "trademarkNotice": {
+                            "type": "boolean"
+                          },
+                          "brandColorHex": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "svgUrl": {
+                            "type": "string"
+                          },
+                          "svgCode": {
+                            "type": "string"
+                          },
+                          "reactTsxCode": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "dataUri": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "metadata": {
+                            "type": "object",
+                            "properties": {
+                              "authors": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "licenseUrl": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "licenseTitle": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "spdxLicense": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "attributionRequired": {
+                                "type": "boolean"
+                              },
+                              "attributionText": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "trademarkNoticeText": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "sourceUrl": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "guidelinesUrl": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "collectionPrefix": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "colorReplacementApplied": {
+                                "type": "boolean"
+                              },
+                              "colorNote": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "originalColorCount": {
+                                "type": "integer"
+                              },
+                              "darkSvgUrl": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "wordmarkUrl": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ]
+                  }
+                },
+                "required": [
+                  "default"
+                ],
+                "additionalProperties": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Dataset ID"
+                    },
+                    "apifyConsoleUrl": {
+                      "type": "string",
+                      "description": "Personalized Apify Console link to the dataset; present only for Console sessions"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "itemCount": {
+                      "type": "number"
+                    },
+                    "inflatedBytes": {
+                      "type": "number",
+                      "description": "Approximate uncompressed byte size of the dataset. Use with itemCount to pick limit/fields before fetching."
+                    },
+                    "fields": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Paths that work as a fields selection (e.g. [\"results\", \"metadata.url\"]); an array field appears by its top-level name."
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              },
+              "keyValueStores": {
+                "type": "object",
+                "description": "Map of key-value store alias → metadata. Key \"default\" is always the run's primary store.",
+                "properties": {
+                  "default": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "Key-value store ID"
+                      },
+                      "apifyConsoleUrl": {
+                        "type": "string",
+                        "description": "Personalized Apify Console link to the store; present only for Console sessions"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "keyCount": {
+                        "type": "number",
+                        "description": "Total number of keys (omitted when truncated)"
+                      },
+                      "keys": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Up to 50 key names"
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ]
+                  }
+                },
+                "required": [
+                  "default"
+                ],
+                "additionalProperties": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Key-value store ID"
+                    },
+                    "apifyConsoleUrl": {
+                      "type": "string",
+                      "description": "Personalized Apify Console link to the store; present only for Console sessions"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "keyCount": {
+                      "type": "number",
+                      "description": "Total number of keys (omitted when truncated)"
+                    },
+                    "keys": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Up to 50 key names"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              }
+            }
+          },
+          "tip": {
+            "type": "object",
+            "description": "Advisory guidance RAG Web Browser wrote to its key-value store under the reserved \"TIP\" key",
+            "properties": {
+              "message": {
+                "type": "string",
+                "description": "Truncated to 300 characters, with a trailing ellipsis if the Actor's message was longer"
+              },
+              "level": {
+                "type": "string",
+                "enum": [
+                  "info",
+                  "warning"
+                ],
+                "description": "Omitted when the Actor wrote an unrecognized level"
+              },
+              "recommendedActorId": {
+                "type": "string",
+                "description": "Apify Actor ID the tip recommends, when it names one"
+              },
+              "caveat": {
+                "type": "string",
+                "description": "Present when this session cannot run the Actor the tip recommends"
+              }
+            },
+            "required": [
+              "message"
+            ]
+          },
+          "summary": {
+            "type": "string",
+            "description": "Past-tense summary of the run state"
+          },
+          "nextStep": {
+            "type": "string",
+            "description": "One primary follow-up action with identifiers interpolated"
+          }
+        },
+        "required": [
+          "runId",
+          "actorId",
+          "status",
+          "storages",
+          "summary",
+          "nextStep"
+        ]
+      },
+      "annotations": {
+        "title": "jet_elation/unified-svg-icons-and-brand-logos",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "optional"
+      }
+    },
+    {
+      "name": "jet_elation--global-hazard-supply-chain-radar",
+      "title": "jet_elation/global-hazard-supply-chain-radar",
+      "description": "This tool calls the Actor \"jet_elation/global-hazard-supply-chain-radar\" and retrieves its output results.\nActor description: Integrates USGS, NASA EONET, and GDACS hazards, then calculates Haversine distances from earthquakes, cyclones, floods, wildfires, volcanoes, droughts, and landslides to your factories, warehouses, ports, and routes. B2B alert JSON with zero-charge no-match days.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sources": {
+            "title": "Sources",
+            "description": "Official public feeds to query. All three sources are free, unauthenticated HTTPS APIs. GDACS failure is isolated and never stops USGS or NASA EONET.\nExample values: [\"usgs\",\"nasa_eonet\",\"gdacs\"]",
+            "type": "array",
+            "default": [
+              "usgs",
+              "nasa_eonet",
+              "gdacs"
+            ],
+            "items": {
+              "type": "string",
+              "enum": [
+                "usgs",
+                "nasa_eonet",
+                "gdacs"
+              ],
+              "enumTitles": [
+                "USGS Earthquakes (FDSN GeoJSON)",
+                "NASA EONET v3 (natural events)",
+                "GDACS / UN & European Commission (MHEWS)"
+              ]
+            },
+            "examples": [
+              "usgs",
+              "nasa_eonet",
+              "gdacs"
+            ]
+          },
+          "hazardTypes": {
+            "title": "Hazard types",
+            "description": "Unified hazard categories to keep. `all` selects every category. USGS is skipped automatically when `earthquake` is not selected.\nExample values: [\"all\"]",
+            "type": "array",
+            "default": [
+              "all"
+            ],
+            "items": {
+              "type": "string",
+              "enum": [
+                "all",
+                "earthquake",
+                "cyclone_storm",
+                "flood",
+                "wildfire",
+                "volcano",
+                "drought",
+                "landslide",
+                "other"
+              ],
+              "enumTitles": [
+                "All hazard types",
+                "Earthquake",
+                "Cyclone / severe storm",
+                "Flood",
+                "Wildfire",
+                "Volcano",
+                "Drought",
+                "Landslide",
+                "Other"
+              ]
+            },
+            "examples": [
+              "all"
+            ]
+          },
+          "lookbackDays": {
+            "title": "Lookback days",
+            "description": "How many days back to query. Applies to all three official APIs. Range: 1 to 30.\nExample values: 7",
+            "type": "integer",
+            "default": 7,
+            "examples": [
+              7
+            ]
+          },
+          "minEarthquakeMagnitude": {
+            "title": "Minimum earthquake magnitude",
+            "description": "Minimum magnitude for earthquakes. Passed to the USGS FDSN query and also applied locally to USGS and GDACS earthquake records when a magnitude is available.\nExample values: 4.5",
+            "type": "number",
+            "default": 4.5,
+            "examples": [
+              4.5
+            ]
+          },
+          "minAlertLevel": {
+            "title": "Minimum alert level",
+            "description": "Unified urgency filter. ALL keeps GREEN, ORANGE, and RED. ORANGE_AND_RED drops GREEN. RED_ONLY keeps only RED. USGS PAGER/magnitude, GDACS alert levels, and conservative EONET derivations are normalized to the same scale.\nExample values: \"ALL\"",
+            "type": "string",
+            "enum": [
+              "ALL",
+              "ORANGE_AND_RED",
+              "RED_ONLY"
+            ],
+            "default": "ALL",
+            "examples": [
+              "ALL"
+            ]
+          },
+          "watchLocations": {
+            "title": "Watch locations",
+            "description": "Your factories, warehouses, stores, ports, offices, suppliers, or travel destinations. Each hazard is measured against every location with the Haversine formula. Example: [{\"name\":\"Tokyo Port\",\"lat\":35.6329,\"lon\":139.7753,\"radiusKm\":300}]. `radiusKm` defaults to 100.",
+            "type": "array",
+            "default": [],
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "title": "Location name",
+                  "type": "string",
+                  "description": "Human-readable label used in `affectedWatchLocations`.",
+                  "maxLength": 120
+                },
+                "lat": {
+                  "title": "Latitude",
+                  "type": "number",
+                  "description": "WGS84 latitude, -90 to 90.",
+                  "minimum": -90,
+                  "maximum": 90
+                },
+                "lon": {
+                  "title": "Longitude",
+                  "type": "number",
+                  "description": "WGS84 longitude, -180 to 180.",
+                  "minimum": -180,
+                  "maximum": 180
+                },
+                "radiusKm": {
+                  "title": "Alert radius (km)",
+                  "type": "number",
+                  "description": "A hazard within this great-circle distance is marked `withinRadius: true`. Range: 1 to 20000. Default: 100.",
+                  "default": 100,
+                  "minimum": 1,
+                  "maximum": 20000
+                }
+              },
+              "required": [
+                "name",
+                "lat",
+                "lon"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "onlyMatchingLocations": {
+            "title": "Only return hazards within a watch radius",
+            "description": "When true, hazards outside every `radiusKm` are dropped before dataset writes and before charging. If nothing matches, the run succeeds with zero records and zero 'hazard-returned' charges — ideal for daily n8n/Make schedules. When false, all filtered hazards are returned with distances to every watch location.",
+            "type": "boolean",
+            "default": false
+          },
+          "maxResults": {
+            "title": "Maximum results",
+            "description": "Maximum hazard records written to the dataset, from 1 to 200. Records are ordered globally by alert level, then nearest watch location, then recency. Charging occurs only for written records.\nExample values: 50",
+            "type": "integer",
+            "default": 50,
+            "examples": [
+              50
+            ]
+          },
+          "useMockData": {
+            "title": "Use offline mock data",
+            "description": "Run against `fixtures/mock_data.json` without any network requests. Normalization, Haversine distances, filtering, deduplication, dataset writes, and pay-per-event charging still execute. Useful for CI and MCP demos.",
+            "type": "boolean",
+            "default": false
+          },
+          "waitSecs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 45,
+            "default": 30,
+            "description": "Max seconds (0–45, default 30) to cap the wait for the Actor run to reach terminal state. For long-running Actors the response returns at the cap with the current run status; follow `nextStep` to poll via get-actor-run. Set to 0 to fire-and-forget."
+          }
+        },
+        "title": "Supply Chain Risk Monitor: Earthquakes, Floods",
+        "description": "Scan USGS, NASA EONET, and GDACS for earthquakes, cyclones, floods, wildfires, volcanoes, droughts, and landslides, then calculate the distance from every hazard to your watch locations. Every field has an MCP-friendly default. Pay-per-event charging happens only for records actually written; `onlyMatchingLocations: true` makes no-match days free.",
+        "additionalProperties": false,
+        "$id": "https://apify.com/mcp/jet_elation--global-hazard-supply-chain-radar/schema.json"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "runId": {
+            "type": "string",
+            "description": "Actor run ID"
+          },
+          "apifyConsoleUrl": {
+            "type": "string",
+            "description": "Personalized Apify Console link to the run; present only for Console sessions"
+          },
+          "actorId": {
+            "type": "string",
+            "description": "Stable Apify Actor ID from the run record"
+          },
+          "actorName": {
+            "type": "string",
+            "description": "\"username/actor-name\""
+          },
+          "status": {
+            "type": "string",
+            "description": "Run status: READY | RUNNING | TIMING-OUT | TIMED-OUT | ABORTING | ABORTED | SUCCEEDED | FAILED"
+          },
+          "statusMessage": {
+            "type": "string",
+            "description": "Pass-through from Apify run.statusMessage"
+          },
+          "exitCode": {
+            "type": "number",
+            "description": "Actor process exit code; populated for terminal states (especially FAILED)"
+          },
+          "startedAt": {
+            "type": "string",
+            "description": "ISO timestamp when the run started"
+          },
+          "finishedAt": {
+            "type": "string",
+            "description": "ISO timestamp when the run finished (terminal states only)"
+          },
+          "stats": {
+            "type": "object",
+            "description": "Run statistics",
+            "properties": {
+              "runTimeSecs": {
+                "type": "number"
+              },
+              "computeUnits": {
+                "type": "number"
+              },
+              "memMaxBytes": {
+                "type": "number"
+              }
+            }
+          },
+          "storages": {
+            "type": "object",
+            "description": "Dataset and key-value store metadata, keyed by alias. \"default\" is always the primary entry.",
+            "properties": {
+              "datasets": {
+                "type": "object",
+                "description": "Map of dataset alias → metadata. Key \"default\" is always the run's primary dataset.",
+                "properties": {
+                  "default": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "Dataset ID"
+                      },
+                      "apifyConsoleUrl": {
+                        "type": "string",
+                        "description": "Personalized Apify Console link to the dataset; present only for Console sessions"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "itemCount": {
+                        "type": "number"
+                      },
+                      "inflatedBytes": {
+                        "type": "number",
+                        "description": "Approximate uncompressed byte size of the dataset. Use with itemCount to pick limit/fields before fetching."
+                      },
+                      "fields": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Paths that work as a fields selection (e.g. [\"results\", \"metadata.url\"]); an array field appears by its top-level name."
+                      },
+                      "itemsSchema": {
+                        "type": "object",
+                        "description": "JSON Schema for rows in the dataset at `storages.datasets.default.id`: the field names and types the Actor declares. It describes the row shape and is not part of the response, which does not include the rows either. Its top-level field names work in the `fields` selection of `get-dataset-items`.",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "source": {
+                            "type": "string"
+                          },
+                          "sourceEventId": {
+                            "type": "string"
+                          },
+                          "hazardType": {
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "alertLevel": {
+                            "type": "string"
+                          },
+                          "magnitudeOrSeverity": {
+                            "type": [
+                              "number",
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "countryOrPlace": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "latitude": {
+                            "type": "number"
+                          },
+                          "longitude": {
+                            "type": "number"
+                          },
+                          "occurredAt": {
+                            "type": "string"
+                          },
+                          "isActive": {
+                            "type": "boolean"
+                          },
+                          "affectedWatchLocations": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "name": {
+                                  "type": "string"
+                                },
+                                "distanceKm": {
+                                  "type": "number"
+                                },
+                                "withinRadius": {
+                                  "type": "boolean"
+                                }
+                              }
+                            }
+                          },
+                          "minDistanceToWatchKm": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "officialNoticeUrl": {
+                            "type": "string"
+                          },
+                          "attribution": {
+                            "type": "string"
+                          },
+                          "crossSourceHint": {
+                            "type": "object",
+                            "properties": {
+                              "isLikelyDuplicateAcrossSources": {
+                                "type": "boolean"
+                              },
+                              "matches": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "source": {
+                                      "type": "string"
+                                    },
+                                    "sourceEventId": {
+                                      "type": "string"
+                                    },
+                                    "title": {
+                                      "type": "string"
+                                    },
+                                    "distanceKm": {
+                                      "type": "number"
+                                    },
+                                    "hoursApart": {
+                                      "type": "number"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "sourceDetails": {
+                            "type": "object",
+                            "properties": {
+                              "magnitude": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "depthKm": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "tsunami": {
+                                "type": [
+                                  "boolean",
+                                  "null"
+                                ]
+                              },
+                              "pagerAlert": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "place": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "reviewStatus": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "feltReports": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "categoryId": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "categoryTitle": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "geometryType": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "geometryPointCount": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "magnitudeValue": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "magnitudeUnit": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "closed": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "sourceIds": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "eventType": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "episodeId": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "alertScore": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "severityText": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "severityUnit": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "fromDate": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "toDate": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "iso3": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "isCurrent": {
+                                "type": [
+                                  "boolean",
+                                  "null"
+                                ]
+                              },
+                              "source": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ]
+                  }
+                },
+                "required": [
+                  "default"
+                ],
+                "additionalProperties": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Dataset ID"
+                    },
+                    "apifyConsoleUrl": {
+                      "type": "string",
+                      "description": "Personalized Apify Console link to the dataset; present only for Console sessions"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "itemCount": {
+                      "type": "number"
+                    },
+                    "inflatedBytes": {
+                      "type": "number",
+                      "description": "Approximate uncompressed byte size of the dataset. Use with itemCount to pick limit/fields before fetching."
+                    },
+                    "fields": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Paths that work as a fields selection (e.g. [\"results\", \"metadata.url\"]); an array field appears by its top-level name."
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              },
+              "keyValueStores": {
+                "type": "object",
+                "description": "Map of key-value store alias → metadata. Key \"default\" is always the run's primary store.",
+                "properties": {
+                  "default": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "Key-value store ID"
+                      },
+                      "apifyConsoleUrl": {
+                        "type": "string",
+                        "description": "Personalized Apify Console link to the store; present only for Console sessions"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "keyCount": {
+                        "type": "number",
+                        "description": "Total number of keys (omitted when truncated)"
+                      },
+                      "keys": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Up to 50 key names"
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ]
+                  }
+                },
+                "required": [
+                  "default"
+                ],
+                "additionalProperties": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Key-value store ID"
+                    },
+                    "apifyConsoleUrl": {
+                      "type": "string",
+                      "description": "Personalized Apify Console link to the store; present only for Console sessions"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "keyCount": {
+                      "type": "number",
+                      "description": "Total number of keys (omitted when truncated)"
+                    },
+                    "keys": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Up to 50 key names"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              }
+            }
+          },
+          "tip": {
+            "type": "object",
+            "description": "Advisory guidance RAG Web Browser wrote to its key-value store under the reserved \"TIP\" key",
+            "properties": {
+              "message": {
+                "type": "string",
+                "description": "Truncated to 300 characters, with a trailing ellipsis if the Actor's message was longer"
+              },
+              "level": {
+                "type": "string",
+                "enum": [
+                  "info",
+                  "warning"
+                ],
+                "description": "Omitted when the Actor wrote an unrecognized level"
+              },
+              "recommendedActorId": {
+                "type": "string",
+                "description": "Apify Actor ID the tip recommends, when it names one"
+              },
+              "caveat": {
+                "type": "string",
+                "description": "Present when this session cannot run the Actor the tip recommends"
+              }
+            },
+            "required": [
+              "message"
+            ]
+          },
+          "summary": {
+            "type": "string",
+            "description": "Past-tense summary of the run state"
+          },
+          "nextStep": {
+            "type": "string",
+            "description": "One primary follow-up action with identifiers interpolated"
+          }
+        },
+        "required": [
+          "runId",
+          "actorId",
+          "status",
+          "storages",
+          "summary",
+          "nextStep"
+        ]
+      },
+      "annotations": {
+        "title": "jet_elation/global-hazard-supply-chain-radar",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "optional"
+      }
+    },
+    {
+      "name": "jet_elation--startup-brand-domain-registry-auditor",
+      "title": "jet_elation/startup-brand-domain-registry-auditor",
+      "description": "This tool calls the Actor \"jet_elation/startup-brand-domain-registry-auditor\" and retrieves its output results.\nActor description: Audit startup brand names across authoritative RDAP domains, DNS-over-HTTPS fallback, npm, PyPI, crates.io, RubyGems, Docker Hub, GitHub, GitLab, and Bluesky. Returns a 0-100 Brand Readiness Score and launch verdict.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "candidateNames": {
+            "title": "Brand name candidates",
+            "description": "**REQUIRED** Up to 50 startup, product, OSS, or AI-agent names to audit. Each name is normalized (for example, 'Nova Flow' becomes 'novaflow') before domains and namespaces are checked. Duplicate normalized slugs are checked once.\nExample values: [\"veloxpulse\",\"kurogane-ai\"]",
+            "type": "array",
+            "prefill": [
+              "veloxpulse",
+              "kurogane-ai"
+            ],
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "examples": [
+              "veloxpulse",
+              "kurogane-ai"
+            ]
+          },
+          "tlds": {
+            "title": "TLDs to check",
+            "description": "Top-level domains to check for each candidate. A leading dot is ignored. TLDs present in the IANA RDAP bootstrap are checked directly against the authoritative RDAP server. TLDs such as .io that are not in the bootstrap are checked with Cloudflare DNS-over-HTTPS and never reported as falsely available.\nExample values: [\"com\",\"ai\",\"io\",\"dev\",\"app\"]",
+            "type": "array",
+            "default": [
+              "com",
+              "ai",
+              "io",
+              "dev",
+              "app"
+            ],
+            "prefill": [
+              "com",
+              "ai",
+              "io",
+              "dev",
+              "app"
+            ],
+            "items": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 63,
+              "pattern": "^\\.?[A-Za-z0-9][A-Za-z0-9-]*[A-Za-z0-9]$"
+            },
+            "examples": [
+              "com",
+              "ai",
+              "io",
+              "dev",
+              "app"
+            ]
+          },
+          "includeRegistries": {
+            "title": "Check developer package registries",
+            "description": "Check npm, PyPI, crates.io, RubyGems, and Docker Hub. crates.io requests use a descriptive User-Agent and are throttled to at most one request per second.\nExample values: true",
+            "type": "boolean",
+            "default": true,
+            "examples": [
+              true
+            ]
+          },
+          "includeHandles": {
+            "title": "Check code and social handles",
+            "description": "Check GitHub, GitLab, and Bluesky handles. GitHub uses a lightweight HEAD request to avoid the 60 requests/hour REST API limit.\nExample values: true",
+            "type": "boolean",
+            "default": true,
+            "examples": [
+              true
+            ]
+          },
+          "useMockData": {
+            "title": "Use offline mock data",
+            "description": "Use cached responses from fixtures/mock_data.json and make no external network requests. The full normalization, scoring, dataset write, and pay-per-event path still runs. Ideal for offline demos, CI, and billing tests.",
+            "type": "boolean",
+            "default": false
+          },
+          "waitSecs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 45,
+            "default": 30,
+            "description": "Max seconds (0–45, default 30) to cap the wait for the Actor run to reach terminal state. For long-running Actors the response returns at the cap with the current run status; follow `nextStep` to poll via get-actor-run. Set to 0 to fire-and-forget."
+          }
+        },
+        "required": [
+          "candidateNames"
+        ],
+        "title": "Startup Name Checker: Domain, npm, PyPI, GitHub",
+        "description": "Enter one or more startup, product, OSS, or AI-agent brand names. The Actor checks authoritative RDAP domain registration data, DNS-over-HTTPS for TLDs without RDAP, and the npm, PyPI, crates.io, RubyGems, Docker Hub, GitHub, GitLab, and Bluesky namespaces. It returns one JSON record per candidate with a Brand Readiness Score and launch verdict. Only `candidateNames` is required.",
+        "additionalProperties": false,
+        "$id": "https://apify.com/mcp/jet_elation--startup-brand-domain-registry-auditor/schema.json"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "runId": {
+            "type": "string",
+            "description": "Actor run ID"
+          },
+          "apifyConsoleUrl": {
+            "type": "string",
+            "description": "Personalized Apify Console link to the run; present only for Console sessions"
+          },
+          "actorId": {
+            "type": "string",
+            "description": "Stable Apify Actor ID from the run record"
+          },
+          "actorName": {
+            "type": "string",
+            "description": "\"username/actor-name\""
+          },
+          "status": {
+            "type": "string",
+            "description": "Run status: READY | RUNNING | TIMING-OUT | TIMED-OUT | ABORTING | ABORTED | SUCCEEDED | FAILED"
+          },
+          "statusMessage": {
+            "type": "string",
+            "description": "Pass-through from Apify run.statusMessage"
+          },
+          "exitCode": {
+            "type": "number",
+            "description": "Actor process exit code; populated for terminal states (especially FAILED)"
+          },
+          "startedAt": {
+            "type": "string",
+            "description": "ISO timestamp when the run started"
+          },
+          "finishedAt": {
+            "type": "string",
+            "description": "ISO timestamp when the run finished (terminal states only)"
+          },
+          "stats": {
+            "type": "object",
+            "description": "Run statistics",
+            "properties": {
+              "runTimeSecs": {
+                "type": "number"
+              },
+              "computeUnits": {
+                "type": "number"
+              },
+              "memMaxBytes": {
+                "type": "number"
+              }
+            }
+          },
+          "storages": {
+            "type": "object",
+            "description": "Dataset and key-value store metadata, keyed by alias. \"default\" is always the primary entry.",
+            "properties": {
+              "datasets": {
+                "type": "object",
+                "description": "Map of dataset alias → metadata. Key \"default\" is always the run's primary dataset.",
+                "properties": {
+                  "default": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "Dataset ID"
+                      },
+                      "apifyConsoleUrl": {
+                        "type": "string",
+                        "description": "Personalized Apify Console link to the dataset; present only for Console sessions"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "itemCount": {
+                        "type": "number"
+                      },
+                      "inflatedBytes": {
+                        "type": "number",
+                        "description": "Approximate uncompressed byte size of the dataset. Use with itemCount to pick limit/fields before fetching."
+                      },
+                      "fields": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Paths that work as a fields selection (e.g. [\"results\", \"metadata.url\"]); an array field appears by its top-level name."
+                      },
+                      "itemsSchema": {
+                        "type": "object",
+                        "description": "JSON Schema for rows in the dataset at `storages.datasets.default.id`: the field names and types the Actor declares. It describes the row shape and is not part of the response, which does not include the rows either. Its top-level field names work in the `fields` selection of `get-dataset-items`.",
+                        "properties": {
+                          "candidateName": {
+                            "type": "string"
+                          },
+                          "normalizedSlug": {
+                            "type": "string"
+                          },
+                          "slugVariants": {
+                            "type": "object",
+                            "properties": {
+                              "compact": {
+                                "type": "string"
+                              },
+                              "hyphenated": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "brandReadinessScore": {
+                            "type": "integer"
+                          },
+                          "launchVerdict": {
+                            "type": "string"
+                          },
+                          "availableDomainsCount": {
+                            "type": "integer"
+                          },
+                          "likelyAvailableDomainsCount": {
+                            "type": "integer"
+                          },
+                          "availableRegistriesCount": {
+                            "type": "integer"
+                          },
+                          "availableHandlesCount": {
+                            "type": "integer"
+                          },
+                          "domains": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "tld": {
+                                  "type": "string"
+                                },
+                                "domain": {
+                                  "type": "string"
+                                },
+                                "status": {
+                                  "type": "string"
+                                },
+                                "method": {
+                                  "type": "string"
+                                },
+                                "registrar": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "expiryDate": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "checkUrl": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "httpStatus": {
+                                  "type": [
+                                    "integer",
+                                    "null"
+                                  ]
+                                },
+                                "note": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          "registries": {
+                            "type": "object",
+                            "properties": {
+                              "npm": {},
+                              "pypi": {},
+                              "crates": {},
+                              "rubygems": {},
+                              "dockerhub": {}
+                            }
+                          },
+                          "handles": {
+                            "type": "object",
+                            "properties": {
+                              "github": {},
+                              "gitlab": {},
+                              "bluesky": {}
+                            }
+                          },
+                          "scoreBreakdown": {
+                            "type": "object",
+                            "properties": {
+                              "com": {
+                                "type": "object",
+                                "properties": {
+                                  "status": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
+                                  "points": {
+                                    "type": "integer"
+                                  },
+                                  "maxPoints": {
+                                    "type": "integer"
+                                  }
+                                }
+                              },
+                              "alternateDomains": {},
+                              "packageRegistries": {},
+                              "github": {
+                                "type": "object",
+                                "properties": {
+                                  "status": {
+                                    "type": "string"
+                                  },
+                                  "points": {
+                                    "type": "integer"
+                                  },
+                                  "maxPoints": {
+                                    "type": "integer"
+                                  }
+                                }
+                              },
+                              "otherRegistriesAndHandles": {},
+                              "total": {
+                                "type": "integer"
+                              },
+                              "maxTotal": {
+                                "type": "integer"
+                              }
+                            }
+                          },
+                          "notes": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "checkedAt": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ]
+                  }
+                },
+                "required": [
+                  "default"
+                ],
+                "additionalProperties": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Dataset ID"
+                    },
+                    "apifyConsoleUrl": {
+                      "type": "string",
+                      "description": "Personalized Apify Console link to the dataset; present only for Console sessions"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "itemCount": {
+                      "type": "number"
+                    },
+                    "inflatedBytes": {
+                      "type": "number",
+                      "description": "Approximate uncompressed byte size of the dataset. Use with itemCount to pick limit/fields before fetching."
+                    },
+                    "fields": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Paths that work as a fields selection (e.g. [\"results\", \"metadata.url\"]); an array field appears by its top-level name."
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              },
+              "keyValueStores": {
+                "type": "object",
+                "description": "Map of key-value store alias → metadata. Key \"default\" is always the run's primary store.",
+                "properties": {
+                  "default": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "Key-value store ID"
+                      },
+                      "apifyConsoleUrl": {
+                        "type": "string",
+                        "description": "Personalized Apify Console link to the store; present only for Console sessions"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "keyCount": {
+                        "type": "number",
+                        "description": "Total number of keys (omitted when truncated)"
+                      },
+                      "keys": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Up to 50 key names"
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ]
+                  }
+                },
+                "required": [
+                  "default"
+                ],
+                "additionalProperties": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Key-value store ID"
+                    },
+                    "apifyConsoleUrl": {
+                      "type": "string",
+                      "description": "Personalized Apify Console link to the store; present only for Console sessions"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "keyCount": {
+                      "type": "number",
+                      "description": "Total number of keys (omitted when truncated)"
+                    },
+                    "keys": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Up to 50 key names"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              }
+            }
+          },
+          "tip": {
+            "type": "object",
+            "description": "Advisory guidance RAG Web Browser wrote to its key-value store under the reserved \"TIP\" key",
+            "properties": {
+              "message": {
+                "type": "string",
+                "description": "Truncated to 300 characters, with a trailing ellipsis if the Actor's message was longer"
+              },
+              "level": {
+                "type": "string",
+                "enum": [
+                  "info",
+                  "warning"
+                ],
+                "description": "Omitted when the Actor wrote an unrecognized level"
+              },
+              "recommendedActorId": {
+                "type": "string",
+                "description": "Apify Actor ID the tip recommends, when it names one"
+              },
+              "caveat": {
+                "type": "string",
+                "description": "Present when this session cannot run the Actor the tip recommends"
+              }
+            },
+            "required": [
+              "message"
+            ]
+          },
+          "summary": {
+            "type": "string",
+            "description": "Past-tense summary of the run state"
+          },
+          "nextStep": {
+            "type": "string",
+            "description": "One primary follow-up action with identifiers interpolated"
+          }
+        },
+        "required": [
+          "runId",
+          "actorId",
+          "status",
+          "storages",
+          "summary",
+          "nextStep"
+        ]
+      },
+      "annotations": {
+        "title": "jet_elation/startup-brand-domain-registry-auditor",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "optional"
+      }
+    },
+    {
+      "name": "get-actor-run",
+      "title": "Get Actor run",
+      "description": "Get detailed information about a specific Actor run.\n\nReturns run result: status, storages (datasets/keyValueStores alias map), stats, summary, nextStep.\n- summary describes the past (e.g. \"SUCCEEDED in 22s. 47 items; 3 fields available.\").\n- nextStep prescribes one primary follow-up action with identifiers interpolated (e.g. \"Use get-dataset-items with datasetId=...\").\n- waitSecs (0–45, default 30) waits up to that many seconds for terminal status before returning.\n\nUSAGE:\n- Use to check the status of a run started by any Actor-running tool.\n- Pass waitSecs > 0 to block until terminal (or until the cap elapses).\n\nUSAGE EXAMPLES:\n- user_input: Show details of run y2h7sK3Wc\n- user_input: Wait for run y2h7sK3Wc to finish",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "runId": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The ID of the Actor run."
+          },
+          "waitSecs": {
+            "default": 30,
+            "description": "Maximum seconds to wait for the run to reach a terminal state (SUCCEEDED, FAILED, ABORTED, TIMED-OUT).\n0 returns immediately with the current status. Cap: 45. Default: 30.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 45
+          }
+        },
+        "required": [
+          "runId"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "runId": {
+            "type": "string",
+            "description": "Actor run ID"
+          },
+          "apifyConsoleUrl": {
+            "type": "string",
+            "description": "Personalized Apify Console link to the run; present only for Console sessions"
+          },
+          "actorId": {
+            "type": "string",
+            "description": "Stable Apify Actor ID from the run record"
+          },
+          "actorName": {
+            "type": "string",
+            "description": "\"username/actor-name\""
+          },
+          "status": {
+            "type": "string",
+            "description": "Run status: READY | RUNNING | TIMING-OUT | TIMED-OUT | ABORTING | ABORTED | SUCCEEDED | FAILED"
+          },
+          "statusMessage": {
+            "type": "string",
+            "description": "Pass-through from Apify run.statusMessage"
+          },
+          "exitCode": {
+            "type": "number",
+            "description": "Actor process exit code; populated for terminal states (especially FAILED)"
+          },
+          "startedAt": {
+            "type": "string",
+            "description": "ISO timestamp when the run started"
+          },
+          "finishedAt": {
+            "type": "string",
+            "description": "ISO timestamp when the run finished (terminal states only)"
+          },
+          "stats": {
+            "type": "object",
+            "description": "Run statistics",
+            "properties": {
+              "runTimeSecs": {
+                "type": "number"
+              },
+              "computeUnits": {
+                "type": "number"
+              },
+              "memMaxBytes": {
+                "type": "number"
+              }
+            }
+          },
+          "storages": {
+            "type": "object",
+            "description": "Dataset and key-value store metadata, keyed by alias. \"default\" is always the primary entry.",
+            "properties": {
+              "datasets": {
+                "type": "object",
+                "description": "Map of dataset alias → metadata. Key \"default\" is always the run's primary dataset.",
+                "properties": {
+                  "default": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "Dataset ID"
+                      },
+                      "apifyConsoleUrl": {
+                        "type": "string",
+                        "description": "Personalized Apify Console link to the dataset; present only for Console sessions"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "itemCount": {
+                        "type": "number"
+                      },
+                      "inflatedBytes": {
+                        "type": "number",
+                        "description": "Approximate uncompressed byte size of the dataset. Use with itemCount to pick limit/fields before fetching."
+                      },
+                      "fields": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Paths that work as a fields selection (e.g. [\"results\", \"metadata.url\"]); an array field appears by its top-level name."
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ]
+                  }
+                },
+                "required": [
+                  "default"
+                ],
+                "additionalProperties": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Dataset ID"
+                    },
+                    "apifyConsoleUrl": {
+                      "type": "string",
+                      "description": "Personalized Apify Console link to the dataset; present only for Console sessions"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "itemCount": {
+                      "type": "number"
+                    },
+                    "inflatedBytes": {
+                      "type": "number",
+                      "description": "Approximate uncompressed byte size of the dataset. Use with itemCount to pick limit/fields before fetching."
+                    },
+                    "fields": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Paths that work as a fields selection (e.g. [\"results\", \"metadata.url\"]); an array field appears by its top-level name."
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              },
+              "keyValueStores": {
+                "type": "object",
+                "description": "Map of key-value store alias → metadata. Key \"default\" is always the run's primary store.",
+                "properties": {
+                  "default": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "Key-value store ID"
+                      },
+                      "apifyConsoleUrl": {
+                        "type": "string",
+                        "description": "Personalized Apify Console link to the store; present only for Console sessions"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "keyCount": {
+                        "type": "number",
+                        "description": "Total number of keys (omitted when truncated)"
+                      },
+                      "keys": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Up to 50 key names"
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ]
+                  }
+                },
+                "required": [
+                  "default"
+                ],
+                "additionalProperties": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Key-value store ID"
+                    },
+                    "apifyConsoleUrl": {
+                      "type": "string",
+                      "description": "Personalized Apify Console link to the store; present only for Console sessions"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "keyCount": {
+                      "type": "number",
+                      "description": "Total number of keys (omitted when truncated)"
+                    },
+                    "keys": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Up to 50 key names"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              }
+            }
+          },
+          "tip": {
+            "type": "object",
+            "description": "Advisory guidance RAG Web Browser wrote to its key-value store under the reserved \"TIP\" key",
+            "properties": {
+              "message": {
+                "type": "string",
+                "description": "Truncated to 300 characters, with a trailing ellipsis if the Actor's message was longer"
+              },
+              "level": {
+                "type": "string",
+                "enum": [
+                  "info",
+                  "warning"
+                ],
+                "description": "Omitted when the Actor wrote an unrecognized level"
+              },
+              "recommendedActorId": {
+                "type": "string",
+                "description": "Apify Actor ID the tip recommends, when it names one"
+              },
+              "caveat": {
+                "type": "string",
+                "description": "Present when this session cannot run the Actor the tip recommends"
+              }
+            },
+            "required": [
+              "message"
+            ]
+          },
+          "summary": {
+            "type": "string",
+            "description": "Past-tense summary of the run state"
+          },
+          "nextStep": {
+            "type": "string",
+            "description": "One primary follow-up action with identifiers interpolated"
+          }
+        },
+        "required": [
+          "runId",
+          "actorId",
+          "status",
+          "storages",
+          "summary",
+          "nextStep"
+        ]
+      },
+      "annotations": {
+        "title": "Get Actor run",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get-dataset-items",
+      "title": "Get dataset items",
+      "description": "Get items (rows) from a dataset — the output/results produced by an Actor run.\nReturns the rows themselves, not dataset metadata, counts, or a schema.\nWhen the user provides a datasetId and asks to retrieve results, output, data, or rows, call this tool directly.\nDefault limit is 20. Use clean=true to skip empty items and hidden fields.\n\nUSAGE:\n- Use when you need to read data from a dataset (all items or only selected fields).\n\nUSAGE EXAMPLES:\n- user_input: Retrieve results from dataset abc123\n- user_input: Get only metadata.url and title from dataset username~my-dataset",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "datasetId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "description": "Dataset ID, name (resolved against your own datasets), or full name as username~name."
+          },
+          "clean": {
+            "description": "If true, returns only non-empty items and skips hidden fields (starting with #). Shortcut for skipHidden=true and skipEmpty=true.",
+            "type": "boolean"
+          },
+          "offset": {
+            "description": "Number of items to skip at the start. Default is 0.",
+            "type": "number"
+          },
+          "limit": {
+            "description": "Maximum number of items to return. Default is 20.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "fields": {
+            "description": "Comma-separated list of fields to include in results.\nFields in output are sorted as specified.\nUse dot notation for nested objects (e.g. \"metadata.url\"); the server auto-flattens parent prefixes and returns flat keys, unless the parent itself is listed (e.g. \"metadata,metadata.url\" returns metadata whole).\nA dotted path to or through an array (e.g. \"results.url\") returns nothing: select its top-level field (e.g. \"results\") for every element.\nItems that have none of the requested fields come back as {}, or are dropped when clean=true.",
+            "type": "string"
+          },
+          "omit": {
+            "description": "Comma-separated list of fields to exclude from results.",
+            "type": "string"
+          },
+          "desc": {
+            "description": "If true, results are returned in reverse order (newest to oldest).",
+            "type": "boolean"
+          },
+          "flatten": {
+            "description": "Comma-separated list of fields to flatten (e.g. flatten=\"metadata\" turns {\"metadata\":{\"url\":\"x\"}} into {\"metadata.url\":\"x\"}).\nNormally derived automatically from dot-notation in `fields`; specify only as a diagnostic override.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "datasetId"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "datasetId": {
+            "type": "string",
+            "description": "Dataset ID"
+          },
+          "apifyConsoleUrl": {
+            "type": "string",
+            "description": "Personalized Apify Console link to the dataset; present only for Console sessions"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "Dataset items"
+          },
+          "itemCount": {
+            "type": "number",
+            "description": "Number of items returned"
+          },
+          "totalItemCount": {
+            "type": "number",
+            "description": "Total items in dataset"
+          },
+          "offset": {
+            "type": "number",
+            "description": "Offset used for pagination"
+          },
+          "limit": {
+            "type": "number",
+            "description": "Limit used for pagination"
+          },
+          "summary": {
+            "type": "string",
+            "description": "Summary of the result"
+          },
+          "nextStep": {
+            "type": "string",
+            "description": "One follow-up action with tool name"
+          }
+        },
+        "required": [
+          "datasetId",
+          "items",
+          "itemCount",
+          "totalItemCount",
+          "offset",
+          "limit",
+          "summary",
+          "nextStep"
+        ]
+      },
+      "annotations": {
+        "title": "Get dataset items",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get-key-value-store-record",
+      "title": "Get key-value store record",
+      "description": "Get the value stored under a specific key in a key-value store — a single record, not a listing of all keys.\nRequires the exact key name.\nThe response preserves the original Content-Encoding; most clients handle decompression automatically.\nA record over 262144 bytes is returned as a link to download it, not as its value.\n\nUSAGE:\n- Use when you need to retrieve a specific record (JSON, text, or binary) from a store.\n\nUSAGE EXAMPLES:\n- user_input: Get record INPUT from store abc123\n- user_input: Get record data.json from store username~my-store",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "keyValueStoreId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "description": "Key-value store ID, name (resolved against your own key-value stores), or full name as username~name."
+          },
+          "recordKey": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "description": "Key of the record to retrieve."
+          }
+        },
+        "required": [
+          "keyValueStoreId",
+          "recordKey"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "keyValueStoreId": {
+            "type": "string",
+            "description": "Key-value store ID"
+          },
+          "key": {
+            "type": "string",
+            "description": "Record key"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "array"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The stored value (JSON, text, or binary)"
+          },
+          "contentType": {
+            "type": "string",
+            "description": "MIME type of the stored value"
+          },
+          "summary": {
+            "type": "string",
+            "description": "Summary of the result"
+          }
+        },
+        "required": [
+          "keyValueStoreId",
+          "key",
+          "value",
+          "summary"
+        ]
+      },
+      "annotations": {
+        "title": "Get key-value store record",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "abort-actor-run",
+      "title": "Abort Actor run",
+      "description": "Abort an Actor run that is currently starting or running.\nFor runs with status SUCCEEDED, FAILED, ABORTING, ABORTED, or TIMED-OUT, this call has no effect.\nThe results will include the updated run details after the abort request.\n\nUSAGE:\n- Use when you need to stop a run that is taking too long or misconfigured.\n\nUSAGE EXAMPLES:\n- user_input: Abort run y2h7sK3Wc\n- user_input: Gracefully abort run y2h7sK3Wc",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "runId": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The ID of the Actor run to abort."
+          },
+          "gracefully": {
+            "description": "If true, the Actor run will abort gracefully with a 30-second timeout.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "runId"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "runId": {
+            "type": "string",
+            "description": "Actor run ID"
+          },
+          "apifyConsoleUrl": {
+            "type": "string",
+            "description": "Personalized Apify Console link to the run; present only for Console sessions"
+          },
+          "actorId": {
+            "type": "string",
+            "description": "Stable Apify Actor ID from the run record"
+          },
+          "actorName": {
+            "type": "string",
+            "description": "\"username/actor-name\""
+          },
+          "status": {
+            "type": "string",
+            "description": "Run status: READY | RUNNING | TIMING-OUT | TIMED-OUT | ABORTING | ABORTED | SUCCEEDED | FAILED"
+          },
+          "statusMessage": {
+            "type": "string",
+            "description": "Pass-through from Apify run.statusMessage"
+          },
+          "exitCode": {
+            "type": "number",
+            "description": "Actor process exit code; populated for terminal states (especially FAILED)"
+          },
+          "startedAt": {
+            "type": "string",
+            "description": "ISO timestamp when the run started"
+          },
+          "finishedAt": {
+            "type": "string",
+            "description": "ISO timestamp when the run finished (terminal states only)"
+          },
+          "stats": {
+            "type": "object",
+            "description": "Run statistics",
+            "properties": {
+              "runTimeSecs": {
+                "type": "number"
+              },
+              "computeUnits": {
+                "type": "number"
+              },
+              "memMaxBytes": {
+                "type": "number"
+              }
+            }
+          },
+          "storages": {
+            "type": "object",
+            "description": "Dataset and key-value store metadata, keyed by alias. \"default\" is always the primary entry.",
+            "properties": {
+              "datasets": {
+                "type": "object",
+                "description": "Map of dataset alias → metadata. Key \"default\" is always the run's primary dataset.",
+                "properties": {
+                  "default": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "Dataset ID"
+                      },
+                      "apifyConsoleUrl": {
+                        "type": "string",
+                        "description": "Personalized Apify Console link to the dataset; present only for Console sessions"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "itemCount": {
+                        "type": "number"
+                      },
+                      "inflatedBytes": {
+                        "type": "number",
+                        "description": "Approximate uncompressed byte size of the dataset. Use with itemCount to pick limit/fields before fetching."
+                      },
+                      "fields": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Paths that work as a fields selection (e.g. [\"results\", \"metadata.url\"]); an array field appears by its top-level name."
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ]
+                  }
+                },
+                "required": [
+                  "default"
+                ],
+                "additionalProperties": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Dataset ID"
+                    },
+                    "apifyConsoleUrl": {
+                      "type": "string",
+                      "description": "Personalized Apify Console link to the dataset; present only for Console sessions"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "itemCount": {
+                      "type": "number"
+                    },
+                    "inflatedBytes": {
+                      "type": "number",
+                      "description": "Approximate uncompressed byte size of the dataset. Use with itemCount to pick limit/fields before fetching."
+                    },
+                    "fields": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Paths that work as a fields selection (e.g. [\"results\", \"metadata.url\"]); an array field appears by its top-level name."
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              },
+              "keyValueStores": {
+                "type": "object",
+                "description": "Map of key-value store alias → metadata. Key \"default\" is always the run's primary store.",
+                "properties": {
+                  "default": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "Key-value store ID"
+                      },
+                      "apifyConsoleUrl": {
+                        "type": "string",
+                        "description": "Personalized Apify Console link to the store; present only for Console sessions"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "keyCount": {
+                        "type": "number",
+                        "description": "Total number of keys (omitted when truncated)"
+                      },
+                      "keys": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Up to 50 key names"
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ]
+                  }
+                },
+                "required": [
+                  "default"
+                ],
+                "additionalProperties": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Key-value store ID"
+                    },
+                    "apifyConsoleUrl": {
+                      "type": "string",
+                      "description": "Personalized Apify Console link to the store; present only for Console sessions"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "keyCount": {
+                      "type": "number",
+                      "description": "Total number of keys (omitted when truncated)"
+                    },
+                    "keys": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Up to 50 key names"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              }
+            }
+          },
+          "tip": {
+            "type": "object",
+            "description": "Advisory guidance RAG Web Browser wrote to its key-value store under the reserved \"TIP\" key",
+            "properties": {
+              "message": {
+                "type": "string",
+                "description": "Truncated to 300 characters, with a trailing ellipsis if the Actor's message was longer"
+              },
+              "level": {
+                "type": "string",
+                "enum": [
+                  "info",
+                  "warning"
+                ],
+                "description": "Omitted when the Actor wrote an unrecognized level"
+              },
+              "recommendedActorId": {
+                "type": "string",
+                "description": "Apify Actor ID the tip recommends, when it names one"
+              },
+              "caveat": {
+                "type": "string",
+                "description": "Present when this session cannot run the Actor the tip recommends"
+              }
+            },
+            "required": [
+              "message"
+            ]
+          },
+          "summary": {
+            "type": "string",
+            "description": "Past-tense summary of the run state"
+          },
+          "nextStep": {
+            "type": "string",
+            "description": "One primary follow-up action with identifiers interpolated"
+          }
+        },
+        "required": [
+          "runId",
+          "actorId",
+          "status",
+          "storages",
+          "summary",
+          "nextStep"
+        ]
+      },
+      "annotations": {
+        "title": "Abort Actor run",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ],
+  "version": "0.23.0"
+}
