@@ -1,0 +1,23 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "jet-elation-ai-tools",
+  "version": "1.0.0",
+  "description": "Five Apify Actors in one MCP server: 3D assets, token safety, SVG icons, supply-chain hazards, and startup names.",
+  "author": {
+    "name": "Jet Elation",
+    "url": "https://apify.com/jet_elation"
+  },
+  "homepage": "https://github.com/Matsuda681/jet-elation-ai-tools",
+  "repository": "https://github.com/Matsuda681/jet-elation-ai-tools",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "apify",
+    "ai-agents",
+    "3d-assets",
+    "token-safety",
+    "svg-icons",
+    "supply-chain",
+    "startup-tools"
+  ]
+}
