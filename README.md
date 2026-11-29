@@ -76,6 +76,15 @@ This repository contains the manifest in `server.json`. If the repository owner 
 
 See `directory-submissions.md` for the full submission checklist. Run `.\check-distribution.ps1` to check the Official MCP Registry, Glama, PulseMCP, mcp.so, and the five Apify Actors.
 
+## Revenue check
+
+Run `.\check-revenue.ps1` to summarize charged events and revenue from recent Actor runs. The authoritative views are:
+
+- **Revenue, costs, profit, users:** https://console.apify.com/actors/insights/analytics
+- **Payout invoices and billing details:** https://console.apify.com/actors/insights/payouts
+
+Your own test runs do not show as revenue; `eventUsage` is omitted for runs started by the Actor owner.
+
 ## Pricing
 
 Pay-per-event. Current prices: 3D asset $0.005/record, token $0.01/token, SVG $0.003/icon, hazard $0.01/record, startup name $0.02/candidate. See each Actor page for current pricing.
