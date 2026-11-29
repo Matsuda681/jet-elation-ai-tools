@@ -124,8 +124,8 @@ Give Claude and Cursor Five Apify Tools with One MCP Connection
 - [ ] Create the public GitHub repository and push `README.md`, `server.json`, and the MCP config.
 - [ ] Confirm `server.json` uses the `Matsuda681` namespace.
 - [ ] Publish to the Official MCP Registry.
-- [ ] Submit to mcp.so as a Remote Server.
-- [ ] Add the server on Glama.
+- [x] mcp.so skipped: paid-only ($39).
+- [x] Glama auto-imports from the Official Registry; claim the listing when it appears.
 - [ ] Post the X/LinkedIn copy.
 - [ ] Write the dev.to tutorial.
 - [ ] Share in relevant Reddit/Discord communities where self-promotion is allowed.

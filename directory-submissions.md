@@ -21,9 +21,9 @@ Last checked: 2026-11-29.
 | Destination | Where to look | Status |
 |---|---|---|
 | **Official MCP Registry** | https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.Matsuda681/jet-elation-ai-tools | ✅ active, v1.0.0 |
-| **Glama** | https://glama.ai/mcp/connectors/io.github.Matsuda681/jet-elation-ai-tools | ✅ auto-listed as MCP Connector (untested) |
+| **Glama** | https://glama.ai/mcp/connectors/io.github.Matsuda681/jet-elation-ai-tools | ✅ auto-listed as MCP Connector; health check unhealthy until a test profile is added |
 | **PulseMCP** | https://www.pulsemcp.com/servers?search=jet-elation-ai-tools | ⏳ not listed yet; submissions paused, registry pickup may take time |
-| **mcp.so** | https://mcp.so/servers?q=jet-elation-ai-tools | ⏳ not listed yet; manual submission required |
+| **mcp.so** | https://mcp.so/servers?q=jet-elation-ai-tools | ⏳ not listed; paid-only $39; account deletion requested |
 | **Apify MCP** | https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor | ✅ actors live and callable |
 | **Smithery** | https://smithery.ai | closed (MCP proxy shut down 2026-10-31) |
 
@@ -172,23 +172,24 @@ Docs: https://github.com/modelcontextprotocol/registry/tree/main/docs
 
 ## 2. mcp.so
 
-Submit as a **Remote Server**.
+**Status: paid-only, skipped.** As of 2026-11-29, both the Remote Server and MCP Server forms only offer a $39 one-time paid listing. No free-review option is displayed.
 
-- Form: https://mcp.so/submit?type=remote-server
-- Use the combined MCP URL above.
-- Free submissions go through review; a $39 one-time paid listing publishes immediately with a verified badge and featured placement.
-- Add the GitHub repository URL if you created one.
-- Use the listing copy above.
+- Do not list unless you choose to pay $39.
+- The GitHub OAuth account created during evaluation is being deleted. An account-deletion request was submitted through mcp.so Support Tickets on 2026-11-29.
+- If you later choose to pay: https://mcp.so/submit?type=remote-server, use the combined MCP URL and the listing copy above.
 
 ---
 
 ## 3. Glama
 
+Glama is free and imports the Official MCP Registry hourly.
+
 - Directory: https://glama.ai/mcp/servers
-- Click **Add Server**.
-- Use the GitHub repository URL if available, or the remote MCP URL.
-- Use the listing copy above.
-- Glama may inspect the server and assign quality/license/maintenance grades.
+- Auto-imported connector: https://glama.ai/mcp/connectors/io.github.Matsuda681/jet-elation-ai-tools
+- Server listing: https://glama.ai/mcp/servers/Matsuda681/jet-elation-ai-tools
+- A Glama account was created to claim the listing. No manual submission is required.
+- The listing is live but currently **Unhealthy** because Glama's health check cannot authenticate to the Apify MCP endpoint. To fix it, claim the connector and add a test Apify token under **Admin → Test Profile**. This is optional; the listing remains visible.
+- If the listing does not appear, use **Add Server → Hosted endpoint** with the combined MCP URL. The "Runs from source" tab requires the server implementation in the GitHub repo, so use "Hosted endpoint".
 
 ---
 
@@ -248,6 +249,8 @@ startup name, domain availability, brand name checker
 ## Pre-submission checklist
 
 - [x] Published to the Official MCP Registry as `io.github.Matsuda681/jet-elation-ai-tools`.
+- [x] Glama auto-imported the connector from the Official Registry.
+- [x] mcp.so skipped because it is paid-only ($39); account deletion requested.
 - [ ] All five public Actors are reachable through the combined MCP URL.
 - [ ] OAuth connection works in at least one client (Claude Desktop, Cursor, or VS Code).
 - [ ] Each Actor page has the new title and SEO description.
