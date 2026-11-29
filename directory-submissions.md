@@ -28,7 +28,7 @@ Last checked: 2026-11-29.
 | **mcpservers.org** | https://mcpservers.org/ | ✅ free submission sent 2026-11-29; review within 2 weeks |
 | **mcp.directory** | https://mcp.directory/ | ✅ free submission sent 2026-11-29; review within 24 hours |
 | **MCP Market** | https://mcpmarket.com/ | ⏳ free queue not available on the form; $29 paid option only; skipped |
-| **Cursor Directory** | https://cursor.directory/plugins/new | ⏳ free; GitHub OAuth authorization pending |
+| **Cursor Directory** | https://cursor.directory/plugins/jet-elation-ai-tools | ✅ free submission sent 2026-11-29; plugin pending security scan |
 | **Cline** | https://github.com/cline/mcp-marketplace | ⏳ free; requires logo + Cline installation test |
 | **GitHub MCP Registry** | https://github.com/mcp | ⏳ free but curated; not immediate |
 | **Smithery** | https://smithery.ai | closed (MCP proxy shut down 2026-10-31) |
@@ -42,7 +42,7 @@ Run `.\check-distribution.ps1` to check these automatically.
 - **mcpservers.org** — free submission sent. Category: Development. Remote URL and OAuth scheme included. Confirmation: “送信完了”. Review within 2 weeks.
 - **mcp.directory** — free submission sent for `https://github.com/Matsuda681/jet-elation-ai-tools`. Confirmation: “Server Submitted!”. Review within 24 hours.
 - **MCP Market** — skipped. The form only offers the $29 paid listing; no free queue is exposed.
-- **Cursor Directory** — free, but GitHub OAuth authorization is pending. The repo now includes `.mcp.json`.
+- **Cursor Directory** — free plugin submitted at https://cursor.directory/plugins/jet-elation-ai-tools. It is hidden until the security scan finishes.
 - **Cline** — not submitted. Requires a 400×400 logo and a Cline installation test.
 - **GitHub MCP Registry** — not submitted. Curated onboarding; not immediate.
 
