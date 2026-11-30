@@ -16,35 +16,44 @@ The museum-art Actor is private and is not included until it is published.
 
 ## Where to check pickup
 
-Last checked: 2026-11-29.
+Last checked: 2026-11-30.
 
 | Destination | Where to look | Status |
 |---|---|---|
 | **Official MCP Registry** | https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.Matsuda681/jet-elation-ai-tools | ✅ active, v1.0.0 |
-| **Glama** | https://glama.ai/mcp/connectors/io.github.Matsuda681/jet-elation-ai-tools | ✅ auto-listed; account deleted; listing may remain; health check unhealthy |
+| **Glama** | https://glama.ai/mcp/connectors/io.github.Matsuda681/jet-elation-ai-tools | ✅ live but Unhealthy (0% uptime; auth/test profile missing) |
 | **PulseMCP** | https://www.pulsemcp.com/servers?search=jet-elation-ai-tools | ⏳ not listed yet; submissions paused, registry pickup may take time |
 | **mcp.so** | https://mcp.so/servers?q=jet-elation-ai-tools | ⏳ not listed; paid-only $39; account deletion requested |
 | **Apify MCP** | https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor | ✅ actors live and callable |
-| **mcpservers.org** | https://mcpservers.org/ | ✅ free submission sent 2026-11-29; review within 2 weeks |
-| **mcp.directory** | https://mcp.directory/ | ✅ free submission sent 2026-11-29; review within 24 hours |
+| **mcpservers.org** | https://mcpservers.org/servers/matsuda681/jet-elation-ai-tools | ✅ **LIVE** as of 2026-11-30; indexed in multiple languages |
+| **mcp.directory** | https://mcp.directory/ | ⏳ submitted; listing page 404 as of 2026-11-30 (review pending) |
 | **MCP Market** | https://mcpmarket.com/ | ⏳ free queue not available on the form; $29 paid option only; skipped |
-| **Cursor Directory** | https://cursor.directory/plugins/jet-elation-ai-tools | ✅ free submission sent 2026-11-29; plugin pending security scan |
+| **Cursor Directory** | https://cursor.directory/plugins/jet-elation-ai-tools | ✅ LIVE as of 2026-11-30; Add to Cursor available |
 | **Cline** | https://github.com/cline/mcp-marketplace | ⏳ free; requires logo + Cline installation test |
 | **GitHub MCP Registry** | https://github.com/mcp | ⏳ free but curated; not immediate |
-| **Awesome Remote MCP Servers** | https://github.com/punkpeye/awesome-remote-mcp-servers/pull/6420 | ✅ PR #6420 created; CI check passed; pending review |
-| **LobeHub** | https://lobehub.com/mcp | ✅ published 2026-11-29 as `matsuda681-jet-elation-ai-tools@0.23.0`; enrichment processing |
+| **Awesome Remote MCP Servers** | https://github.com/punkpeye/awesome-remote-mcp-servers/pull/6420 | ⏳ PR #6420 open; CI passed; not merged (no comments as of 2026-11-30) |
+| **LobeHub** | https://lobehub.com/mcp | ⏳ not_validated; public page 404 as of 2026-11-30 |
 | **Smithery** | https://smithery.ai | closed (MCP proxy shut down 2026-10-31) |
 
 The Official MCP Registry is the canonical source. If the entry is active there, aggregators can pull it. Glama already did. PulseMCP and mcp.so may lag or require manual submission.
 
 Run `.\check-distribution.ps1` to check these automatically.
 
+### Traffic / conversion check (2026-11-30)
+
+- **mcpservers.org** and **Cursor Directory** are live and indexed among the new listings.
+- Last 1,000 Actor runs: **API 3 / CLI 9 / MCP 0 / APIFY_AI 0**.
+- Charged events: **0**. Revenue: **$0.00**.
+- Public Actor stats: **1 total user, 0 monthly users, 0 reviews, 0 bookmarks** per Actor.
+- LobeHub `not_validated`; mcp.directory 404; Cursor Directory security scan pending; Awesome Remote PR open; Glama Unhealthy.
+- Conclusion: the listings have not yet produced measurable Actor runs or revenue. mcpservers.org is the first live listing.
+
 ### Free submissions executed (2026-11-29)
 
 - **mcpservers.org** — free submission sent. Category: Development. Remote URL and OAuth scheme included. Confirmation: “送信完了”. Review within 2 weeks.
 - **mcp.directory** — free submission sent for `https://github.com/Matsuda681/jet-elation-ai-tools`. Confirmation: “Server Submitted!”. Review within 24 hours.
 - **MCP Market** — skipped. The form only offers the $29 paid listing; no free queue is exposed.
-- **Cursor Directory** — free plugin submitted at https://cursor.directory/plugins/jet-elation-ai-tools. It is hidden until the security scan finishes.
+- **Cursor Directory** — LIVE at https://cursor.directory/plugins/jet-elation-ai-tools with an "Add to Cursor" install button.
 - **Awesome Remote MCP Servers** — PR #6420 opened with the Glama connector badge. The `check-submission` CI passed. Pending maintainer review.
 - **LobeHub** — published as `matsuda681-jet-elation-ai-tools@0.23.0`. Status is `not_validated` while repository enrichment runs; the public page appears after validation.
 - **Cline** — not submitted. Requires a 400×400 logo and a Cline installation test.
