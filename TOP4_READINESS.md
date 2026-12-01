@@ -115,7 +115,7 @@ Result: `status: installed`, no warnings. The test used `CLINE_MCP_SETTINGS_PATH
 | **Cursor Directory** | live | `https://cursor.directory/plugins/jet-elation-ai-tools` |
 | **mcp.directory** | already submitted | Duplicate submission shows "This repository has already been submitted. We'll review it soon!" |
 | **Cline** | issue submitted | `https://github.com/cline/mcp-marketplace/issues/4302` |
-| **Glama** | live, ownership verified | 0% uptime. Test profile is set to OAuth 2.0; the remaining step is Apify login/authorize. |
+| **Glama** | live, ownership verified, **Healthy** | OAuth 2.0 test profile passed; uptime is recovering (4.5% over the last 24h at first check). |
 | **PulseMCP** | paused | Registry pickup may happen later. |
 | **mcp.so** | paid only | $39; account deletion requested. |
 | **MCP Market** | paid only | $29; skipped. |
@@ -128,11 +128,11 @@ The form accepted the repo on 2026-11-29. A second submission on 2026-12-01 retu
 
 ### Glama
 
-Ownership is verified. The test profile was switched to **OAuth 2.0** so Glama can authenticate without a static API token. The remaining step is the Apify OAuth login/authorize flow:
+Ownership is verified. The test profile uses **OAuth 2.0**, so Glama authenticates without a static API token.
 
-`https://console.apify.com/sign-in?returnUrl=%2Fauthorize%2Foauth...`
-
-After Apify authorization, run **Test Connection** in the Glama test profile. The OAuth route avoids pasting a full account token into Glama.
+- Test Connection: **success — 378 ms — Healthy**
+- Public connector page: **Healthy**, uptime 4.5% over the last 24 hours at first check; it will rise as new checks pass.
+- No full account token was pasted into Glama.
 
 ---
 
@@ -150,7 +150,7 @@ Public repo: latest `main`.
 
 ## Remaining blockers
 
-- Glama ownership is verified; the OAuth 2.0 test profile needs the user's Apify login/authorize.
+- Glama is Healthy; monitor uptime as the 24-hour window rolls over.
 - mcp.directory and Cline are pending review.
 - Awesome Remote MCP Servers PR is waiting for a maintainer.
 - LobeHub and the Official Registry need a version bump after future metadata changes.

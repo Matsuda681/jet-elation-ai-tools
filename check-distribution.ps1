@@ -40,7 +40,8 @@ try {
 try {
     $glama = Invoke-WebRequest -Uri $glamaUrl -UseBasicParsing -Headers $browserHeaders
     if ($glama.Content -match 'Jet Elation') {
-        Write-Host '[OK] Glama: listed' -ForegroundColor Green
+        $health = if ($glama.Content -match 'Unhealthy') { 'Unhealthy' } elseif ($glama.Content -match 'Healthy') { 'Healthy' } else { 'unknown' }
+        Write-Host "[OK] Glama: listed, health=$health" -ForegroundColor Green
     } else {
         Write-Host '[--] Glama: page exists but name not found' -ForegroundColor Yellow
     }
