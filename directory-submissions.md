@@ -231,8 +231,10 @@ Glama is free and imports the Official MCP Registry hourly.
 - Directory: https://glama.ai/mcp/servers
 - Auto-imported connector: https://glama.ai/mcp/connectors/io.github.Matsuda681/jet-elation-ai-tools
 - Server listing: https://glama.ai/mcp/servers/Matsuda681/jet-elation-ai-tools
-- The Glama account used during evaluation has been deleted. The auto-imported connector may remain because it is derived from the Official Registry.
-- The listing is live but currently **Unhealthy** because Glama's health check cannot authenticate to the Apify MCP endpoint. To fix it, claim the connector and add a test Apify token under **Admin → Test Profile**. This is optional; the listing remains visible.
+- The Glama account used during evaluation has been deleted. The auto-imported connector remains because it is derived from the Official Registry.
+- Claim URL: https://glama.ai/sign-in?returnPath=%2Fmcp%2Fconnectors%2Fio.github.Matsuda681%2Fjet-elation-ai-tools%23claim-connector
+- The listing is live but **Unhealthy** because the health check cannot authenticate to the Apify MCP endpoint. To fix it, the user must finish GitHub sign-in, claim the connector, and add a test Apify token under **Admin → Test Profile**. This is optional; the listing remains visible.
+- Do not paste a full account token into Glama without consent. Prefer a dedicated least-privilege token if Apify provides one for this purpose.
 - If the listing does not appear, use **Add Server → Hosted endpoint** with the combined MCP URL. The "Runs from source" tab requires the server implementation in the GitHub repo, so use "Hosted endpoint".
 
 ---
