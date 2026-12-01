@@ -1,6 +1,6 @@
 # Jet Elation AI Tools
 
-Five Apify Actors, one MCP server for AI agents. Connect once with Apify OAuth and let Claude, Cursor, VS Code, Cline, or your own agent use:
+Five Apify Actors, one MCP server for AI agents. Connect once with Apify OAuth and let Claude, Cursor, VS Code, Codex, OpenCode, Gemini CLI, Cline, or your own agent use:
 
 - 3D asset search across Poly Haven, ambientCG, and Sketchfab
 - Token safety checks for EVM and Solana
@@ -57,6 +57,30 @@ The server also loads `get-actor-run`, `get-dataset-items`, `get-key-value-store
 
 All five tools are **read-only**. They never write to upstream services, sign transactions, register domains, or send alerts.
 
+Some MCP clients show Actor tools as **destructive** because the hosted Apify MCP server applies a conservative default to every Actor tool. For these five tools that hint is not accurate; approve the specific tool after reviewing its input.
+
+## Client setup
+
+| Client | Setup |
+|---|---|
+| **Claude Desktop** | Settings → Connectors → Add custom connector → paste the MCP URL |
+| **Claude Code** | `claude mcp add --transport http jet-elation "<URL>"`, then `/mcp` |
+| **Cursor** | [Add to Cursor](https://cursor.directory/plugins/jet-elation-ai-tools) or `.cursor/mcp.json` |
+| **VS Code** | `.vscode/mcp.json` with `type: "http"` and the URL |
+| **Codex CLI** | `codex mcp add jet-elation --url "<URL>"`, then `codex mcp login jet-elation` |
+| **OpenCode** | `opencode mcp add jet-elation --global --url "<URL>"`, then `/mcps` |
+| **Gemini CLI** | `gemini mcp add --transport http jet-elation "<URL>" --scope user` |
+| **Cline** | `cline mcp add jet-elation "<URL>" --transport streamableHttp --yes` |
+
+Full copy-paste configs: [MCP_CLIENTS.md](MCP_CLIENTS.md).
+
+## REST API and native tool calling
+
+- REST and `apify-client` examples: [API.md](API.md)
+- OpenAI/Anthropic function schemas: [native-tools.json](native-tools.json)
+- OpenAPI: `https://api.apify.com/v2/acts/jet_elation~<actor>/builds/default/openapi.json`
+- MCP smoke test: `node test-mcp.mjs` with `APIFY_TOKEN` set
+
 ## Example prompts
 
 ```text
@@ -74,6 +98,11 @@ Check whether "veloxpulse" is available as a .com/.io domain, npm package, PyPI 
 ## Links
 
 - Website: https://apify.com/jet_elation
+- REST / SDK / native tools: [API.md](API.md)
+- MCP client setup: [MCP_CLIENTS.md](MCP_CLIENTS.md)
+- Native tool schemas: [native-tools.json](native-tools.json)
+- Agent guide: [AI_AGENTS.md](AI_AGENTS.md)
+- LLM install guide: [llms-install.md](llms-install.md)
 - 3D: https://apify.com/jet_elation/unified-3d-pbr-asset-search.md
 - Token: https://apify.com/jet_elation/multichain-token-safety-auditor.md
 - SVG: https://apify.com/jet_elation/unified-svg-icons-and-brand-logos.md
@@ -82,7 +111,14 @@ Check whether "veloxpulse" is available as a .com/.io domain, npm package, PyPI 
 
 ## Registry
 
-Published on the Official MCP Registry as [`io.github.Matsuda681/jet-elation-ai-tools`](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.Matsuda681/jet-elation-ai-tools).
+Published on the Official MCP Registry as [`io.github.Matsuda681/jet-elation-ai-tools@1.0.1`](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.Matsuda681/jet-elation-ai-tools).
+
+Live listings:
+
+- [LobeHub](https://lobehub.com/mcp/matsuda681-jet-elation-ai-tools) — published `0.25.0`
+- [mcpservers.org](https://mcpservers.org/servers/matsuda681/jet-elation-ai-tools)
+- [Cursor Directory](https://cursor.directory/plugins/jet-elation-ai-tools) — Add to Cursor
+- [Cline submission #4302](https://github.com/cline/mcp-marketplace/issues/4302) — pending review
 
 This repository contains the manifest in `server.json`. If the repository owner changes, update the `name` and `repository` fields before publishing a new version.
 

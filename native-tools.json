@@ -1,0 +1,909 @@
+{
+  "generatedAt": "2026-12-01T05:01:20.458Z",
+  "note": "Native tool schemas generated from each Actor's public OpenAPI spec. All five tools are read-only and pay-per-event.",
+  "openai": [
+    {
+      "type": "function",
+      "function": {
+        "name": "search_3d_assets",
+        "description": "Search Poly Haven, ambientCG, and Sketchfab for 3D models, PBR textures, and HDRIs. Returns license signals and direct download URLs. Read-only; pay-per-event. Use when the user asks for a 3D asset, texture, HDRI, CC0 asset, or glTF/GLB download.",
+        "parameters": {
+          "type": "object",
+          "required": [
+            "query"
+          ],
+          "properties": {
+            "query": {
+              "title": "Search query",
+              "minLength": 1,
+              "maxLength": 200,
+              "type": "string",
+              "description": "What to search for across 3D models, PBR textures, and HDRIs (for example: 'wooden chair', 'mossy stone wall', 'forest HDRI'). Poly Haven results are filtered locally by this query; ambientCG and Sketchfab use their official search endpoints."
+            },
+            "sources": {
+              "title": "Sources",
+              "minItems": 1,
+              "maxItems": 3,
+              "uniqueItems": true,
+              "type": "array",
+              "description": "Choose one or more free public sources. Poly Haven and ambientCG provide CC0 assets with direct download links. Sketchfab provides search metadata only; its binary downloads require the official page or an OAuth token.",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "polyhaven",
+                  "ambientcg",
+                  "sketchfab"
+                ]
+              },
+              "default": [
+                "polyhaven",
+                "ambientcg",
+                "sketchfab"
+              ]
+            },
+            "assetType": {
+              "title": "Asset type",
+              "enum": [
+                "all",
+                "models",
+                "textures",
+                "hdris"
+              ],
+              "type": "string",
+              "description": "Filter by asset kind. 'models' returns 3D models, 'textures' returns PBR materials/textures, 'hdris' returns environment maps, and 'all' searches every supported kind.",
+              "default": "all"
+            },
+            "preferredResolution": {
+              "title": "Preferred resolution",
+              "enum": [
+                "1k",
+                "2k",
+                "4k"
+              ],
+              "type": "string",
+              "description": "Preferred texture/HDRI/model resolution. If a source does not offer this exact resolution, the adapter falls back to the closest available resolution and reports the actual resolution for every download.",
+              "default": "1k"
+            },
+            "commercialSafeOnly": {
+              "title": "Commercial-safe licenses only",
+              "type": "boolean",
+              "description": "Keep only records that are safe for commercial use. Poly Haven and ambientCG are CC0. For Sketchfab, this restricts the upstream query to CC0, CC BY, and CC BY-SA and also verifies the returned license locally. Turn off to include non-commercial Sketchfab results with `commercialUseAllowed: false`.",
+              "default": true
+            },
+            "cc0Only": {
+              "title": "CC0 only",
+              "type": "boolean",
+              "description": "Keep only CC0 records. This removes Sketchfab CC BY, CC BY-SA, and non-commercial results. Poly Haven and ambientCG assets are CC0. CC0 has no attribution requirement, but source attribution is still included in the output.",
+              "default": false
+            },
+            "maxResults": {
+              "title": "Maximum results",
+              "minimum": 1,
+              "maximum": 200,
+              "type": "integer",
+              "description": "Maximum number of normalized asset records to write to the dataset, from 1 to 200. Sources are interleaved fairly so one API cannot fill the whole result set. Pay-per-event charging occurs only for records actually written.",
+              "default": 20
+            },
+            "useMockData": {
+              "title": "Use offline mock data",
+              "type": "boolean",
+              "description": "Use cached API responses from `fixtures/mock_data.json` instead of making any network requests. Useful for offline demos, CI, and pay-per-event tests. License filtering, normalization, deduplication, dataset writes, and charging still run normally.",
+              "default": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "check_token_safety",
+        "description": "Batch-screen EVM and Solana tokens for honeypot, rug pull, mint/freeze authority, LP lock, holder concentration, tax, and liquidity risk. Returns a 0-100 safety score per token. Read-only; pay-per-event. Use before a swap or token listing.",
+        "parameters": {
+          "type": "object",
+          "required": [
+            "tokenAddresses"
+          ],
+          "properties": {
+            "tokenAddresses": {
+              "title": "Token addresses",
+              "minItems": 1,
+              "maxItems": 100,
+              "type": "array",
+              "description": "Batch-screen up to 100 EVM ERC-20 contract addresses (0x followed by 40 hex characters) or Solana SPL mint addresses (32-44 base58 characters). Each valid token gets one normalized safety record. Invalid formats are skipped, written to the SUMMARY diagnostics, and never charged. Duplicate addresses are removed case-insensitively for EVM.",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              }
+            },
+            "chainHint": {
+              "title": "Chain hint",
+              "enum": [
+                "auto",
+                "solana",
+                "ethereum",
+                "base",
+                "bsc",
+                "arbitrum",
+                "polygon"
+              ],
+              "type": "string",
+              "description": "Use 'auto' to detect the chain from the address format and the deepest DEX Screener pair. Pin 'solana' or an EVM chain to restrict pair selection and skip unnecessary cross-chain lookups. A hint that does not match the address format rejects that address without charging.",
+              "default": "auto"
+            },
+            "maxTokens": {
+              "title": "Maximum tokens to audit",
+              "minimum": 1,
+              "maximum": 100,
+              "type": "integer",
+              "description": "Batch size for this run: maximum number of valid, unique token addresses to audit, from 1 to 100. Set this to 100 for a full batch. Additional valid addresses are reported as truncated and are not processed or charged.",
+              "default": 20
+            },
+            "useMockData": {
+              "title": "Use offline mock data",
+              "type": "boolean",
+              "description": "Use bundled DEX Screener, GoPlus, and RugCheck fixtures instead of making network requests. Normalization, scoring, dataset writes, and pay-per-event charging still run. Useful for local development, CI, and MCP integration tests.",
+              "default": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "search_svg_icons",
+        "description": "Search Iconify, SVGL, and Simple Icons for SVG icons and brand logos. Returns raw SVG, recolored SVG, React TSX, data URIs, and license signals. Read-only; pay-per-event. Use for UI icons, brand logos, and React icon components.",
+        "parameters": {
+          "type": "object",
+          "required": [
+            "query"
+          ],
+          "properties": {
+            "query": {
+              "title": "Search query",
+              "minLength": 1,
+              "maxLength": 200,
+              "type": "string",
+              "description": "Icon or brand to search for (for example: 'stripe', 'rocket', 'github', 'credit card'). Iconify uses its search API; SVGL and Simple Icons are filtered locally from their catalogs."
+            },
+            "sources": {
+              "title": "Sources",
+              "minItems": 1,
+              "maxItems": 3,
+              "uniqueItems": true,
+              "type": "array",
+              "description": "Choose one or more icon catalogs. Iconify provides UI icons and collection licenses; SVGL provides brand logos under an MIT catalog license; Simple Icons provides CC0 brand icons with trademark notices.",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "iconify",
+                  "svgl",
+                  "simple-icons"
+                ]
+              },
+              "default": [
+                "iconify",
+                "svgl",
+                "simple-icons"
+              ]
+            },
+            "customColor": {
+              "title": "Custom color",
+              "maxLength": 64,
+              "type": "string",
+              "description": "Optional color applied to monochrome SVGs, such as '#2563EB' or 'currentColor'. Hex, currentColor, CSS color names, rgb(), and hsl() are accepted. Multi-color brand logos keep their original colors and include a color note in metadata."
+            },
+            "includeReactComponent": {
+              "title": "Include React TSX component",
+              "type": "boolean",
+              "description": "Generate a ready-to-paste React/TypeScript component with JSX-safe camelCase attributes, className support, and SVGProps overrides.",
+              "default": true
+            },
+            "includeDataUri": {
+              "title": "Include data URI",
+              "type": "boolean",
+              "description": "Generate a data:image/svg+xml;utf8,... URI from the final SVG code for inline CSS, img src, or agent-friendly embedding.",
+              "default": false
+            },
+            "maxResults": {
+              "title": "Maximum results",
+              "minimum": 1,
+              "maximum": 100,
+              "type": "integer",
+              "description": "Maximum number of normalized icon records to write to the dataset, from 1 to 100. Only successfully fetched SVG records are emitted and charged.",
+              "default": 20
+            },
+            "useMockData": {
+              "title": "Use offline mock data",
+              "type": "boolean",
+              "description": "Use bundled API-shaped fixtures instead of network requests. Useful for offline testing, CI, and pay-per-event verification. SVG processing, record validation, dataset writes, and charging still run normally.",
+              "default": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "check_supply_chain_hazards",
+        "description": "Find earthquakes, floods, cyclones, wildfires, volcanoes, droughts, and landslides near factories, warehouses, ports, and suppliers. Returns distance-ranked alerts. Read-only; pay-per-event. Use for daily supplier, port, and site risk checks.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "sources": {
+              "title": "Sources",
+              "minItems": 1,
+              "maxItems": 3,
+              "uniqueItems": true,
+              "type": "array",
+              "description": "Official public feeds to query. All three sources are free, unauthenticated HTTPS APIs. GDACS failure is isolated and never stops USGS or NASA EONET.",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "usgs",
+                  "nasa_eonet",
+                  "gdacs"
+                ]
+              },
+              "default": [
+                "usgs",
+                "nasa_eonet",
+                "gdacs"
+              ]
+            },
+            "hazardTypes": {
+              "title": "Hazard types",
+              "minItems": 1,
+              "uniqueItems": true,
+              "type": "array",
+              "description": "Unified hazard categories to keep. `all` selects every category. USGS is skipped automatically when `earthquake` is not selected.",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "all",
+                  "earthquake",
+                  "cyclone_storm",
+                  "flood",
+                  "wildfire",
+                  "volcano",
+                  "drought",
+                  "landslide",
+                  "other"
+                ]
+              },
+              "default": [
+                "all"
+              ]
+            },
+            "lookbackDays": {
+              "title": "Lookback days",
+              "minimum": 1,
+              "maximum": 30,
+              "type": "integer",
+              "description": "How many days back to query. Applies to all three official APIs. Range: 1 to 30.",
+              "default": 7
+            },
+            "minEarthquakeMagnitude": {
+              "title": "Minimum earthquake magnitude",
+              "minimum": 0,
+              "maximum": 10,
+              "type": "number",
+              "description": "Minimum magnitude for earthquakes. Passed to the USGS FDSN query and also applied locally to USGS and GDACS earthquake records when a magnitude is available.",
+              "default": 4.5
+            },
+            "minAlertLevel": {
+              "title": "Minimum alert level",
+              "enum": [
+                "ALL",
+                "ORANGE_AND_RED",
+                "RED_ONLY"
+              ],
+              "type": "string",
+              "description": "Unified urgency filter. ALL keeps GREEN, ORANGE, and RED. ORANGE_AND_RED drops GREEN. RED_ONLY keeps only RED. USGS PAGER/magnitude, GDACS alert levels, and conservative EONET derivations are normalized to the same scale.",
+              "default": "ALL"
+            },
+            "watchLocations": {
+              "title": "Watch locations",
+              "type": "array",
+              "description": "Batch-monitor your factories, warehouses, stores, ports, offices, and suppliers. Each hazard is measured against every location with the Haversine formula. Each item needs `name`, `lat` (WGS84), `lon` (WGS84), and optional `radiusKm` (default 100). Use the prefilled Tokyo Port example or add your own sites.",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "title": "Location name",
+                    "type": "string",
+                    "description": "Human-readable label used in `affectedWatchLocations`.",
+                    "maxLength": 120
+                  },
+                  "lat": {
+                    "title": "Latitude",
+                    "type": "number",
+                    "description": "WGS84 latitude, -90 to 90.",
+                    "minimum": -90,
+                    "maximum": 90
+                  },
+                  "lon": {
+                    "title": "Longitude",
+                    "type": "number",
+                    "description": "WGS84 longitude, -180 to 180.",
+                    "minimum": -180,
+                    "maximum": 180
+                  },
+                  "radiusKm": {
+                    "title": "Alert radius (km)",
+                    "type": "number",
+                    "description": "A hazard within this great-circle distance is marked `withinRadius: true`. Range: 1 to 20000. Default: 100.",
+                    "default": 100,
+                    "minimum": 1,
+                    "maximum": 20000
+                  }
+                },
+                "required": [
+                  "name",
+                  "lat",
+                  "lon"
+                ],
+                "additionalProperties": false
+              },
+              "default": []
+            },
+            "onlyMatchingLocations": {
+              "title": "Only return hazards within a watch radius",
+              "type": "boolean",
+              "description": "When true, hazards outside every `radiusKm` are dropped before dataset writes and before charging. If nothing matches, the run succeeds with zero records and zero 'hazard-returned' charges — ideal for daily n8n/Make schedules. When false, all filtered hazards are returned with distances to every watch location.",
+              "default": false
+            },
+            "maxResults": {
+              "title": "Maximum results",
+              "minimum": 1,
+              "maximum": 200,
+              "type": "integer",
+              "description": "Maximum hazard records written to the dataset, from 1 to 200. Records are ordered globally by alert level, then nearest watch location, then recency. Charging occurs only for written records.",
+              "default": 50
+            },
+            "useMockData": {
+              "title": "Use offline mock data",
+              "type": "boolean",
+              "description": "Run against `fixtures/mock_data.json` without any network requests. Normalization, Haversine distances, filtering, deduplication, dataset writes, and pay-per-event charging still execute. Useful for CI and MCP demos.",
+              "default": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "check_startup_names",
+        "description": "Batch-audit startup, product, or brand names across RDAP domains, DNS, npm, PyPI, crates.io, RubyGems, Docker Hub, GitHub, GitLab, and Bluesky. Returns a Brand Readiness Score and launch verdict. Read-only; pay-per-event. Use before naming a startup or product.",
+        "parameters": {
+          "type": "object",
+          "required": [
+            "candidateNames"
+          ],
+          "properties": {
+            "candidateNames": {
+              "title": "Brand name candidates",
+              "minItems": 1,
+              "maxItems": 50,
+              "type": "array",
+              "description": "Batch-audit up to 50 startup, product, OSS, or AI-agent names. Each name is normalized (for example, 'Nova Flow' becomes 'novaflow') before domains and namespaces are checked. Duplicate normalized slugs are checked once. Add the whole shortlist or portfolio to one run.",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              }
+            },
+            "tlds": {
+              "title": "TLDs to check",
+              "minItems": 1,
+              "maxItems": 20,
+              "type": "array",
+              "description": "Top-level domains to check for each candidate. A leading dot is ignored. TLDs present in the IANA RDAP bootstrap are checked directly against the authoritative RDAP server. TLDs such as .io that are not in the bootstrap are checked with Cloudflare DNS-over-HTTPS and never reported as falsely available.",
+              "items": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 63,
+                "pattern": "^\\.?[A-Za-z0-9][A-Za-z0-9-]*[A-Za-z0-9]$"
+              },
+              "default": [
+                "com",
+                "ai",
+                "io",
+                "dev",
+                "app"
+              ]
+            },
+            "includeRegistries": {
+              "title": "Check developer package registries",
+              "type": "boolean",
+              "description": "Check npm, PyPI, crates.io, RubyGems, and Docker Hub. crates.io requests use a descriptive User-Agent and are throttled to at most one request per second.",
+              "default": true
+            },
+            "includeHandles": {
+              "title": "Check code and social handles",
+              "type": "boolean",
+              "description": "Check GitHub, GitLab, and Bluesky handles. GitHub uses a lightweight HEAD request to avoid the 60 requests/hour REST API limit.",
+              "default": true
+            },
+            "useMockData": {
+              "title": "Use offline mock data",
+              "type": "boolean",
+              "description": "Use cached responses from fixtures/mock_data.json and make no external network requests. The full normalization, scoring, dataset write, and pay-per-event path still runs. Ideal for offline demos, CI, and billing tests.",
+              "default": false
+            }
+          }
+        }
+      }
+    }
+  ],
+  "anthropic": [
+    {
+      "name": "search_3d_assets",
+      "description": "Search Poly Haven, ambientCG, and Sketchfab for 3D models, PBR textures, and HDRIs. Returns license signals and direct download URLs. Read-only; pay-per-event. Use when the user asks for a 3D asset, texture, HDRI, CC0 asset, or glTF/GLB download.",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "query"
+        ],
+        "properties": {
+          "query": {
+            "title": "Search query",
+            "minLength": 1,
+            "maxLength": 200,
+            "type": "string",
+            "description": "What to search for across 3D models, PBR textures, and HDRIs (for example: 'wooden chair', 'mossy stone wall', 'forest HDRI'). Poly Haven results are filtered locally by this query; ambientCG and Sketchfab use their official search endpoints."
+          },
+          "sources": {
+            "title": "Sources",
+            "minItems": 1,
+            "maxItems": 3,
+            "uniqueItems": true,
+            "type": "array",
+            "description": "Choose one or more free public sources. Poly Haven and ambientCG provide CC0 assets with direct download links. Sketchfab provides search metadata only; its binary downloads require the official page or an OAuth token.",
+            "items": {
+              "type": "string",
+              "enum": [
+                "polyhaven",
+                "ambientcg",
+                "sketchfab"
+              ]
+            },
+            "default": [
+              "polyhaven",
+              "ambientcg",
+              "sketchfab"
+            ]
+          },
+          "assetType": {
+            "title": "Asset type",
+            "enum": [
+              "all",
+              "models",
+              "textures",
+              "hdris"
+            ],
+            "type": "string",
+            "description": "Filter by asset kind. 'models' returns 3D models, 'textures' returns PBR materials/textures, 'hdris' returns environment maps, and 'all' searches every supported kind.",
+            "default": "all"
+          },
+          "preferredResolution": {
+            "title": "Preferred resolution",
+            "enum": [
+              "1k",
+              "2k",
+              "4k"
+            ],
+            "type": "string",
+            "description": "Preferred texture/HDRI/model resolution. If a source does not offer this exact resolution, the adapter falls back to the closest available resolution and reports the actual resolution for every download.",
+            "default": "1k"
+          },
+          "commercialSafeOnly": {
+            "title": "Commercial-safe licenses only",
+            "type": "boolean",
+            "description": "Keep only records that are safe for commercial use. Poly Haven and ambientCG are CC0. For Sketchfab, this restricts the upstream query to CC0, CC BY, and CC BY-SA and also verifies the returned license locally. Turn off to include non-commercial Sketchfab results with `commercialUseAllowed: false`.",
+            "default": true
+          },
+          "cc0Only": {
+            "title": "CC0 only",
+            "type": "boolean",
+            "description": "Keep only CC0 records. This removes Sketchfab CC BY, CC BY-SA, and non-commercial results. Poly Haven and ambientCG assets are CC0. CC0 has no attribution requirement, but source attribution is still included in the output.",
+            "default": false
+          },
+          "maxResults": {
+            "title": "Maximum results",
+            "minimum": 1,
+            "maximum": 200,
+            "type": "integer",
+            "description": "Maximum number of normalized asset records to write to the dataset, from 1 to 200. Sources are interleaved fairly so one API cannot fill the whole result set. Pay-per-event charging occurs only for records actually written.",
+            "default": 20
+          },
+          "useMockData": {
+            "title": "Use offline mock data",
+            "type": "boolean",
+            "description": "Use cached API responses from `fixtures/mock_data.json` instead of making any network requests. Useful for offline demos, CI, and pay-per-event tests. License filtering, normalization, deduplication, dataset writes, and charging still run normally.",
+            "default": false
+          }
+        }
+      }
+    },
+    {
+      "name": "check_token_safety",
+      "description": "Batch-screen EVM and Solana tokens for honeypot, rug pull, mint/freeze authority, LP lock, holder concentration, tax, and liquidity risk. Returns a 0-100 safety score per token. Read-only; pay-per-event. Use before a swap or token listing.",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "tokenAddresses"
+        ],
+        "properties": {
+          "tokenAddresses": {
+            "title": "Token addresses",
+            "minItems": 1,
+            "maxItems": 100,
+            "type": "array",
+            "description": "Batch-screen up to 100 EVM ERC-20 contract addresses (0x followed by 40 hex characters) or Solana SPL mint addresses (32-44 base58 characters). Each valid token gets one normalized safety record. Invalid formats are skipped, written to the SUMMARY diagnostics, and never charged. Duplicate addresses are removed case-insensitively for EVM.",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            }
+          },
+          "chainHint": {
+            "title": "Chain hint",
+            "enum": [
+              "auto",
+              "solana",
+              "ethereum",
+              "base",
+              "bsc",
+              "arbitrum",
+              "polygon"
+            ],
+            "type": "string",
+            "description": "Use 'auto' to detect the chain from the address format and the deepest DEX Screener pair. Pin 'solana' or an EVM chain to restrict pair selection and skip unnecessary cross-chain lookups. A hint that does not match the address format rejects that address without charging.",
+            "default": "auto"
+          },
+          "maxTokens": {
+            "title": "Maximum tokens to audit",
+            "minimum": 1,
+            "maximum": 100,
+            "type": "integer",
+            "description": "Batch size for this run: maximum number of valid, unique token addresses to audit, from 1 to 100. Set this to 100 for a full batch. Additional valid addresses are reported as truncated and are not processed or charged.",
+            "default": 20
+          },
+          "useMockData": {
+            "title": "Use offline mock data",
+            "type": "boolean",
+            "description": "Use bundled DEX Screener, GoPlus, and RugCheck fixtures instead of making network requests. Normalization, scoring, dataset writes, and pay-per-event charging still run. Useful for local development, CI, and MCP integration tests.",
+            "default": false
+          }
+        }
+      }
+    },
+    {
+      "name": "search_svg_icons",
+      "description": "Search Iconify, SVGL, and Simple Icons for SVG icons and brand logos. Returns raw SVG, recolored SVG, React TSX, data URIs, and license signals. Read-only; pay-per-event. Use for UI icons, brand logos, and React icon components.",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "query"
+        ],
+        "properties": {
+          "query": {
+            "title": "Search query",
+            "minLength": 1,
+            "maxLength": 200,
+            "type": "string",
+            "description": "Icon or brand to search for (for example: 'stripe', 'rocket', 'github', 'credit card'). Iconify uses its search API; SVGL and Simple Icons are filtered locally from their catalogs."
+          },
+          "sources": {
+            "title": "Sources",
+            "minItems": 1,
+            "maxItems": 3,
+            "uniqueItems": true,
+            "type": "array",
+            "description": "Choose one or more icon catalogs. Iconify provides UI icons and collection licenses; SVGL provides brand logos under an MIT catalog license; Simple Icons provides CC0 brand icons with trademark notices.",
+            "items": {
+              "type": "string",
+              "enum": [
+                "iconify",
+                "svgl",
+                "simple-icons"
+              ]
+            },
+            "default": [
+              "iconify",
+              "svgl",
+              "simple-icons"
+            ]
+          },
+          "customColor": {
+            "title": "Custom color",
+            "maxLength": 64,
+            "type": "string",
+            "description": "Optional color applied to monochrome SVGs, such as '#2563EB' or 'currentColor'. Hex, currentColor, CSS color names, rgb(), and hsl() are accepted. Multi-color brand logos keep their original colors and include a color note in metadata."
+          },
+          "includeReactComponent": {
+            "title": "Include React TSX component",
+            "type": "boolean",
+            "description": "Generate a ready-to-paste React/TypeScript component with JSX-safe camelCase attributes, className support, and SVGProps overrides.",
+            "default": true
+          },
+          "includeDataUri": {
+            "title": "Include data URI",
+            "type": "boolean",
+            "description": "Generate a data:image/svg+xml;utf8,... URI from the final SVG code for inline CSS, img src, or agent-friendly embedding.",
+            "default": false
+          },
+          "maxResults": {
+            "title": "Maximum results",
+            "minimum": 1,
+            "maximum": 100,
+            "type": "integer",
+            "description": "Maximum number of normalized icon records to write to the dataset, from 1 to 100. Only successfully fetched SVG records are emitted and charged.",
+            "default": 20
+          },
+          "useMockData": {
+            "title": "Use offline mock data",
+            "type": "boolean",
+            "description": "Use bundled API-shaped fixtures instead of network requests. Useful for offline testing, CI, and pay-per-event verification. SVG processing, record validation, dataset writes, and charging still run normally.",
+            "default": false
+          }
+        }
+      }
+    },
+    {
+      "name": "check_supply_chain_hazards",
+      "description": "Find earthquakes, floods, cyclones, wildfires, volcanoes, droughts, and landslides near factories, warehouses, ports, and suppliers. Returns distance-ranked alerts. Read-only; pay-per-event. Use for daily supplier, port, and site risk checks.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "sources": {
+            "title": "Sources",
+            "minItems": 1,
+            "maxItems": 3,
+            "uniqueItems": true,
+            "type": "array",
+            "description": "Official public feeds to query. All three sources are free, unauthenticated HTTPS APIs. GDACS failure is isolated and never stops USGS or NASA EONET.",
+            "items": {
+              "type": "string",
+              "enum": [
+                "usgs",
+                "nasa_eonet",
+                "gdacs"
+              ]
+            },
+            "default": [
+              "usgs",
+              "nasa_eonet",
+              "gdacs"
+            ]
+          },
+          "hazardTypes": {
+            "title": "Hazard types",
+            "minItems": 1,
+            "uniqueItems": true,
+            "type": "array",
+            "description": "Unified hazard categories to keep. `all` selects every category. USGS is skipped automatically when `earthquake` is not selected.",
+            "items": {
+              "type": "string",
+              "enum": [
+                "all",
+                "earthquake",
+                "cyclone_storm",
+                "flood",
+                "wildfire",
+                "volcano",
+                "drought",
+                "landslide",
+                "other"
+              ]
+            },
+            "default": [
+              "all"
+            ]
+          },
+          "lookbackDays": {
+            "title": "Lookback days",
+            "minimum": 1,
+            "maximum": 30,
+            "type": "integer",
+            "description": "How many days back to query. Applies to all three official APIs. Range: 1 to 30.",
+            "default": 7
+          },
+          "minEarthquakeMagnitude": {
+            "title": "Minimum earthquake magnitude",
+            "minimum": 0,
+            "maximum": 10,
+            "type": "number",
+            "description": "Minimum magnitude for earthquakes. Passed to the USGS FDSN query and also applied locally to USGS and GDACS earthquake records when a magnitude is available.",
+            "default": 4.5
+          },
+          "minAlertLevel": {
+            "title": "Minimum alert level",
+            "enum": [
+              "ALL",
+              "ORANGE_AND_RED",
+              "RED_ONLY"
+            ],
+            "type": "string",
+            "description": "Unified urgency filter. ALL keeps GREEN, ORANGE, and RED. ORANGE_AND_RED drops GREEN. RED_ONLY keeps only RED. USGS PAGER/magnitude, GDACS alert levels, and conservative EONET derivations are normalized to the same scale.",
+            "default": "ALL"
+          },
+          "watchLocations": {
+            "title": "Watch locations",
+            "type": "array",
+            "description": "Batch-monitor your factories, warehouses, stores, ports, offices, and suppliers. Each hazard is measured against every location with the Haversine formula. Each item needs `name`, `lat` (WGS84), `lon` (WGS84), and optional `radiusKm` (default 100). Use the prefilled Tokyo Port example or add your own sites.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "title": "Location name",
+                  "type": "string",
+                  "description": "Human-readable label used in `affectedWatchLocations`.",
+                  "maxLength": 120
+                },
+                "lat": {
+                  "title": "Latitude",
+                  "type": "number",
+                  "description": "WGS84 latitude, -90 to 90.",
+                  "minimum": -90,
+                  "maximum": 90
+                },
+                "lon": {
+                  "title": "Longitude",
+                  "type": "number",
+                  "description": "WGS84 longitude, -180 to 180.",
+                  "minimum": -180,
+                  "maximum": 180
+                },
+                "radiusKm": {
+                  "title": "Alert radius (km)",
+                  "type": "number",
+                  "description": "A hazard within this great-circle distance is marked `withinRadius: true`. Range: 1 to 20000. Default: 100.",
+                  "default": 100,
+                  "minimum": 1,
+                  "maximum": 20000
+                }
+              },
+              "required": [
+                "name",
+                "lat",
+                "lon"
+              ],
+              "additionalProperties": false
+            },
+            "default": []
+          },
+          "onlyMatchingLocations": {
+            "title": "Only return hazards within a watch radius",
+            "type": "boolean",
+            "description": "When true, hazards outside every `radiusKm` are dropped before dataset writes and before charging. If nothing matches, the run succeeds with zero records and zero 'hazard-returned' charges — ideal for daily n8n/Make schedules. When false, all filtered hazards are returned with distances to every watch location.",
+            "default": false
+          },
+          "maxResults": {
+            "title": "Maximum results",
+            "minimum": 1,
+            "maximum": 200,
+            "type": "integer",
+            "description": "Maximum hazard records written to the dataset, from 1 to 200. Records are ordered globally by alert level, then nearest watch location, then recency. Charging occurs only for written records.",
+            "default": 50
+          },
+          "useMockData": {
+            "title": "Use offline mock data",
+            "type": "boolean",
+            "description": "Run against `fixtures/mock_data.json` without any network requests. Normalization, Haversine distances, filtering, deduplication, dataset writes, and pay-per-event charging still execute. Useful for CI and MCP demos.",
+            "default": false
+          }
+        }
+      }
+    },
+    {
+      "name": "check_startup_names",
+      "description": "Batch-audit startup, product, or brand names across RDAP domains, DNS, npm, PyPI, crates.io, RubyGems, Docker Hub, GitHub, GitLab, and Bluesky. Returns a Brand Readiness Score and launch verdict. Read-only; pay-per-event. Use before naming a startup or product.",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "candidateNames"
+        ],
+        "properties": {
+          "candidateNames": {
+            "title": "Brand name candidates",
+            "minItems": 1,
+            "maxItems": 50,
+            "type": "array",
+            "description": "Batch-audit up to 50 startup, product, OSS, or AI-agent names. Each name is normalized (for example, 'Nova Flow' becomes 'novaflow') before domains and namespaces are checked. Duplicate normalized slugs are checked once. Add the whole shortlist or portfolio to one run.",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            }
+          },
+          "tlds": {
+            "title": "TLDs to check",
+            "minItems": 1,
+            "maxItems": 20,
+            "type": "array",
+            "description": "Top-level domains to check for each candidate. A leading dot is ignored. TLDs present in the IANA RDAP bootstrap are checked directly against the authoritative RDAP server. TLDs such as .io that are not in the bootstrap are checked with Cloudflare DNS-over-HTTPS and never reported as falsely available.",
+            "items": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 63,
+              "pattern": "^\\.?[A-Za-z0-9][A-Za-z0-9-]*[A-Za-z0-9]$"
+            },
+            "default": [
+              "com",
+              "ai",
+              "io",
+              "dev",
+              "app"
+            ]
+          },
+          "includeRegistries": {
+            "title": "Check developer package registries",
+            "type": "boolean",
+            "description": "Check npm, PyPI, crates.io, RubyGems, and Docker Hub. crates.io requests use a descriptive User-Agent and are throttled to at most one request per second.",
+            "default": true
+          },
+          "includeHandles": {
+            "title": "Check code and social handles",
+            "type": "boolean",
+            "description": "Check GitHub, GitLab, and Bluesky handles. GitHub uses a lightweight HEAD request to avoid the 60 requests/hour REST API limit.",
+            "default": true
+          },
+          "useMockData": {
+            "title": "Use offline mock data",
+            "type": "boolean",
+            "description": "Use cached responses from fixtures/mock_data.json and make no external network requests. The full normalization, scoring, dataset write, and pay-per-event path still runs. Ideal for offline demos, CI, and billing tests.",
+            "default": false
+          }
+        }
+      }
+    }
+  ],
+  "mcp": [
+    {
+      "actor": "jet_elation~unified-3d-pbr-asset-search",
+      "tool": "jet_elation--unified-3d-pbr-asset-search",
+      "function": "search_3d_assets",
+      "openapi": "https://api.apify.com/v2/acts/jet_elation~unified-3d-pbr-asset-search/builds/default/openapi.json",
+      "store": "https://apify.com/jet_elation/unified-3d-pbr-asset-search",
+      "docs": "https://apify.com/jet_elation/unified-3d-pbr-asset-search.md"
+    },
+    {
+      "actor": "jet_elation~multichain-token-safety-auditor",
+      "tool": "jet_elation--multichain-token-safety-auditor",
+      "function": "check_token_safety",
+      "openapi": "https://api.apify.com/v2/acts/jet_elation~multichain-token-safety-auditor/builds/default/openapi.json",
+      "store": "https://apify.com/jet_elation/multichain-token-safety-auditor",
+      "docs": "https://apify.com/jet_elation/multichain-token-safety-auditor.md"
+    },
+    {
+      "actor": "jet_elation~unified-svg-icons-and-brand-logos",
+      "tool": "jet_elation--unified-svg-icons-and-brand-logos",
+      "function": "search_svg_icons",
+      "openapi": "https://api.apify.com/v2/acts/jet_elation~unified-svg-icons-and-brand-logos/builds/default/openapi.json",
+      "store": "https://apify.com/jet_elation/unified-svg-icons-and-brand-logos",
+      "docs": "https://apify.com/jet_elation/unified-svg-icons-and-brand-logos.md"
+    },
+    {
+      "actor": "jet_elation~global-hazard-supply-chain-radar",
+      "tool": "jet_elation--global-hazard-supply-chain-radar",
+      "function": "check_supply_chain_hazards",
+      "openapi": "https://api.apify.com/v2/acts/jet_elation~global-hazard-supply-chain-radar/builds/default/openapi.json",
+      "store": "https://apify.com/jet_elation/global-hazard-supply-chain-radar",
+      "docs": "https://apify.com/jet_elation/global-hazard-supply-chain-radar.md"
+    },
+    {
+      "actor": "jet_elation~startup-brand-domain-registry-auditor",
+      "tool": "jet_elation--startup-brand-domain-registry-auditor",
+      "function": "check_startup_names",
+      "openapi": "https://api.apify.com/v2/acts/jet_elation~startup-brand-domain-registry-auditor/builds/default/openapi.json",
+      "store": "https://apify.com/jet_elation/startup-brand-domain-registry-auditor",
+      "docs": "https://apify.com/jet_elation/startup-brand-domain-registry-auditor.md"
+    }
+  ]
+}

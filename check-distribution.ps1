@@ -6,6 +6,10 @@ $registryUrl = "https://registry.modelcontextprotocol.io/v0.1/servers?search=$se
 $glamaUrl = 'https://glama.ai/mcp/connectors/io.github.Matsuda681/jet-elation-ai-tools'
 $pulseUrl = 'https://www.pulsemcp.com/servers?search=jet-elation-ai-tools'
 $mcpSoUrl = 'https://mcp.so/servers?q=jet-elation-ai-tools'
+$lobeHubUrl = 'https://lobehub.com/mcp/matsuda681-jet-elation-ai-tools'
+$cursorDirectoryUrl = 'https://cursor.directory/plugins/jet-elation-ai-tools'
+$mcpServersOrgUrl = 'https://mcpservers.org/servers/matsuda681/jet-elation-ai-tools'
+$clineIssueUrl = 'https://api.github.com/repos/cline/mcp-marketplace/issues/4302'
 $browserHeaders = @{
     'User-Agent' = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/126 Safari/537.36'
     'Accept'     = 'text/html,application/xhtml+xml'
@@ -20,10 +24,11 @@ try {
     $registry = Invoke-RestMethod -Uri $registryUrl -Method Get
     $count = @($registry.servers).Count
     if ($count -gt 0) {
-        $entry = $registry.servers[0]
+        $entry = $registry.servers | Where-Object { $_._meta.'io.modelcontextprotocol.registry/official'.isLatest -eq $true } | Select-Object -First 1
+        if (-not $entry) { $entry = $registry.servers[-1] }
         $status = $entry._meta.'io.modelcontextprotocol.registry/official'.status
         $version = $entry.server.version
-        Write-Host "[OK] Official MCP Registry: $count entry, status=$status, version=$version" -ForegroundColor Green
+        Write-Host "[OK] Official MCP Registry: $count versions, latest=$version, status=$status" -ForegroundColor Green
     } else {
         Write-Host '[--] Official MCP Registry: not found' -ForegroundColor Yellow
     }
@@ -77,6 +82,65 @@ try {
     }
 }
 
+# 5. LobeHub
+try {
+    $lobe = Invoke-WebRequest -Uri $lobeHubUrl -UseBasicParsing -Headers $browserHeaders
+    if ($lobe.StatusCode -eq 200 -and $lobe.Content -match 'Jet Elation') {
+        Write-Host '[OK] LobeHub: published page is live' -ForegroundColor Green
+    } else {
+        Write-Host '[--] LobeHub: page exists but listing not found' -ForegroundColor Yellow
+    }
+} catch {
+    $code = $_.Exception.Response.StatusCode.value__
+    if ($code -eq 402 -or $code -eq 403) {
+        Write-Host "[??] LobeHub: automated check blocked ($code); open the URL manually" -ForegroundColor Yellow
+    } else {
+        Write-Host "[--] LobeHub: request failed ($($_.Exception.Message))" -ForegroundColor Yellow
+    }
+}
+
+# 6. Cursor Directory
+try {
+    $cursor = Invoke-WebRequest -Uri $cursorDirectoryUrl -UseBasicParsing -Headers $browserHeaders
+    if ($cursor.StatusCode -eq 200 -and $cursor.Content -match 'Jet Elation|jet-elation') {
+        Write-Host '[OK] Cursor Directory: listed' -ForegroundColor Green
+    } else {
+        Write-Host '[??] Cursor Directory: page returned an unexpected response' -ForegroundColor Yellow
+    }
+} catch {
+    $code = $_.Exception.Response.StatusCode.value__
+    if ($code -eq 429) {
+        Write-Host '[??] Cursor Directory: automated check blocked (429); open the URL manually' -ForegroundColor Yellow
+    } else {
+        Write-Host "[--] Cursor Directory: request failed ($($_.Exception.Message))" -ForegroundColor Yellow
+    }
+}
+
+# 7. mcpservers.org
+try {
+    $mcpServers = Invoke-WebRequest -Uri $mcpServersOrgUrl -UseBasicParsing -Headers $browserHeaders
+    if ($mcpServers.StatusCode -eq 200 -and $mcpServers.Content -match 'Jet Elation') {
+        Write-Host '[OK] mcpservers.org: listed' -ForegroundColor Green
+    } else {
+        Write-Host '[--] mcpservers.org: page exists but listing not found' -ForegroundColor Yellow
+    }
+} catch {
+    $code = $_.Exception.Response.StatusCode.value__
+    if ($code -eq 402 -or $code -eq 403) {
+        Write-Host "[??] mcpservers.org: automated check blocked ($code); open the URL manually" -ForegroundColor Yellow
+    } else {
+        Write-Host "[--] mcpservers.org: request failed ($($_.Exception.Message))" -ForegroundColor Yellow
+    }
+}
+
+# 8. Cline submission
+try {
+    $cline = Invoke-RestMethod -Uri $clineIssueUrl -Headers @{ 'User-Agent' = 'opencode-audit'; 'Accept' = 'application/vnd.github+json' }
+    Write-Host "[OK] Cline submission: #$($cline.number) state=$($cline.state)" -ForegroundColor Green
+} catch {
+    Write-Host "[--] Cline submission: $($_.Exception.Message)" -ForegroundColor Yellow
+}
+
 Write-Host ''
 Write-Host 'Apify Actors' -ForegroundColor Cyan
 
@@ -99,7 +163,11 @@ foreach ($actor in $actors) {
 
 Write-Host ''
 Write-Host 'Manual checks:' -ForegroundColor Cyan
-Write-Host "  Glama:    $glamaUrl"
-Write-Host "  PulseMCP: $pulseUrl"
-Write-Host "  mcp.so:   $mcpSoUrl"
-Write-Host "  Registry: $registryUrl"
+Write-Host "  Glama:            $glamaUrl"
+Write-Host "  PulseMCP:         $pulseUrl"
+Write-Host "  mcp.so:           $mcpSoUrl"
+Write-Host "  Registry:         $registryUrl"
+Write-Host "  LobeHub:          $lobeHubUrl"
+Write-Host "  Cursor Directory: $cursorDirectoryUrl"
+Write-Host "  mcpservers.org:   $mcpServersOrgUrl"
+Write-Host "  Cline:            https://github.com/cline/mcp-marketplace/issues/4302"

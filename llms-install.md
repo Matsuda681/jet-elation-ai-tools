@@ -6,11 +6,21 @@ This is a hosted remote MCP server. Add it to Cline as a remote MCP server:
 {
   "mcpServers": {
     "jet-elation-ai-tools": {
-      "type": "http",
-      "url": "https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor"
+      "type": "streamableHttp",
+      "url": "https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor",
+      "disabled": false,
+      "autoApprove": []
     }
   }
 }
+```
+
+Set `type` to `streamableHttp` explicitly. Cline falls back to legacy SSE when the type is omitted. For the CLI:
+
+```bash
+cline mcp add jet-elation \
+  "https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor" \
+  --transport streamableHttp --yes
 ```
 
 On first connection, complete Apify OAuth. No API key is required for OAuth clients.
@@ -52,3 +62,11 @@ Check whether "veloxpulse" is available as a .com/.io domain, npm package, PyPI 
 ## Pricing
 
 Pay-per-event. Current prices: 3D asset $0.005/record, token $0.01/token, SVG $0.003/icon, hazard $0.01/record, startup name $0.02/candidate. See each Actor page for current pricing.
+
+Some clients show Actor tools as **destructive** because the hosted Apify MCP server uses a conservative default. These five tools are read-only; approve the specific tool after reviewing its input.
+
+## More
+
+- Full client setup (Claude, Cursor, VS Code, Codex, OpenCode, Gemini CLI, Cline): [MCP_CLIENTS.md](MCP_CLIENTS.md)
+- REST API, SDK, and native tool calling: [API.md](API.md)
+- OpenAI/Anthropic function schemas: [native-tools.json](native-tools.json)

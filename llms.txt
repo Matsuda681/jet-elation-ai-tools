@@ -30,6 +30,9 @@
 ## More
 
 - [AI agent guide](https://github.com/Matsuda681/jet-elation-ai-tools/blob/main/AI_AGENTS.md)
+- [MCP client setup](https://github.com/Matsuda681/jet-elation-ai-tools/blob/main/MCP_CLIENTS.md)
+- [REST API and native tool calling](https://github.com/Matsuda681/jet-elation-ai-tools/blob/main/API.md)
+- [OpenAI/Anthropic function schemas](https://raw.githubusercontent.com/Matsuda681/jet-elation-ai-tools/main/native-tools.json)
 - [Install guide](https://github.com/Matsuda681/jet-elation-ai-tools/blob/main/llms-install.md)
 - [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.Matsuda681/jet-elation-ai-tools)
 - [GitHub repository](https://github.com/Matsuda681/jet-elation-ai-tools)

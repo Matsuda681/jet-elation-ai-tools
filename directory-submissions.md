@@ -16,23 +16,23 @@ The museum-art Actor is private and is not included until it is published.
 
 ## Where to check pickup
 
-Last checked: 2026-11-30.
+Last checked: 2026-12-01.
 
 | Destination | Where to look | Status |
 |---|---|---|
-| **Official MCP Registry** | https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.Matsuda681/jet-elation-ai-tools | ✅ active, v1.0.0 |
-| **Glama** | https://glama.ai/mcp/connectors/io.github.Matsuda681/jet-elation-ai-tools | ✅ live but Unhealthy (0% uptime; auth/test profile missing) |
+| **Official MCP Registry** | https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.Matsuda681/jet-elation-ai-tools | ✅ active, **v1.0.1** with 400×400 icon |
+| **Glama** | https://glama.ai/mcp/connectors/io.github.Matsuda681/jet-elation-ai-tools | ✅ live but Unhealthy (0% uptime; auth/test profile missing). Claim requires GitHub sign-in. |
 | **PulseMCP** | https://www.pulsemcp.com/servers?search=jet-elation-ai-tools | ⏳ not listed yet; submissions paused, registry pickup may take time |
 | **mcp.so** | https://mcp.so/servers?q=jet-elation-ai-tools | ⏳ not listed; paid-only $39; account deletion requested |
-| **Apify MCP** | https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor | ✅ actors live and callable |
-| **mcpservers.org** | https://mcpservers.org/servers/matsuda681/jet-elation-ai-tools | ✅ **LIVE** as of 2026-11-30; indexed in multiple languages |
-| **mcp.directory** | https://mcp.directory/ | ⏳ submitted; listing page 404 as of 2026-11-30 (review pending) |
+| **Apify MCP** | https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor | ✅ actors live and callable; smoke test passed with 9 tools |
+| **mcpservers.org** | https://mcpservers.org/servers/matsuda681/jet-elation-ai-tools | ✅ **LIVE**; indexed in multiple languages |
+| **mcp.directory** | https://mcp.directory/submit | ⏳ already submitted; duplicate message on 2026-12-01 confirms the repo is queued; listing still 404 |
 | **MCP Market** | https://mcpmarket.com/ | ⏳ free queue not available on the form; $29 paid option only; skipped |
-| **Cursor Directory** | https://cursor.directory/plugins/jet-elation-ai-tools | ✅ LIVE as of 2026-11-30; Add to Cursor available |
-| **Cline** | https://github.com/cline/mcp-marketplace | ⏳ free; requires logo + Cline installation test |
+| **Cursor Directory** | https://cursor.directory/plugins/jet-elation-ai-tools | ✅ LIVE; Add to Cursor available |
+| **Cline** | https://github.com/cline/mcp-marketplace/issues/4302 | ⏳ free submission posted 2026-12-01; Cline CLI accepted the server config; pending review |
 | **GitHub MCP Registry** | https://github.com/mcp | ⏳ free but curated; not immediate |
-| **Awesome Remote MCP Servers** | https://github.com/punkpeye/awesome-remote-mcp-servers/pull/6420 | ⏳ PR #6420 open; CI passed; not merged (no comments as of 2026-11-30) |
-| **LobeHub** | https://lobehub.com/mcp | ⏳ not_validated; public page 404 as of 2026-11-30 |
+| **Awesome Remote MCP Servers** | https://github.com/punkpeye/awesome-remote-mcp-servers/pull/6420 | ⏳ PR #6420 open; CI passed; not merged |
+| **LobeHub** | https://lobehub.com/mcp/matsuda681-jet-elation-ai-tools | ✅ **published 0.25.0**; public page HTTP 200 |
 | **Smithery** | https://smithery.ai | closed (MCP proxy shut down 2026-10-31) |
 
 The Official MCP Registry is the canonical source. If the entry is active there, aggregators can pull it. Glama already did. PulseMCP and mcp.so may lag or require manual submission.
@@ -45,7 +45,7 @@ Run `.\check-distribution.ps1` to check these automatically.
 - Last 1,000 Actor runs: **API 3 / CLI 9 / MCP 0 / APIFY_AI 0**.
 - Charged events: **0**. Revenue: **$0.00**.
 - Public Actor stats: **1 total user, 0 monthly users, 0 reviews, 0 bookmarks** per Actor.
-- LobeHub `not_validated`; mcp.directory 404; Cursor Directory security scan pending; Awesome Remote PR open; Glama Unhealthy.
+- LobeHub published `0.25.0`; mcp.directory duplicate submission queued; Cline issue #4302 pending; Cursor Directory live; Awesome Remote PR open; Glama Unhealthy.
 - Conclusion: the listings have not yet produced measurable Actor runs or revenue. mcpservers.org is the first live listing.
 
 ### Free submissions executed (2026-11-29)
@@ -55,9 +55,18 @@ Run `.\check-distribution.ps1` to check these automatically.
 - **MCP Market** — skipped. The form only offers the $29 paid listing; no free queue is exposed.
 - **Cursor Directory** — LIVE at https://cursor.directory/plugins/jet-elation-ai-tools with an "Add to Cursor" install button.
 - **Awesome Remote MCP Servers** — PR #6420 opened with the Glama connector badge. The `check-submission` CI passed. Pending maintainer review.
-- **LobeHub** — published as `matsuda681-jet-elation-ai-tools@0.23.0`. Status is `not_validated` while repository enrichment runs; the public page appears after validation.
-- **Cline** — not submitted. Requires a 400×400 logo and a Cline installation test.
+- **LobeHub** — published as `matsuda681-jet-elation-ai-tools@0.25.0`. Status is **published**; public page returns HTTP 200.
+- **Cline** — issue #4302 submitted on 2026-12-01. The 400×400 logo was already present and the Cline CLI accepted the server config.
 - **GitHub MCP Registry** — not submitted. Curated onboarding; not immediate.
+
+### Top 4 readiness updates (2026-12-01)
+
+- **MCP:** Hosted endpoint passed `initialize` + `tools/list` (9 tools). Official Registry republished as `1.0.1` with the 400×400 icon.
+- **REST/API:** Added `API.md` (REST, JS/Python `apify-client`, OpenAI/Anthropic native calls, cost caps) and `native-tools.json` (5 OpenAI + 5 Anthropic schemas). OpenAPI specs confirmed HTTP 200.
+- **Coding agents:** Added `MCP_CLIENTS.md` for Claude Desktop/Code, Cursor, VS Code, Codex CLI, OpenCode, Gemini CLI, and Cline. Cline CLI installed the server config without warnings.
+- **Directories:** LobeHub moved to `published 0.25.0`; Cline issue #4302 submitted; mcp.directory duplicate submission confirmed the repo is queued; Glama still needs a user GitHub sign-in plus a scoped test token.
+
+See `TOP4_READINESS.md` for evidence and repeatable checks.
 
 ---
 

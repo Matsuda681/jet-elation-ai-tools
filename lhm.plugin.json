@@ -2,12 +2,33 @@
   "author": "Matsuda681",
   "authorUrl": "https://github.com/Matsuda681",
   "cloudEndpoint": "https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor",
-  "description": "Five Apify Actors for 3D assets, token safety, SVG icons, supply-chain risk, and startup names.",
+  "description": "Five Apify Actors for 3D assets, token safety, SVG icons, supply-chain risk, and startup names. Read-only, pay-per-event, and callable from Claude, Cursor, Codex, OpenCode, Gemini CLI, and Cline.",
   "homepage": "https://github.com/Matsuda681/jet-elation-ai-tools",
   "icon": "https://raw.githubusercontent.com/Matsuda681/jet-elation-ai-tools/main/logo.png",
   "identifier": "matsuda681-jet-elation-ai-tools",
   "name": "Jet Elation AI Tools",
-  "prompts": [],
+  "prompts": [
+    {
+      "name": "find-3d-asset",
+      "description": "Find a CC0 3D model, PBR texture, or HDRI with a license and direct download URL."
+    },
+    {
+      "name": "check-token-safety",
+      "description": "Check an EVM or Solana token for honeypot, rug pull, mint/freeze authority, LP lock, holder concentration, tax, and liquidity risk."
+    },
+    {
+      "name": "get-svg-icon",
+      "description": "Get an SVG icon or brand logo as raw SVG, a React TSX component, or a data URI."
+    },
+    {
+      "name": "check-supplier-risk",
+      "description": "Find earthquakes, floods, cyclones, wildfires, and other hazards near a supplier, port, factory, or warehouse."
+    },
+    {
+      "name": "check-startup-name",
+      "description": "Check a startup or product name across RDAP domains, DNS, npm, PyPI, GitHub, GitLab, and Bluesky."
+    }
+  ],
   "resources": [
     {
       "name": "dataset-items",
@@ -42,7 +63,7 @@
     {
       "name": "jet_elation--unified-3d-pbr-asset-search",
       "title": "jet_elation/unified-3d-pbr-asset-search",
-      "description": "This tool calls the Actor \"jet_elation/unified-3d-pbr-asset-search\" and retrieves its output results.\nActor description: One request searches Poly Haven, ambientCG, and Sketchfab, then returns a normalized JSON schema with license signals, direct download URLs, and AI-agent-friendly metadata.",
+      "description": "This tool calls the Actor \"jet_elation/unified-3d-pbr-asset-search\" and retrieves its output results.\nActor description: One request searches Poly Haven, ambientCG, and Sketchfab, then returns normalized 3D models, PBR textures, and HDRIs with license signals, direct download URLs, and AI-agent-friendly metadata. Use for asset discovery and downloads. Read-only.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -580,8 +601,8 @@
       },
       "annotations": {
         "title": "jet_elation/unified-3d-pbr-asset-search",
-        "readOnlyHint": false,
-        "destructiveHint": true,
+        "readOnlyHint": true,
+        "destructiveHint": false,
         "openWorldHint": true
       },
       "execution": {
@@ -591,7 +612,7 @@
     {
       "name": "jet_elation--multichain-token-safety-auditor",
       "title": "jet_elation/multichain-token-safety-auditor",
-      "description": "This tool calls the Actor \"jet_elation/multichain-token-safety-auditor\" and retrieves its output results.\nActor description: Audit EVM and Solana tokens in one call and get a deterministic 0-100 safety score. Combines DEX Screener liquidity, GoPlus honeypot and owner checks, and RugCheck mint/freeze authorities, holder concentration, and LP locks.",
+      "description": "This tool calls the Actor \"jet_elation/multichain-token-safety-auditor\" and retrieves its output results.\nActor description: Batch-screen up to 100 EVM or Solana token addresses for honeypot, rug-pull, mint/freeze authority, LP lock, holder concentration, tax, and liquidity risk. Get one deterministic 0-100 safety score per token for trading bots, wallets, and treasury teams. Read-only; use before a swap.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1169,8 +1190,8 @@
       },
       "annotations": {
         "title": "jet_elation/multichain-token-safety-auditor",
-        "readOnlyHint": false,
-        "destructiveHint": true,
+        "readOnlyHint": true,
+        "destructiveHint": false,
         "openWorldHint": true
       },
       "execution": {
@@ -1180,7 +1201,7 @@
     {
       "name": "jet_elation--unified-svg-icons-and-brand-logos",
       "title": "jet_elation/unified-svg-icons-and-brand-logos",
-      "description": "This tool calls the Actor \"jet_elation/unified-svg-icons-and-brand-logos\" and retrieves its output results.\nActor description: One query searches Iconify, SVGL, and Simple Icons, then returns ready-to-use SVG code, recolored SVGs, React TSX components, data URIs, and SPDX license signals.",
+      "description": "This tool calls the Actor \"jet_elation/unified-svg-icons-and-brand-logos\" and retrieves its output results.\nActor description: One query searches Iconify, SVGL, and Simple Icons, then returns ready-to-use SVG code, recolored SVGs, React TSX components, data URIs, and SPDX license signals. Use for SVG icons, brand logos, React components, and data URIs. Read-only.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1677,8 +1698,8 @@
       },
       "annotations": {
         "title": "jet_elation/unified-svg-icons-and-brand-logos",
-        "readOnlyHint": false,
-        "destructiveHint": true,
+        "readOnlyHint": true,
+        "destructiveHint": false,
         "openWorldHint": true
       },
       "execution": {
@@ -1688,7 +1709,7 @@
     {
       "name": "jet_elation--global-hazard-supply-chain-radar",
       "title": "jet_elation/global-hazard-supply-chain-radar",
-      "description": "This tool calls the Actor \"jet_elation/global-hazard-supply-chain-radar\" and retrieves its output results.\nActor description: Integrates USGS, NASA EONET, and GDACS hazards, then calculates Haversine distances from earthquakes, cyclones, floods, wildfires, volcanoes, droughts, and landslides to your factories, warehouses, ports, and routes. B2B alert JSON with zero-charge no-match days.",
+      "description": "This tool calls the Actor \"jet_elation/global-hazard-supply-chain-radar\" and retrieves its output results.\nActor description: Daily supply-chain risk watchlist for logistics, procurement, manufacturing, and insurance teams. Track earthquakes, floods, cyclones, wildfires, and other hazards near factories, warehouses, ports, and suppliers, with distance-ranked alerts. Read-only; use for daily supplier and port checks.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2396,8 +2417,8 @@
       },
       "annotations": {
         "title": "jet_elation/global-hazard-supply-chain-radar",
-        "readOnlyHint": false,
-        "destructiveHint": true,
+        "readOnlyHint": true,
+        "destructiveHint": false,
         "openWorldHint": true
       },
       "execution": {
@@ -2407,7 +2428,7 @@
     {
       "name": "jet_elation--startup-brand-domain-registry-auditor",
       "title": "jet_elation/startup-brand-domain-registry-auditor",
-      "description": "This tool calls the Actor \"jet_elation/startup-brand-domain-registry-auditor\" and retrieves its output results.\nActor description: Audit startup brand names across authoritative RDAP domains, DNS-over-HTTPS fallback, npm, PyPI, crates.io, RubyGems, Docker Hub, GitHub, GitLab, and Bluesky. Returns a 0-100 Brand Readiness Score and launch verdict.",
+      "description": "This tool calls the Actor \"jet_elation/startup-brand-domain-registry-auditor\" and retrieves its output results.\nActor description: Batch-audit up to 50 startup, product, or brand names across authoritative RDAP domains, DNS, npm, PyPI, crates.io, RubyGems, Docker Hub, GitHub, GitLab, and Bluesky. Get a Brand Readiness Score and launch verdict for founders, venture studios, and naming agencies. Read-only; use before launch.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2929,8 +2950,8 @@
       },
       "annotations": {
         "title": "jet_elation/startup-brand-domain-registry-auditor",
-        "readOnlyHint": false,
-        "destructiveHint": true,
+        "readOnlyHint": true,
+        "destructiveHint": false,
         "openWorldHint": true
       },
       "execution": {
@@ -3722,5 +3743,37 @@
       }
     }
   ],
-  "version": "0.23.0"
+  "version": "0.25.0",
+  "category": "developer",
+  "tags": [
+    "mcp",
+    "apify",
+    "3d",
+    "pbr",
+    "token-safety",
+    "svg",
+    "icons",
+    "supply-chain",
+    "hazards",
+    "startup",
+    "domains",
+    "ai-agents"
+  ],
+  "localizations": [
+    {
+      "locale": "ja-JP",
+      "name": "Jet Elation AIツール",
+      "description": "3Dアセット、トークン安全、SVGアイコン、サプライチェーンリスク、スタートアップ名を調べる5つのApify Actor。読み取り専用・従量課金。",
+      "summary": "3D・トークン・SVG・災害・スタートアップ名を1つのMCP接続で。",
+      "tags": [
+        "MCP",
+        "Apify",
+        "3D",
+        "トークン安全",
+        "SVG",
+        "サプライチェーン",
+        "スタートアップ"
+      ]
+    }
+  ]
 }

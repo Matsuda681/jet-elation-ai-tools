@@ -127,19 +127,43 @@ and the exact evidence for each check.
 
 ---
 
+## REST API, SDK, and native tool calling
+
+Not every agent is an MCP client. The same Actor input works through:
+
+- **REST:** `POST https://api.apify.com/v2/acts/jet_elation~<actor>/run-sync-get-dataset-items`
+- **JavaScript/Python:** `apify-client` with `maxTotalChargeUsd` / `max_total_charge_usd`
+- **OpenAI/Anthropic:** prebuilt function schemas in [native-tools.json](native-tools.json)
+- **OpenAPI:** `https://api.apify.com/v2/acts/jet_elation~<actor>/builds/default/openapi.json`
+
+Full examples, retries, and cost caps: [API.md](API.md).
+
+---
+
 ## Client setup
 
-### Claude Desktop / Claude Code
+The hosted endpoint is Streamable HTTP and OAuth-first. One URL:
 
-Add the combined config from “One connection, five tools” to the MCP configuration. On first connection, complete the Apify OAuth flow.
+```text
+https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor
+```
 
-### Cursor
+| Client | Setup |
+|---|---|
+| **Claude Desktop** | Settings → Connectors → Add custom connector → paste URL |
+| **Claude Code** | `claude mcp add --transport http jet-elation "<URL>"`, then `/mcp` |
+| **Cursor** | `.cursor/mcp.json` → `mcpServers` entry with `url` |
+| **VS Code** | `.vscode/mcp.json` → `servers` entry with `type: "http"` and `url` |
+| **Codex CLI** | `codex mcp add jet-elation --url "<URL>"`, then `codex mcp login jet-elation` |
+| **OpenCode** | `opencode mcp add jet-elation --global --url "<URL>"`, then `/mcps` |
+| **Gemini CLI** | `gemini mcp add --transport http jet-elation "<URL>" --scope user` |
+| **Cline** | `cline mcp add jet-elation "<URL>" --transport streamableHttp --yes` |
 
-Create or edit `.cursor/mcp.json` and add the same `mcpServers` entry.
+Full copy-paste configs and troubleshooting: [MCP_CLIENTS.md](MCP_CLIENTS.md).
 
 ### VS Code
 
-Recent VS Code versions use a `servers` key instead of `mcpServers`:
+VS Code uses a `servers` key, not `mcpServers`:
 
 ```json
 {
@@ -186,6 +210,7 @@ For clients that cannot use a remote MCP server:
 - Limit the bill with `maxTotalChargeUsd` in `callOptions` when using `call-actor`, or as a query parameter on the REST run endpoints. It is not an Actor input field.
 - All five public Actors use **limited permissions**. None requires a browser, proxy, or API key for its upstream data sources.
 - All five public tools are **read-only**. They never write to upstream services, sign transactions, register domains, or send alerts.
+- Some MCP clients show Actor tools as **destructive** because the hosted Apify MCP server uses a conservative default for all Actor tools. For these five Actors that hint is not accurate; approve the specific tool after reviewing its input.
 - Autonomous agents can use **Apify AGI prepaid tokens** (agentic payments) with the hosted MCP server, as long as the Actors keep limited permissions. The client's cost approval or auto-approve policy still applies.
 - Token safety output is **not financial advice** and is not a formal smart-contract audit.
 - Museum art records are CC0, but always verify the source page before commercial use.
@@ -212,7 +237,12 @@ Actor markdown pages:
 
 Directory and registry status:
 
-- **Official MCP Registry:** [published](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.Matsuda681/jet-elation-ai-tools)
+- **Official MCP Registry:** [published 1.0.1](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.Matsuda681/jet-elation-ai-tools)
+- **LobeHub:** [published 0.25.0](https://lobehub.com/mcp/matsuda681-jet-elation-ai-tools)
+- **Cursor Directory:** [Add to Cursor](https://cursor.directory/plugins/jet-elation-ai-tools)
+- **mcpservers.org:** [listed](https://mcpservers.org/servers/matsuda681/jet-elation-ai-tools)
+- **Cline:** [submission #4302 pending](https://github.com/cline/mcp-marketplace/issues/4302)
+- **mcp.directory:** submitted; queued for review
 - **mcp.so:** submit the remote server URL at https://mcp.so/submit
 - **Glama:** add the server at https://glama.ai/mcp/servers
 - **PulseMCP:** submissions are temporarily paused; use the Official MCP Registry.
@@ -228,3 +258,7 @@ See `directory-submissions.md` for prepared submission copy.
 - `server.json` — Official MCP Registry manifest template
 - `directory-submissions.md` — submission copy and checklist
 - `launch-kit.md` — X/LinkedIn/Reddit copy, tutorial outline, and demo script
+- `API.md` — REST, `apify-client`, OpenAI/Anthropic native tool calling, and cost caps
+- `MCP_CLIENTS.md` — Claude, Cursor, VS Code, Codex, OpenCode, Gemini CLI, and Cline setup
+- `native-tools.json` — generated OpenAI/Anthropic function schemas
+- `test-mcp.mjs` — dependency-free Streamable HTTP MCP smoke test
