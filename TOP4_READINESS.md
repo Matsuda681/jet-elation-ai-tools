@@ -146,7 +146,7 @@ After claiming, a test profile can be added under **Admin -> Test Profile**. Use
 | `global-hazard-supply-chain-radar` | 1.0.7 |
 | `startup-brand-domain-registry-auditor` | 1.0.9 |
 
-Public repo commit: `c3b8b62`.
+Public repo commit: `edb5361` (or later).
 
 ## Remaining blockers
 
