@@ -23,6 +23,18 @@ On first connection, complete Apify OAuth. No API key is required for OAuth clie
 - `jet_elation--global-hazard-supply-chain-radar` — earthquakes, floods, cyclones, wildfires near factories, ports, suppliers
 - `jet_elation--startup-brand-domain-registry-auditor` — domain, npm, PyPI, GitHub, GitLab, Bluesky availability
 
+## When to use
+
+| If the user asks for... | Use... |
+|---|---|
+| a 3D model, PBR texture, HDRI, CC0 asset, glTF/download URL | `jet_elation--unified-3d-pbr-asset-search` |
+| “is this token safe?”, honeypot, rug pull, mint authority, LP lock | `jet_elation--multichain-token-safety-auditor` |
+| an SVG icon, brand logo, React TSX icon, data URI | `jet_elation--unified-svg-icons-and-brand-logos` |
+| earthquakes/floods/cyclones near a site, supplier/port risk | `jet_elation--global-hazard-supply-chain-radar` |
+| startup/product name, domain, npm/PyPI/GitHub availability | `jet_elation--startup-brand-domain-registry-auditor` |
+
+All five tools are **read-only**.
+
 ## Example prompts
 
 ```text

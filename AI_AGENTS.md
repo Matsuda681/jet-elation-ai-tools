@@ -57,6 +57,22 @@ Pricing is pay-per-event. Always fetch the current price from the Actor's `.md` 
 
 ---
 
+## Tool routing: when to use which tool
+
+| If the user asks for... | Use this tool |
+|---|---|
+| a 3D model, PBR texture, HDRI, CC0 asset, glTF/download URL | `jet_elation--unified-3d-pbr-asset-search` |
+| “is this token safe?”, honeypot, rug pull, mint authority, LP lock | `jet_elation--multichain-token-safety-auditor` |
+| an SVG icon, brand logo, React TSX icon, data URI | `jet_elation--unified-svg-icons-and-brand-logos` |
+| earthquakes/floods/cyclones near a site, supplier/port risk | `jet_elation--global-hazard-supply-chain-radar` |
+| startup/product name, domain, npm/PyPI/GitHub availability | `jet_elation--startup-brand-domain-registry-auditor` |
+
+If the request is about 2D museum art, use the private `cc0-public-domain-museum-art-hub` only if it is available to your account.
+
+All five public tools are **read-only**: they fetch public data and write normalized results. They never write to upstream services, sign transactions, register domains, or send alerts.
+
+---
+
 ## Example agent workflows
 
 ### 1. 3D asset retrieval for Blender, Unity, or Unreal
@@ -169,6 +185,8 @@ For clients that cannot use a remote MCP server:
 - Limit work with the Actor's own input (`maxResults`, `maxItems`, `candidateNames`, etc.). Those fields control how much work is done.
 - Limit the bill with `maxTotalChargeUsd` in `callOptions` when using `call-actor`, or as a query parameter on the REST run endpoints. It is not an Actor input field.
 - All five public Actors use **limited permissions**. None requires a browser, proxy, or API key for its upstream data sources.
+- All five public tools are **read-only**. They never write to upstream services, sign transactions, register domains, or send alerts.
+- Autonomous agents can use **Apify AGI prepaid tokens** (agentic payments) with the hosted MCP server, as long as the Actors keep limited permissions. The client's cost approval or auto-approve policy still applies.
 - Token safety output is **not financial advice** and is not a formal smart-contract audit.
 - Museum art records are CC0, but always verify the source page before commercial use.
 
