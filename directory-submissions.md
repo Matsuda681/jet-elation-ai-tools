@@ -21,7 +21,7 @@ Last checked: 2026-12-01.
 | Destination | Where to look | Status |
 |---|---|---|
 | **Official MCP Registry** | https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.Matsuda681/jet-elation-ai-tools | ✅ active, **v1.0.1** with 400×400 icon |
-| **Glama** | https://glama.ai/mcp/connectors/io.github.Matsuda681/jet-elation-ai-tools | ✅ live but Unhealthy (0% uptime; auth/test profile missing). Claim requires GitHub sign-in. |
+| **Glama** | https://glama.ai/mcp/connectors/io.github.Matsuda681/jet-elation-ai-tools | ✅ live, ownership verified; still Unhealthy. Test profile is set to OAuth 2.0; Apify login/authorize is pending. |
 | **PulseMCP** | https://www.pulsemcp.com/servers?search=jet-elation-ai-tools | ⏳ not listed yet; submissions paused, registry pickup may take time |
 | **mcp.so** | https://mcp.so/servers?q=jet-elation-ai-tools | ⏳ not listed; paid-only $39; account deletion requested |
 | **Apify MCP** | https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor | ✅ actors live and callable; smoke test passed with 9 tools |
@@ -70,7 +70,7 @@ Run `.\check-distribution.ps1` to check these automatically.
 - **MCP:** Hosted endpoint passed `initialize` + `tools/list` (9 tools). Official Registry republished as `1.0.1` with the 400×400 icon.
 - **REST/API:** Added `API.md` (REST, JS/Python `apify-client`, OpenAI/Anthropic native calls, cost caps) and `native-tools.json` (5 OpenAI + 5 Anthropic schemas). OpenAPI specs confirmed HTTP 200.
 - **Coding agents:** Added `MCP_CLIENTS.md` for Claude Desktop/Code, Cursor, VS Code, Codex CLI, OpenCode, Gemini CLI, and Cline. Cline CLI installed the server config without warnings.
-- **Directories:** LobeHub moved to `published 0.25.0`; Cline issue #4302 submitted; mcp.directory duplicate submission confirmed the repo is queued; Glama still needs a user GitHub sign-in plus a scoped test token.
+- **Directories:** LobeHub moved to `published 0.25.0`; Cline issue #4302 submitted; mcp.directory duplicate submission confirmed the repo is queued; Glama ownership is verified and its test profile is set to OAuth 2.0, pending Apify login/authorize.
 
 See `TOP4_READINESS.md` for evidence and repeatable checks.
 
@@ -232,9 +232,9 @@ Glama is free and imports the Official MCP Registry hourly.
 - Auto-imported connector: https://glama.ai/mcp/connectors/io.github.Matsuda681/jet-elation-ai-tools
 - Server listing: https://glama.ai/mcp/servers/Matsuda681/jet-elation-ai-tools
 - The Glama account used during evaluation has been deleted. The auto-imported connector remains because it is derived from the Official Registry.
-- Claim URL: https://glama.ai/sign-in?returnPath=%2Fmcp%2Fconnectors%2Fio.github.Matsuda681%2Fjet-elation-ai-tools%23claim-connector
-- The listing is live but **Unhealthy** because the health check cannot authenticate to the Apify MCP endpoint. To fix it, the user must finish GitHub sign-in, claim the connector, and add a test Apify token under **Admin → Test Profile**. This is optional; the listing remains visible.
-- Do not paste a full account token into Glama without consent. Prefer a dedicated least-privilege token if Apify provides one for this purpose.
+- Ownership was verified on 2026-12-01 via the linked GitHub identity.
+- The listing is still **Unhealthy** because the health check cannot authenticate to the Apify MCP endpoint. The test profile is set to **OAuth 2.0**; the remaining step is the Apify OAuth login/authorize flow, then **Test Connection**.
+- The OAuth route avoids pasting a full account token into Glama. If OAuth fails, fall back to a dedicated, least-privilege Apify token created only for Glama.
 - If the listing does not appear, use **Add Server → Hosted endpoint** with the combined MCP URL. The "Runs from source" tab requires the server implementation in the GitHub repo, so use "Hosted endpoint".
 
 ---

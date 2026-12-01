@@ -115,7 +115,7 @@ Result: `status: installed`, no warnings. The test used `CLINE_MCP_SETTINGS_PATH
 | **Cursor Directory** | live | `https://cursor.directory/plugins/jet-elation-ai-tools` |
 | **mcp.directory** | already submitted | Duplicate submission shows "This repository has already been submitted. We'll review it soon!" |
 | **Cline** | issue submitted | `https://github.com/cline/mcp-marketplace/issues/4302` |
-| **Glama** | live but Unhealthy | 0% uptime; claim requires GitHub sign-in. Test profile needs a scoped Apify token. |
+| **Glama** | live, ownership verified | 0% uptime. Test profile is set to OAuth 2.0; the remaining step is Apify login/authorize. |
 | **PulseMCP** | paused | Registry pickup may happen later. |
 | **mcp.so** | paid only | $39; account deletion requested. |
 | **MCP Market** | paid only | $29; skipped. |
@@ -128,11 +128,11 @@ The form accepted the repo on 2026-11-29. A second submission on 2026-12-01 retu
 
 ### Glama
 
-The listing is visible. The health check fails because Apify OAuth is required. Claiming requires the user to finish GitHub sign-in at:
+Ownership is verified. The test profile was switched to **OAuth 2.0** so Glama can authenticate without a static API token. The remaining step is the Apify OAuth login/authorize flow:
 
-`https://glama.ai/sign-in?returnPath=%2Fmcp%2Fconnectors%2Fio.github.Matsuda681%2Fjet-elation-ai-tools%23claim-connector`
+`https://console.apify.com/sign-in?returnUrl=%2Fauthorize%2Foauth...`
 
-After claiming, a test profile can be added under **Admin -> Test Profile**. Use a dedicated, least-privilege Apify token if possible; do not paste a full account token into a third-party service without consent.
+After Apify authorization, run **Test Connection** in the Glama test profile. The OAuth route avoids pasting a full account token into Glama.
 
 ---
 
@@ -150,7 +150,7 @@ Public repo: latest `main`.
 
 ## Remaining blockers
 
-- Glama claim needs the user's GitHub sign-in; the test profile needs a scoped token.
+- Glama ownership is verified; the OAuth 2.0 test profile needs the user's Apify login/authorize.
 - mcp.directory and Cline are pending review.
 - Awesome Remote MCP Servers PR is waiting for a maintainer.
 - LobeHub and the Official Registry need a version bump after future metadata changes.
