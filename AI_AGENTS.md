@@ -1,6 +1,6 @@
 # Jet Elation AI Tools for AI Agents
 
-Five Apify Actors, one MCP connection. Give Claude, Cursor, VS Code, Cline, or your own agent access to:
+Five Apify Actors, one MCP connection. Give Claude, Cursor, VS Code, Codex, OpenCode, Gemini CLI, Cline, or your own agent access to:
 
 - **3D asset search** across Poly Haven, ambientCG, and Sketchfab
 - **Token safety** checks for EVM and Solana tokens
