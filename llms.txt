@@ -1,0 +1,35 @@
+# Jet Elation AI Tools
+
+> Five Apify Actors in one MCP server for 3D assets, token safety, SVG icons, supply-chain risk, and startup names.
+
+## MCP server
+
+- URL: https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor
+- Transport: Streamable HTTP
+- Auth: OAuth via Apify on first connection; Bearer token supported
+- Read-only: all five tools fetch public data and write normalized results. They never write to upstream services, sign transactions, register domains, or send alerts.
+
+## Tools
+
+- [3D Asset Search](https://apify.com/jet_elation/unified-3d-pbr-asset-search.md): 3D models, PBR textures, HDRIs, CC0/commercial-use flags, and direct download URLs from Poly Haven, ambientCG, and Sketchfab.
+- [Token Safety Checker](https://apify.com/jet_elation/multichain-token-safety-auditor.md): batch-screen EVM and Solana tokens for honeypot, rug pull, mint/freeze authority, LP lock, holder concentration, tax, and liquidity risk.
+- [SVG Icon Search](https://apify.com/jet_elation/unified-svg-icons-and-brand-logos.md): SVG icons and brand logos from Iconify, SVGL, and Simple Icons, with raw SVG, recolored SVG, React TSX, data URIs, and license signals.
+- [Supply Chain Risk Monitor](https://apify.com/jet_elation/global-hazard-supply-chain-radar.md): earthquakes, floods, cyclones, wildfires, volcanoes, droughts, and landslides near factories, warehouses, ports, and suppliers.
+- [Startup Name Checker](https://apify.com/jet_elation/startup-brand-domain-registry-auditor.md): batch-audit startup/product names across RDAP domains, DNS, npm, PyPI, crates.io, RubyGems, Docker Hub, GitHub, GitLab, and Bluesky.
+
+## When to use
+
+| If the user asks for... | Use... |
+|---|---|
+| a 3D model, PBR texture, HDRI, CC0 asset, glTF/download URL | `jet_elation--unified-3d-pbr-asset-search` |
+| “is this token safe?”, honeypot, rug pull, mint authority, LP lock | `jet_elation--multichain-token-safety-auditor` |
+| an SVG icon, brand logo, React TSX icon, data URI | `jet_elation--unified-svg-icons-and-brand-logos` |
+| earthquakes/floods/cyclones near a site, supplier/port risk | `jet_elation--global-hazard-supply-chain-radar` |
+| startup/product name, domain, npm/PyPI/GitHub availability | `jet_elation--startup-brand-domain-registry-auditor` |
+
+## More
+
+- [AI agent guide](https://github.com/Matsuda681/jet-elation-ai-tools/blob/main/AI_AGENTS.md)
+- [Install guide](https://github.com/Matsuda681/jet-elation-ai-tools/blob/main/llms-install.md)
+- [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.Matsuda681/jet-elation-ai-tools)
+- [GitHub repository](https://github.com/Matsuda681/jet-elation-ai-tools)
