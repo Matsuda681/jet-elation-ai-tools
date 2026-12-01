@@ -48,6 +48,12 @@ Run `.\check-distribution.ps1` to check these automatically.
 - LobeHub published `0.25.0`; mcp.directory duplicate submission queued; Cline issue #4302 pending; Cursor Directory live; Awesome Remote PR open; Glama Unhealthy.
 - Conclusion: the listings have not yet produced measurable Actor runs or revenue. mcpservers.org is the first live listing.
 
+### Traffic / conversion check (2026-12-01)
+
+- Last 1,000 Actor runs: **12 total** (API 3 / CLI 9 / MCP 0 / APIFY_AI 0).
+- Charged events: **0**. Revenue: **$0.00**.
+- No external paying users yet. Top 4 readiness is infrastructure and discovery work; it does not create demand by itself.
+
 ### Free submissions executed (2026-11-29)
 
 - **mcpservers.org** — free submission sent. Category: Development. Remote URL and OAuth scheme included. Confirmation: “送信完了”. Review within 2 weeks.
