@@ -94,6 +94,9 @@ const tools = list.parsed?.result?.tools || [];
 console.log(`tools: ${tools.length}`);
 for (const tool of tools) {
   console.log(`- ${tool.name}`);
+  if (process.env.SHOW_DESCRIPTIONS === "1" && tool.name.startsWith("jet_elation--")) {
+    console.log(`  ${String(tool.description || "").slice(0, 180)}`);
+  }
 }
 
 const expected = [
