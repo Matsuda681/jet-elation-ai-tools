@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T13:06:25.369Z",
+  "generatedAt": "2026-12-02T13:28:59.311Z",
   "note": "Native tool schemas generated from each Actor's public OpenAPI spec. All tools are read-only and pay-per-event.",
   "openai": [
     {
@@ -298,6 +298,83 @@
               "title": "Use offline mock data",
               "type": "boolean",
               "description": "Use bundled API-shaped fixtures instead of network requests. Useful for offline testing, CI, and pay-per-event verification. SVG processing, record validation, dataset writes, and charging still run normally.",
+              "default": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "generate_design_system",
+        "description": "Generate a WCAG 2.1/2.2-verified design system from brand colors. Returns Tailwind 50-950 scales, accessible text/link colors, light and dark theme tokens, Fontsource font pairings, CSS variables, and Tailwind config. Read-only; pay-per-event. Use for color palettes, design tokens, accessibility audits, and frontend theming.",
+        "parameters": {
+          "type": "object",
+          "required": [
+            "brandColors"
+          ],
+          "properties": {
+            "brandColors": {
+              "title": "Brand colors (HEX)",
+              "minItems": 1,
+              "maxItems": 20,
+              "type": "array",
+              "description": "One to 20 brand colors in #RRGGBB or RRGGBB form. Each valid, unique color produces one design system record and one charge. Invalid or duplicate values are reported in SUMMARY and are never charged.",
+              "items": {
+                "type": "string",
+                "pattern": "^#?[0-9A-Fa-f]{6}$",
+                "minLength": 6,
+                "maxLength": 7
+              }
+            },
+            "uiStyle": {
+              "title": "UI style",
+              "enum": [
+                "saas",
+                "editorial",
+                "ecommerce",
+                "minimal",
+                "developer"
+              ],
+              "type": "string",
+              "description": "Controls the font pairing rules. saas uses a clean sans + sans + mono stack; editorial uses a serif heading with a sans body; ecommerce uses a geometric sans; minimal uses restrained neutral sans; developer uses a geometric sans with JetBrains Mono.",
+              "default": "saas"
+            },
+            "harmonyMode": {
+              "title": "Color harmony mode",
+              "enum": [
+                "analogic",
+                "complement",
+                "triad",
+                "monochrome"
+              ],
+              "type": "string",
+              "description": "Harmony scheme requested from The Color API. The seed color is always preserved; secondary and accent tokens are selected from the returned scheme.",
+              "default": "analogic"
+            },
+            "targetWcagLevel": {
+              "title": "Target WCAG level",
+              "enum": [
+                "AA",
+                "AAA"
+              ],
+              "type": "string",
+              "description": "AA requires 4.5:1 for normal text. AAA requires 7:1. The engine automatically adjusts link colors and, only when necessary, the theme primary color while preserving hue.",
+              "default": "AA"
+            },
+            "requiredSubset": {
+              "title": "Required font subset",
+              "minLength": 1,
+              "maxLength": 64,
+              "type": "string",
+              "description": "Language subset that every recommended font must support. Fontsource validates this against its catalog and font detail endpoint. Examples: latin, latin-ext, cyrillic, greek, vietnamese, japanese.",
+              "default": "latin"
+            },
+            "useMockData": {
+              "title": "Use offline mock data",
+              "type": "boolean",
+              "description": "Use bundled API-shaped fixtures instead of live The Color API and Fontsource requests. WCAG math, accessibility correction, dataset writes, and pay-per-event charging still run normally.",
               "default": false
             }
           }
@@ -1216,6 +1293,80 @@
       }
     },
     {
+      "name": "generate_design_system",
+      "description": "Generate a WCAG 2.1/2.2-verified design system from brand colors. Returns Tailwind 50-950 scales, accessible text/link colors, light and dark theme tokens, Fontsource font pairings, CSS variables, and Tailwind config. Read-only; pay-per-event. Use for color palettes, design tokens, accessibility audits, and frontend theming.",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "brandColors"
+        ],
+        "properties": {
+          "brandColors": {
+            "title": "Brand colors (HEX)",
+            "minItems": 1,
+            "maxItems": 20,
+            "type": "array",
+            "description": "One to 20 brand colors in #RRGGBB or RRGGBB form. Each valid, unique color produces one design system record and one charge. Invalid or duplicate values are reported in SUMMARY and are never charged.",
+            "items": {
+              "type": "string",
+              "pattern": "^#?[0-9A-Fa-f]{6}$",
+              "minLength": 6,
+              "maxLength": 7
+            }
+          },
+          "uiStyle": {
+            "title": "UI style",
+            "enum": [
+              "saas",
+              "editorial",
+              "ecommerce",
+              "minimal",
+              "developer"
+            ],
+            "type": "string",
+            "description": "Controls the font pairing rules. saas uses a clean sans + sans + mono stack; editorial uses a serif heading with a sans body; ecommerce uses a geometric sans; minimal uses restrained neutral sans; developer uses a geometric sans with JetBrains Mono.",
+            "default": "saas"
+          },
+          "harmonyMode": {
+            "title": "Color harmony mode",
+            "enum": [
+              "analogic",
+              "complement",
+              "triad",
+              "monochrome"
+            ],
+            "type": "string",
+            "description": "Harmony scheme requested from The Color API. The seed color is always preserved; secondary and accent tokens are selected from the returned scheme.",
+            "default": "analogic"
+          },
+          "targetWcagLevel": {
+            "title": "Target WCAG level",
+            "enum": [
+              "AA",
+              "AAA"
+            ],
+            "type": "string",
+            "description": "AA requires 4.5:1 for normal text. AAA requires 7:1. The engine automatically adjusts link colors and, only when necessary, the theme primary color while preserving hue.",
+            "default": "AA"
+          },
+          "requiredSubset": {
+            "title": "Required font subset",
+            "minLength": 1,
+            "maxLength": 64,
+            "type": "string",
+            "description": "Language subset that every recommended font must support. Fontsource validates this against its catalog and font detail endpoint. Examples: latin, latin-ext, cyrillic, greek, vietnamese, japanese.",
+            "default": "latin"
+          },
+          "useMockData": {
+            "title": "Use offline mock data",
+            "type": "boolean",
+            "description": "Use bundled API-shaped fixtures instead of live The Color API and Fontsource requests. WCAG math, accessibility correction, dataset writes, and pay-per-event charging still run normally.",
+            "default": false
+          }
+        }
+      }
+    },
+    {
       "name": "check_supply_chain_hazards",
       "description": "Find earthquakes, floods, cyclones, wildfires, volcanoes, droughts, and landslides near factories, warehouses, ports, and suppliers. Returns distance-ranked alerts. Read-only; pay-per-event. Use for daily supplier, port, and site risk checks.",
       "input_schema": {
@@ -1849,6 +2000,14 @@
       "openapi": "https://api.apify.com/v2/acts/jet_elation~unified-svg-icons-and-brand-logos/builds/default/openapi.json",
       "store": "https://apify.com/jet_elation/unified-svg-icons-and-brand-logos",
       "docs": "https://apify.com/jet_elation/unified-svg-icons-and-brand-logos.md"
+    },
+    {
+      "actor": "jet_elation~wcag-design-system-token-generator",
+      "tool": "jet_elation--wcag-design-system-token-generator",
+      "function": "generate_design_system",
+      "openapi": "https://api.apify.com/v2/acts/jet_elation~wcag-design-system-token-generator/builds/default/openapi.json",
+      "store": "https://apify.com/jet_elation/wcag-design-system-token-generator",
+      "docs": "https://apify.com/jet_elation/wcag-design-system-token-generator.md"
     },
     {
       "actor": "jet_elation~global-hazard-supply-chain-radar",

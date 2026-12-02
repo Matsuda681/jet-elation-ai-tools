@@ -26,6 +26,7 @@ $actorNames = [ordered]@{
     '6Ur13gjB55mS1vlXY' = 'Business Day & FX Settlement'
     'ZgsHzsENBCEQ9fAP5' = 'Steam Deck Deals'
     '0IooXFKO5dyIFO8TG' = 'Drone Flight Weather'
+    'jfKUMmnqTxG1W7vi5' = 'WCAG Design System'
 }
 
 $stats = @{}

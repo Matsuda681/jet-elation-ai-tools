@@ -2,12 +2,13 @@
 
 Prepared copy and steps for listing **Jet Elation AI Tools** in MCP directories and the Official MCP Registry.
 
-The combined server exposes ten public Apify Actors:
+The combined server exposes eleven public Apify Actors:
 
 - `jet_elation--unified-3d-pbr-asset-search`
 - `jet_elation--multichain-token-safety-auditor`
 - `jet_elation--multichain-public-rpc-benchmarker`
 - `jet_elation--unified-svg-icons-and-brand-logos`
+- `jet_elation--wcag-design-system-token-generator`
 - `jet_elation--global-hazard-supply-chain-radar`
 - `jet_elation--startup-brand-domain-registry-auditor`
 - `jet_elation--cc0-public-domain-museum-art-hub`
@@ -15,7 +16,7 @@ The combined server exposes ten public Apify Actors:
 - `jet_elation--steam-deck-deals-and-players-hub`
 - `jet_elation--uav-drone-preflight-weather-gps-safety`
 
-All ten Actors are public and included in the combined MCP URL.
+All eleven Actors are public and included in the combined MCP URL.
 
 ---
 
@@ -25,11 +26,11 @@ Last checked: 2026-12-02.
 
 | Destination | Where to look | Status |
 |---|---|---|
-| **Official MCP Registry** | https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.Matsuda681/jet-elation-ai-tools | ✅ active, **v1.3.0** with 400×400 icon |
+| **Official MCP Registry** | https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.Matsuda681/jet-elation-ai-tools | ✅ active, **v1.4.0** with 400×400 icon |
 | **Glama** | https://glama.ai/mcp/connectors/io.github.Matsuda681/jet-elation-ai-tools | ✅ live, ownership verified, **Healthy**. OAuth 2.0 test profile passed; uptime recovering (4.5% at first check). |
 | **PulseMCP** | https://www.pulsemcp.com/servers?search=jet-elation-ai-tools | ⏳ not listed yet; submissions paused, registry pickup may take time |
 | **mcp.so** | https://mcp.so/servers?q=jet-elation-ai-tools | ⏳ not listed; paid-only $39; account deletion requested |
-| **Apify MCP** | https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/multichain-public-rpc-benchmarker,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor,jet_elation/cc0-public-domain-museum-art-hub,jet_elation/global-business-day-fx-settlement,jet_elation/steam-deck-deals-and-players-hub,jet_elation/uav-drone-preflight-weather-gps-safety | ✅ all ten actors live and callable; smoke test passed with 14 tools |
+| **Apify MCP** | https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/multichain-public-rpc-benchmarker,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor,jet_elation/cc0-public-domain-museum-art-hub,jet_elation/global-business-day-fx-settlement,jet_elation/steam-deck-deals-and-players-hub,jet_elation/uav-drone-preflight-weather-gps-safety,jet_elation/wcag-design-system-token-generator | ✅ 15 tools with owner auth; WCAG actor is deployed but awaits Apify Store publication (daily quota) |
 | **mcpservers.org** | https://mcpservers.org/servers/matsuda681/jet-elation-ai-tools | ✅ **LIVE**; indexed in multiple languages |
 | **mcp.directory** | https://mcp.directory/submit | ⏳ already submitted; duplicate message on 2026-12-01 confirms the repo is queued; listing still 404 |
 | **MCP Market** | https://mcpmarket.com/ | ⏳ free queue not available on the form; $29 paid option only; skipped |
@@ -37,7 +38,7 @@ Last checked: 2026-12-02.
 | **Cline** | https://github.com/cline/mcp-marketplace/issues/4302 | ⏳ free submission posted 2026-12-01; Cline CLI accepted the server config; pending review |
 | **GitHub MCP Registry** | https://github.com/mcp | ⏳ free but curated; not immediate |
 | **Awesome Remote MCP Servers** | https://github.com/punkpeye/awesome-remote-mcp-servers/pull/6420 | ⏳ PR #6420 open; CI passed; not merged |
-| **LobeHub** | https://lobehub.com/mcp/matsuda681-jet-elation-ai-tools | ✅ **published 0.28.0**; public page HTTP 200 |
+| **LobeHub** | https://lobehub.com/mcp/matsuda681-jet-elation-ai-tools | ✅ **published 0.29.0**; public page HTTP 200 |
 | **Smithery** | https://smithery.ai | closed (MCP proxy shut down 2026-10-31) |
 
 The Official MCP Registry is the canonical source. If the entry is active there, aggregators can pull it. Glama already did. PulseMCP and mcp.so may lag or require manual submission.
@@ -84,8 +85,16 @@ Run `.\check-distribution.ps1` to check these automatically.
 - **REST/API:** `native-tools.json` regenerated with **10 OpenAI + 10 Anthropic** function schemas; all OpenAPI specs return HTTP 200.
 - **Registry:** Official MCP Registry republished as **1.3.0**; `server.json` validates.
 - **LobeHub:** updated to **0.28.0** with the RPC benchmark, museum, Steam Deck, and drone tools and `readOnlyHint: true`.
-- **Docs:** README, AI_AGENTS, API, MCP_CLIENTS, llms.txt, llms-install, launch kit, and directory copy now describe ten Actors.
+- **Docs:** README, AI_AGENTS, API, MCP_CLIENTS, llms.txt, llms-install, launch kit, and directory copy now describe eleven Actors.
 - **Actor build:** `cc0-public-domain-museum-art-hub` build **1.0.5**; live run returned 5/5 CC0 records across the three museums.
+
+### WCAG design-system launch (2026-12-02)
+
+- **New Actor:** `wcag-design-system-token-generator`, build **1.0.1**, deployed with the `design-system-generated` pay-per-event at **$0.02 per valid design system**.
+- **Platform verification:** mock run and live run both returned a valid 14/14 normal-text audit plus 14/14 large-text/UI checks; Fontsource was live with 2,103 catalog fonts.
+- **MCP:** added to the combined URL and the LobeHub manifest; native tool name `generate_design_system`.
+- **Publication:** Apify's account-wide daily publication quota (5 changes/day) blocked the final `isPublic` flip on the first attempt. The build, SEO title, SEO description, and categories are set; retry publication after the quota resets.
+- **Docs:** README, AI_AGENTS, API, MCP_CLIENTS, llms.txt, llms-install, launch kit, and directory copy now describe eleven Actors.
 
 See `TOP4_READINESS.md` for evidence and repeatable checks.
 
@@ -102,34 +111,35 @@ Jet Elation AI Tools
 **Tagline**
 
 ```text
-Ten Apify Actors for 3D assets, token safety, EVM RPC benchmarks, SVG icons, supply-chain risk, startup names, CC0 museum art, business-day/FX settlement, Steam Deck deals, and drone flight weather.
+Eleven Apify Actors for 3D assets, token safety, EVM RPC benchmarks, SVG icons, WCAG design-system tokens, supply-chain risk, startup names, CC0 museum art, business-day/FX settlement, Steam Deck deals, and drone flight weather.
 ```
 
 **Short description (under 100 characters)**
 
 ```text
-Apify tools for 3D assets, token safety, EVM RPC benchmarks, SVG icons, supply-chain risk, startup names, CC0 art, FX settlement, Steam Deck deals, and drone weather.
+Apify tools for 3D, tokens, RPCs, SVG, WCAG tokens, hazards, names, art, FX, drone weather.
 ```
 
 **Long description**
 
 ```text
-Jet Elation AI Tools is a curated MCP server that exposes ten Apify Actors as agent tools:
+Jet Elation AI Tools is a curated MCP server that exposes eleven Apify Actors as agent tools:
 3D asset search across Poly Haven, ambientCG, and Sketchfab; token safety checks for EVM and
 Solana; public EVM RPC benchmarking with ChainID, block lag, gas price, and archive checks;
-SVG icon and brand-logo generation; natural-hazard proximity alerts for supply chains;
-startup name availability across domains, npm, PyPI, GitHub, and more; verified CC0 artwork
+SVG icon and brand-logo generation; WCAG color palettes, Tailwind design tokens, and accessible
+text pairing; natural-hazard proximity alerts for supply chains; startup name availability across
+domains, npm, PyPI, GitHub, and more; verified CC0 artwork
 from The Met, Cleveland Museum of Art, and the Art Institute of Chicago with print-ready image
 URLs; joint business days and T+N settlement dates with UTC overlap and ECB FX rates; Steam Deck
 game deals with ProtonDB compatibility; and hourly drone flight weather/GPS safety with NOAA Kp
-space weather. Connect once with Apify OAuth and call any tool with plain JSON. All ten Actors
+space weather. Connect once with Apify OAuth and call any tool with plain JSON. All eleven Actors
 use limited permissions.
 ```
 
 **MCP server URL**
 
 ```text
-https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/multichain-public-rpc-benchmarker,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor,jet_elation/cc0-public-domain-museum-art-hub,jet_elation/global-business-day-fx-settlement,jet_elation/steam-deck-deals-and-players-hub,jet_elation/uav-drone-preflight-weather-gps-safety
+https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/multichain-public-rpc-benchmarker,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor,jet_elation/cc0-public-domain-museum-art-hub,jet_elation/global-business-day-fx-settlement,jet_elation/steam-deck-deals-and-players-hub,jet_elation/uav-drone-preflight-weather-gps-safety,jet_elation/wcag-design-system-token-generator
 ```
 
 **Authentication**
@@ -291,7 +301,7 @@ https://github.com/punkpeye/awesome-mcp-servers
 Add one line under the most relevant section (Remote or Search):
 
 ```markdown
-- [Jet Elation AI Tools](https://github.com/Matsuda681/jet-elation-ai-tools) - Ten Apify Actors for 3D assets, token safety, EVM RPC benchmarks, SVG icons, supply-chain risk, startup names, CC0 art, FX settlement, Steam Deck deals, and drone flight weather.
+- [Jet Elation AI Tools](https://github.com/Matsuda681/jet-elation-ai-tools) - Eleven Apify Actors for 3D assets, token safety, EVM RPC benchmarks, SVG icons, supply-chain risk, startup names, CC0 art, FX settlement, Steam Deck deals, and drone flight weather.
 ```
 
 Follow the repository's contribution rules. Some awesome lists require an open-source server implementation; the GitHub repository should contain the docs and `server.json` even if execution is hosted by Apify.
@@ -341,7 +351,7 @@ public domain art, CC0 art, met museum, cleveland museum, art institute chicago,
 - [x] Published to the Official MCP Registry as `io.github.Matsuda681/jet-elation-ai-tools`.
 - [x] Glama auto-imported the connector from the Official Registry; account deleted and OAuth revoked.
 - [x] mcp.so skipped because it is paid-only ($39); account deletion requested and OAuth revoked.
-- [x] All ten public Actors are reachable through the combined MCP URL.
+- [x] All eleven public Actors are reachable through the combined MCP URL.
 - [ ] OAuth connection works in at least one client (Claude Desktop, Cursor, or VS Code).
 - [ ] Each Actor page has the new title and SEO description.
 - [ ] Each Actor has a logo and a sample output in the Publishing tab.

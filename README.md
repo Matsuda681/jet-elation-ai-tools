@@ -1,11 +1,12 @@
 # Jet Elation AI Tools
 
-Ten Apify Actors, one MCP server for AI agents. Connect once with Apify OAuth and let Claude, Cursor, VS Code, Codex, OpenCode, Gemini CLI, Cline, or your own agent use:
+Eleven Apify Actors, one MCP server for AI agents. Connect once with Apify OAuth and let Claude, Cursor, VS Code, Codex, OpenCode, Gemini CLI, Cline, or your own agent use:
 
 - 3D asset search across Poly Haven, ambientCG, and Sketchfab
 - Token safety checks for EVM and Solana
 - Public RPC benchmarking for EVM chains: latency, ChainID, block lag, gas price, archive support
 - SVG icon and brand-logo generation
+- WCAG-verified color palettes, design-system tokens, and Tailwind scales
 - Supply-chain hazard proximity alerts
 - Startup name and domain availability checks
 - CC0 public-domain art search across The Met, Cleveland Museum of Art, and the Art Institute of Chicago
@@ -20,7 +21,7 @@ Ten Apify Actors, one MCP server for AI agents. Connect once with Apify OAuth an
   "mcpServers": {
     "jet-elation-ai-tools": {
       "type": "http",
-      "url": "https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/multichain-public-rpc-benchmarker,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor,jet_elation/cc0-public-domain-museum-art-hub,jet_elation/global-business-day-fx-settlement,jet_elation/steam-deck-deals-and-players-hub,jet_elation/uav-drone-preflight-weather-gps-safety"
+      "url": "https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/multichain-public-rpc-benchmarker,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor,jet_elation/cc0-public-domain-museum-art-hub,jet_elation/global-business-day-fx-settlement,jet_elation/steam-deck-deals-and-players-hub,jet_elation/uav-drone-preflight-weather-gps-safety,jet_elation/wcag-design-system-token-generator"
     }
   }
 }
@@ -46,6 +47,7 @@ For clients that use a Bearer token:
 | `jet_elation--multichain-token-safety-auditor` | EVM/Solana honeypot, rug-pull, mint authority, LP lock, holder concentration |
 | `jet_elation--multichain-public-rpc-benchmarker` | Public EVM RPC latency, ChainID, block lag, gas price, archive support, per-chain rank |
 | `jet_elation--unified-svg-icons-and-brand-logos` | Raw SVG, recolored SVG, React TSX, data URIs, license signals |
+| `jet_elation--wcag-design-system-token-generator` | WCAG 2.1/2.2 color scales, accessible text/link colors, light/dark tokens, font pairings, CSS variables, Tailwind config |
 | `jet_elation--global-hazard-supply-chain-radar` | Earthquakes, floods, cyclones, wildfires near factories, ports, suppliers |
 | `jet_elation--startup-brand-domain-registry-auditor` | Domain, npm, PyPI, GitHub, GitLab, Bluesky availability |
 | `jet_elation--cc0-public-domain-museum-art-hub` | Verified CC0 artwork, high-res and archival TIFF URLs, print readiness, aspect ratio, orientation |
@@ -63,6 +65,7 @@ The server also loads `get-actor-run`, `get-dataset-items`, `get-key-value-store
 | “is this token safe?”, honeypot, rug pull, mint authority, LP lock | `jet_elation--multichain-token-safety-auditor` |
 | the fastest public RPC, RPC latency, ChainID mismatch, block lag, archive node, gas price | `jet_elation--multichain-public-rpc-benchmarker` |
 | an SVG icon, brand logo, React TSX icon, data URI | `jet_elation--unified-svg-icons-and-brand-logos` |
+| a WCAG color palette, accessible link/button color, Tailwind scale, design tokens, CSS variables, or font pairing | `jet_elation--wcag-design-system-token-generator` |
 | earthquakes/floods/cyclones near a site, supplier/port risk | `jet_elation--global-hazard-supply-chain-radar` |
 | startup/product name, domain, npm/PyPI/GitHub availability | `jet_elation--startup-brand-domain-registry-auditor` |
 | public-domain art, CC0 museum image, Met/Cleveland/AIC artwork, print-on-demand source | `jet_elation--cc0-public-domain-museum-art-hub` |
@@ -70,9 +73,9 @@ The server also loads `get-actor-run`, `get-dataset-items`, `get-key-value-store
 | Steam Deck deals, ProtonDB tier, cheap PC game, live player count | `jet_elation--steam-deck-deals-and-players-hub` |
 | drone flight weather, UAV wind/gust limit, Kp index, GPS safety, best flight window | `jet_elation--uav-drone-preflight-weather-gps-safety` |
 
-All ten tools are **read-only**. They never write to upstream services, sign transactions, register domains, or send alerts.
+All eleven tools are **read-only**. They never write to upstream services, sign transactions, register domains, or send alerts.
 
-Some MCP clients show Actor tools as **destructive** because the hosted Apify MCP server applies a conservative default to every Actor tool. For these ten tools that hint is not accurate; approve the specific tool after reviewing its input.
+Some MCP clients show Actor tools as **destructive** because the hosted Apify MCP server applies a conservative default to every Actor tool. For these eleven tools that hint is not accurate; approve the specific tool after reviewing its input.
 
 ## Client setup
 
@@ -107,6 +110,8 @@ Find the fastest synced public RPC for Ethereum, Base, and Arbitrum. Show latenc
 
 Get the Stripe logo as a React TSX component in the official brand color, plus the raw SVG and license.
 
+Generate a WCAG AA design system from #2563EB for a SaaS dashboard. Include Tailwind 50-950 shades, accessible link and button colors, font pairings, CSS variables, and Tailwind config.
+
 Which earthquakes, floods, or cyclones are within 300 km of Tokyo Port and 150 km of Rotterdam today?
 
 Check whether "veloxpulse" is available as a .com/.io domain, npm package, PyPI package, GitHub org, and Bluesky handle.
@@ -132,6 +137,7 @@ Can I fly a drone at Tokyo Bay tomorrow at 80 m? Use a 10 m/s wind limit and 13 
 - Token: https://apify.com/jet_elation/multichain-token-safety-auditor.md
 - Public RPC benchmark: https://apify.com/jet_elation/multichain-public-rpc-benchmarker.md
 - SVG: https://apify.com/jet_elation/unified-svg-icons-and-brand-logos.md
+- WCAG design tokens: https://apify.com/jet_elation/wcag-design-system-token-generator.md
 - Hazard: https://apify.com/jet_elation/global-hazard-supply-chain-radar.md
 - Startup: https://apify.com/jet_elation/startup-brand-domain-registry-auditor.md
 - Museum art: https://apify.com/jet_elation/cc0-public-domain-museum-art-hub.md
@@ -141,18 +147,20 @@ Can I fly a drone at Tokyo Bay tomorrow at 80 m? Use a 10 m/s wind limit and 13 
 
 ## Registry
 
-Published on the Official MCP Registry as [`io.github.Matsuda681/jet-elation-ai-tools@1.3.0`](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.Matsuda681/jet-elation-ai-tools).
+Published on the Official MCP Registry as [`io.github.Matsuda681/jet-elation-ai-tools@1.4.0`](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.Matsuda681/jet-elation-ai-tools).
 
 Live listings:
 
-- [LobeHub](https://lobehub.com/mcp/matsuda681-jet-elation-ai-tools) — published `0.28.0`
+- [LobeHub](https://lobehub.com/mcp/matsuda681-jet-elation-ai-tools) — published `0.29.0`
 - [mcpservers.org](https://mcpservers.org/servers/matsuda681/jet-elation-ai-tools)
 - [Cursor Directory](https://cursor.directory/plugins/jet-elation-ai-tools) — Add to Cursor
 - [Cline submission #4302](https://github.com/cline/mcp-marketplace/issues/4302) — pending review
 
 This repository contains the manifest in `server.json`. If the repository owner changes, update the `name` and `repository` fields before publishing a new version.
 
-See `directory-submissions.md` for the full submission checklist. Run `.\check-distribution.ps1` to check the Official MCP Registry, Glama, PulseMCP, mcp.so, and the ten Apify Actors.
+> **Store status:** `wcag-design-system-token-generator` build 1.0.1 is deployed and included in the MCP URL. Its Apify Store publication is waiting for the account's daily publication quota to reset; the Actor is private until that `isPublic` flip completes.
+
+See `directory-submissions.md` for the full submission checklist. Run `.\check-distribution.ps1` to check the Official MCP Registry, Glama, PulseMCP, mcp.so, and the eleven Apify Actors.
 
 ## Revenue check
 
@@ -165,4 +173,4 @@ Your own test runs do not show as revenue; `eventUsage` is omitted for runs star
 
 ## Pricing
 
-Pay-per-event. Current prices: 3D asset $0.005/record, token $0.01/token, public RPC $0.003/RPC, SVG $0.003/icon, hazard $0.01/record, startup name $0.02/candidate, museum artwork $0.005/record, business-day/FX row $0.005/record, Steam Deck deal $0.01/record, drone flight slot $0.003/slot. See each Actor page for current pricing.
+Pay-per-event. Current prices: 3D asset $0.005/record, token $0.01/token, public RPC $0.003/RPC, SVG $0.003/icon, WCAG design system $0.02/color, hazard $0.01/record, startup name $0.02/candidate, museum artwork $0.005/record, business-day/FX row $0.005/record, Steam Deck deal $0.01/record, drone flight slot $0.003/slot. See each Actor page for current pricing.

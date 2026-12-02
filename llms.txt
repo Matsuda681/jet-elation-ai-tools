@@ -1,13 +1,13 @@
 # Jet Elation AI Tools
 
-> Ten Apify Actors in one MCP server for 3D assets, token safety, EVM RPC benchmarks, SVG icons, supply-chain risk, startup names, CC0 museum art, business-day/FX settlement, Steam Deck deals, and drone flight weather.
+> Eleven Apify Actors in one MCP server for 3D assets, token safety, EVM RPC benchmarks, SVG icons, WCAG design-system tokens, supply-chain risk, startup names, CC0 museum art, business-day/FX settlement, Steam Deck deals, and drone flight weather.
 
 ## MCP server
 
-- URL: https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/multichain-public-rpc-benchmarker,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor,jet_elation/cc0-public-domain-museum-art-hub,jet_elation/global-business-day-fx-settlement,jet_elation/steam-deck-deals-and-players-hub,jet_elation/uav-drone-preflight-weather-gps-safety
+- URL: https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/multichain-public-rpc-benchmarker,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor,jet_elation/cc0-public-domain-museum-art-hub,jet_elation/global-business-day-fx-settlement,jet_elation/steam-deck-deals-and-players-hub,jet_elation/uav-drone-preflight-weather-gps-safety,jet_elation/wcag-design-system-token-generator
 - Transport: Streamable HTTP
 - Auth: OAuth via Apify on first connection; Bearer token supported
-- Read-only: all ten tools fetch public data and write normalized results. They never write to upstream services, sign transactions, register domains, or send alerts.
+- Read-only: all eleven tools fetch public data and write normalized results. They never write to upstream services, sign transactions, register domains, or send alerts.
 
 ## Tools
 
@@ -15,6 +15,7 @@
 - [Token Safety Checker](https://apify.com/jet_elation/multichain-token-safety-auditor.md): batch-screen EVM and Solana tokens for honeypot, rug pull, mint/freeze authority, LP lock, holder concentration, tax, and liquidity risk.
 - [EVM Public RPC Benchmark](https://apify.com/jet_elation/multichain-public-rpc-benchmarker.md): benchmark public EVM RPC endpoints for latency, ChainID integrity, block lag, gas price, and archive-node support, with a per-chain rank.
 - [SVG Icon Search](https://apify.com/jet_elation/unified-svg-icons-and-brand-logos.md): SVG icons and brand logos from Iconify, SVGL, and Simple Icons, with raw SVG, recolored SVG, React TSX, data URIs, and license signals.
+- [WCAG Design System Tokens](https://apify.com/jet_elation/wcag-design-system-token-generator.md): WCAG 2.1/2.2-verified Tailwind 50-950 scales, accessible text/link colors, light/dark tokens, Fontsource font pairings, CSS variables, and Tailwind config from brand colors.
 - [Supply Chain Risk Monitor](https://apify.com/jet_elation/global-hazard-supply-chain-radar.md): earthquakes, floods, cyclones, wildfires, volcanoes, droughts, and landslides near factories, warehouses, ports, and suppliers.
 - [Startup Name Checker](https://apify.com/jet_elation/startup-brand-domain-registry-auditor.md): batch-audit startup/product names across RDAP domains, DNS, npm, PyPI, crates.io, RubyGems, Docker Hub, GitHub, GitLab, and Bluesky.
 - [Public Domain Art Search](https://apify.com/jet_elation/cc0-public-domain-museum-art-hub.md): verified CC0 artwork from The Met, Cleveland Museum of Art, and the Art Institute of Chicago, with preview, high-res, archival TIFF, aspect ratio, orientation, and print readiness.
@@ -30,6 +31,7 @@
 | “is this token safe?”, honeypot, rug pull, mint authority, LP lock | `jet_elation--multichain-token-safety-auditor` |
 | the fastest public RPC, RPC latency, ChainID mismatch, block lag, archive node, gas price | `jet_elation--multichain-public-rpc-benchmarker` |
 | an SVG icon, brand logo, React TSX icon, data URI | `jet_elation--unified-svg-icons-and-brand-logos` |
+| a WCAG color palette, accessible link/button color, Tailwind scale, design tokens, CSS variables, or font pairing | `jet_elation--wcag-design-system-token-generator` |
 | earthquakes/floods/cyclones near a site, supplier/port risk | `jet_elation--global-hazard-supply-chain-radar` |
 | startup/product name, domain, npm/PyPI/GitHub availability | `jet_elation--startup-brand-domain-registry-auditor` |
 | public-domain art, CC0 museum image, Met/Cleveland/AIC artwork, print-on-demand source | `jet_elation--cc0-public-domain-museum-art-hub` |

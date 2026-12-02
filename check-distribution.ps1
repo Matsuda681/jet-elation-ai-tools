@@ -149,6 +149,7 @@ $actors = @(
     'unified-3d-pbr-asset-search',
     'multichain-token-safety-auditor',
     'unified-svg-icons-and-brand-logos',
+    'wcag-design-system-token-generator',
     'global-hazard-supply-chain-radar',
     'startup-brand-domain-registry-auditor',
     'cc0-public-domain-museum-art-hub',

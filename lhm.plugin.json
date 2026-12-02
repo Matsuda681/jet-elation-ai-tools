@@ -1,8 +1,8 @@
 {
   "author": "Matsuda681",
   "authorUrl": "https://github.com/Matsuda681",
-  "cloudEndpoint": "https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/multichain-public-rpc-benchmarker,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor,jet_elation/cc0-public-domain-museum-art-hub,jet_elation/global-business-day-fx-settlement,jet_elation/steam-deck-deals-and-players-hub,jet_elation/uav-drone-preflight-weather-gps-safety",
-  "description": "Ten Apify Actors for 3D assets, token safety, EVM RPC benchmarks, SVG icons, supply-chain risk, startup names, CC0 museum art, global business-day/FX settlement, Steam Deck game deals, and drone flight weather/GPS safety. Read-only, pay-per-event, and callable from Claude, Cursor, Codex, OpenCode, Gemini CLI, and Cline.",
+  "cloudEndpoint": "https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/multichain-public-rpc-benchmarker,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/wcag-design-system-token-generator,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor,jet_elation/cc0-public-domain-museum-art-hub,jet_elation/global-business-day-fx-settlement,jet_elation/steam-deck-deals-and-players-hub,jet_elation/uav-drone-preflight-weather-gps-safety",
+  "description": "Eleven Apify Actors for 3D assets, token safety, EVM RPC benchmarks, SVG icons, WCAG design-system tokens, supply-chain risk, startup names, CC0 museum art, global business-day/FX settlement, Steam Deck game deals, and drone flight weather/GPS safety. Read-only, pay-per-event, and callable from Claude, Cursor, Codex, OpenCode, Gemini CLI, and Cline.",
   "homepage": "https://github.com/Matsuda681/jet-elation-ai-tools",
   "icon": "https://raw.githubusercontent.com/Matsuda681/jet-elation-ai-tools/main/logo.png",
   "identifier": "matsuda681-jet-elation-ai-tools",
@@ -23,6 +23,10 @@
     {
       "name": "get-svg-icon",
       "description": "Get an SVG icon or brand logo as raw SVG, a React TSX component, or a data URI."
+    },
+    {
+      "name": "generate-design-system",
+      "description": "Generate a WCAG-verified color palette, Tailwind 50-950 scale, accessible text/link colors, font pairing, CSS variables, and Tailwind config from brand colors."
     },
     {
       "name": "check-supplier-risk",
@@ -1718,6 +1722,532 @@
       },
       "annotations": {
         "title": "jet_elation/unified-svg-icons-and-brand-logos",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "optional"
+      }
+    },
+    {
+      "name": "jet_elation--wcag-design-system-token-generator",
+      "title": "jet_elation/wcag-design-system-token-generator",
+      "description": "This tool calls the Actor \"jet_elation/wcag-design-system-token-generator\" and retrieves its output results.\nActor description: Generate a WCAG 2.1/2.2-verified design system from any brand color: Tailwind 50-950 scales, automatic accessible text and link colors, font pairings from Fontsource, CSS variables, and Tailwind config. Use for design tokens, color palettes, accessibility audits, and AI coding agents. Read-only.",
+      "inputSchema": {
+        "title": "WCAG Color Palette & Tailwind Token Generator",
+        "description": "Generate one WCAG 2.1/2.2-verified design system per brand color. Only `brandColors` is required; every other field has an MCP-friendly default. Outputs Tailwind 50-950 scales, accessible text/link colors, light and dark tokens, font pairings, CSS variables, and Tailwind config.",
+        "type": "object",
+        "properties": {
+          "brandColors": {
+            "title": "Brand colors (HEX)",
+            "type": "array",
+            "description": "One to 20 brand colors in #RRGGBB or RRGGBB form. Each valid, unique color produces one design system record and one charge. Invalid or duplicate values are reported in SUMMARY and are never charged.",
+            "editor": "stringList",
+            "prefill": [
+              "#2563EB"
+            ],
+            "minItems": 1,
+            "maxItems": 20,
+            "items": {
+              "type": "string",
+              "pattern": "^#?[0-9A-Fa-f]{6}$",
+              "minLength": 6,
+              "maxLength": 7
+            }
+          },
+          "uiStyle": {
+            "title": "UI style",
+            "type": "string",
+            "description": "Controls the font pairing rules. saas uses a clean sans + sans + mono stack; editorial uses a serif heading with a sans body; ecommerce uses a geometric sans; minimal uses restrained neutral sans; developer uses a geometric sans with JetBrains Mono.",
+            "editor": "select",
+            "default": "saas",
+            "enum": [
+              "saas",
+              "editorial",
+              "ecommerce",
+              "minimal",
+              "developer"
+            ],
+            "enumTitles": [
+              "SaaS — product UI",
+              "Editorial — serif headings",
+              "E-commerce — geometric sans",
+              "Minimal — restrained neutral",
+              "Developer — geometric sans + mono"
+            ],
+            "sectionCaption": "Design direction"
+          },
+          "harmonyMode": {
+            "title": "Color harmony mode",
+            "type": "string",
+            "description": "Harmony scheme requested from The Color API. The seed color is always preserved; secondary and accent tokens are selected from the returned scheme.",
+            "editor": "select",
+            "default": "analogic",
+            "enum": [
+              "analogic",
+              "complement",
+              "triad",
+              "monochrome"
+            ],
+            "enumTitles": [
+              "Analogic — neighboring hues",
+              "Complement — opposite hue",
+              "Triad — three evenly spaced hues",
+              "Monochrome — one hue, multiple lightness levels"
+            ]
+          },
+          "targetWcagLevel": {
+            "title": "Target WCAG level",
+            "type": "string",
+            "description": "AA requires 4.5:1 for normal text. AAA requires 7:1. The engine automatically adjusts link colors and, only when necessary, the theme primary color while preserving hue.",
+            "editor": "select",
+            "default": "AA",
+            "enum": [
+              "AA",
+              "AAA"
+            ],
+            "enumTitles": [
+              "WCAG 2.2 AA — 4.5:1 normal text",
+              "WCAG 2.2 AAA — 7:1 normal text"
+            ]
+          },
+          "requiredSubset": {
+            "title": "Required font subset",
+            "type": "string",
+            "description": "Language subset that every recommended font must support. Fontsource validates this against its catalog and font detail endpoint. Examples: latin, latin-ext, cyrillic, greek, vietnamese, japanese.",
+            "editor": "textfield",
+            "default": "latin",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "useMockData": {
+            "title": "Use offline mock data",
+            "type": "boolean",
+            "description": "Use bundled API-shaped fixtures instead of live The Color API and Fontsource requests. WCAG math, accessibility correction, dataset writes, and pay-per-event charging still run normally.",
+            "editor": "checkbox",
+            "default": false,
+            "sectionCaption": "Testing"
+          },
+          "waitSecs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 45,
+            "default": 30,
+            "description": "Max seconds (0-45, default 30) to cap the wait for the Actor run to reach terminal state. For long-running Actors the response returns at the cap with the current run status; follow `nextStep` to poll via get-actor-run. Set to 0 to fire-and-forget."
+          }
+        },
+        "required": [
+          "brandColors"
+        ],
+        "additionalProperties": false,
+        "$id": "https://apify.com/mcp/jet_elation--wcag-design-system-token-generator/schema.json"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "runId": {
+            "type": "string",
+            "description": "Actor run ID"
+          },
+          "apifyConsoleUrl": {
+            "type": "string",
+            "description": "Personalized Apify Console link to the run; present only for Console sessions"
+          },
+          "actorId": {
+            "type": "string",
+            "description": "Stable Apify Actor ID from the run record"
+          },
+          "actorName": {
+            "type": "string",
+            "description": "\"username/actor-name\""
+          },
+          "status": {
+            "type": "string",
+            "description": "Run status: READY | RUNNING | TIMING-OUT | TIMED-OUT | ABORTING | ABORTED | SUCCEEDED | FAILED"
+          },
+          "statusMessage": {
+            "type": "string",
+            "description": "Pass-through from Apify run.statusMessage"
+          },
+          "exitCode": {
+            "type": "number",
+            "description": "Actor process exit code; populated for terminal states (especially FAILED)"
+          },
+          "startedAt": {
+            "type": "string",
+            "description": "ISO timestamp when the run started"
+          },
+          "finishedAt": {
+            "type": "string",
+            "description": "ISO timestamp when the run finished (terminal states only)"
+          },
+          "stats": {
+            "type": "object",
+            "description": "Run statistics",
+            "properties": {
+              "runTimeSecs": {
+                "type": "number"
+              },
+              "computeUnits": {
+                "type": "number"
+              },
+              "memMaxBytes": {
+                "type": "number"
+              }
+            }
+          },
+          "storages": {
+            "type": "object",
+            "description": "Dataset and key-value store metadata, keyed by alias. \"default\" is always the primary entry.",
+            "properties": {
+              "datasets": {
+                "type": "object",
+                "description": "Map of dataset alias → metadata. Key \"default\" is always the run's primary dataset.",
+                "properties": {
+                  "default": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "Dataset ID"
+                      },
+                      "apifyConsoleUrl": {
+                        "type": "string",
+                        "description": "Personalized Apify Console link to the dataset; present only for Console sessions"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "itemCount": {
+                        "type": "number"
+                      },
+                      "inflatedBytes": {
+                        "type": "number",
+                        "description": "Approximate uncompressed byte size of the dataset. Use with itemCount to pick limit/fields before fetching."
+                      },
+                      "fields": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Paths that work as a fields selection (e.g. [\"results\", \"metadata.url\"]); an array field appears by its top-level name."
+                      },
+                      "itemsSchema": {
+                        "type": "object",
+                        "description": "JSON Schema for rows in the dataset at `storages.datasets.default.id`: the field names and types the Actor declares. It describes the row shape and is not part of the response, which does not include the rows either. Its top-level field names work in the `fields` selection of `get-dataset-items`.",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "source": {
+                            "type": "string"
+                          },
+                          "category": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "collectionOrBrand": {
+                            "type": "string"
+                          },
+                          "license": {
+                            "type": "string"
+                          },
+                          "commercialUseAllowed": {
+                            "type": "boolean"
+                          },
+                          "trademarkNotice": {
+                            "type": "boolean"
+                          },
+                          "brandColorHex": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "svgUrl": {
+                            "type": "string"
+                          },
+                          "svgCode": {
+                            "type": "string"
+                          },
+                          "reactTsxCode": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "dataUri": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "metadata": {
+                            "type": "object",
+                            "properties": {
+                              "authors": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "licenseUrl": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "licenseTitle": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "spdxLicense": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "attributionRequired": {
+                                "type": "boolean"
+                              },
+                              "attributionText": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "trademarkNoticeText": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "sourceUrl": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "guidelinesUrl": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "collectionPrefix": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "colorReplacementApplied": {
+                                "type": "boolean"
+                              },
+                              "colorNote": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "originalColorCount": {
+                                "type": "integer"
+                              },
+                              "darkSvgUrl": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "wordmarkUrl": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ]
+                  }
+                },
+                "required": [
+                  "default"
+                ],
+                "additionalProperties": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Dataset ID"
+                    },
+                    "apifyConsoleUrl": {
+                      "type": "string",
+                      "description": "Personalized Apify Console link to the dataset; present only for Console sessions"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "itemCount": {
+                      "type": "number"
+                    },
+                    "inflatedBytes": {
+                      "type": "number",
+                      "description": "Approximate uncompressed byte size of the dataset. Use with itemCount to pick limit/fields before fetching."
+                    },
+                    "fields": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Paths that work as a fields selection (e.g. [\"results\", \"metadata.url\"]); an array field appears by its top-level name."
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              },
+              "keyValueStores": {
+                "type": "object",
+                "description": "Map of key-value store alias → metadata. Key \"default\" is always the run's primary store.",
+                "properties": {
+                  "default": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "Key-value store ID"
+                      },
+                      "apifyConsoleUrl": {
+                        "type": "string",
+                        "description": "Personalized Apify Console link to the store; present only for Console sessions"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "keyCount": {
+                        "type": "number",
+                        "description": "Total number of keys (omitted when truncated)"
+                      },
+                      "keys": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Up to 50 key names"
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ]
+                  }
+                },
+                "required": [
+                  "default"
+                ],
+                "additionalProperties": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Key-value store ID"
+                    },
+                    "apifyConsoleUrl": {
+                      "type": "string",
+                      "description": "Personalized Apify Console link to the store; present only for Console sessions"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "keyCount": {
+                      "type": "number",
+                      "description": "Total number of keys (omitted when truncated)"
+                    },
+                    "keys": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Up to 50 key names"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              }
+            }
+          },
+          "tip": {
+            "type": "object",
+            "description": "Advisory guidance RAG Web Browser wrote to its key-value store under the reserved \"TIP\" key",
+            "properties": {
+              "message": {
+                "type": "string",
+                "description": "Truncated to 300 characters, with a trailing ellipsis if the Actor's message was longer"
+              },
+              "level": {
+                "type": "string",
+                "enum": [
+                  "info",
+                  "warning"
+                ],
+                "description": "Omitted when the Actor wrote an unrecognized level"
+              },
+              "recommendedActorId": {
+                "type": "string",
+                "description": "Apify Actor ID the tip recommends, when it names one"
+              },
+              "caveat": {
+                "type": "string",
+                "description": "Present when this session cannot run the Actor the tip recommends"
+              }
+            },
+            "required": [
+              "message"
+            ]
+          },
+          "summary": {
+            "type": "string",
+            "description": "Past-tense summary of the run state"
+          },
+          "nextStep": {
+            "type": "string",
+            "description": "One primary follow-up action with identifiers interpolated"
+          }
+        },
+        "required": [
+          "runId",
+          "actorId",
+          "status",
+          "storages",
+          "summary",
+          "nextStep"
+        ]
+      },
+      "annotations": {
+        "title": "jet_elation/wcag-design-system-token-generator",
         "readOnlyHint": true,
         "destructiveHint": false,
         "openWorldHint": true
@@ -6794,7 +7324,7 @@
       }
     }
   ],
-  "version": "0.28.0",
+  "version": "0.29.0",
   "category": "developer",
   "tags": [
     "mcp",
@@ -6810,6 +7340,14 @@
     "archive",
     "svg",
     "icons",
+    "wcag",
+    "color-palette",
+    "tailwind",
+    "design-system",
+    "design-tokens",
+    "accessibility",
+    "contrast",
+    "fonts",
     "supply-chain",
     "hazards",
     "startup",
@@ -6839,8 +7377,8 @@
     {
       "locale": "ja-JP",
       "name": "Jet Elation AIツール",
-      "description": "3Dアセット、トークン安全、EVM RPCベンチマーク、SVGアイコン、サプライチェーンリスク、スタートアップ名、CC0美術館アート、営業日・FX決済、Steam Deckゲームセール、ドローン飛行気象・GPS安全を調べる10のApify Actor。読み取り専用・従量課金。",
-      "summary": "3D・トークン・RPC・SVG・災害・スタートアップ名・美術館アート・営業日FX・Steam Deckセール・ドローン飛行安全を1つのMCP接続で。",
+      "description": "3Dアセット、トークン安全、EVM RPCベンチマーク、SVGアイコン、WCAG準拠デザインシステム、サプライチェーンリスク、スタートアップ名、CC0美術館アート、営業日・FX決済、Steam Deckゲームセール、ドローン飛行気象・GPS安全を調べる11のApify Actor。読み取り専用・従量課金。",
+      "summary": "3D・トークン・RPC・SVG・WCAGデザイン・災害・スタートアップ名・美術館アート・営業日FX・Steam Deckセール・ドローン飛行安全を1つのMCP接続で。",
       "tags": [
         "MCP",
         "Apify",
@@ -6848,6 +7386,10 @@
         "トークン安全",
         "RPC",
         "SVG",
+        "WCAG",
+        "デザインシステム",
+        "カラーパレット",
+        "Tailwind",
         "サプライチェーン",
         "スタートアップ",
         "美術館アート",

@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "jet-elation-ai-tools",
-  "version": "1.3.0",
-  "description": "Ten Apify Actors in one MCP server: 3D assets, token safety, EVM RPC benchmarks, SVG icons, supply-chain hazards, startup names, CC0 museum art, business-day/FX settlement, Steam Deck deals, and drone flight weather.",
+  "version": "1.4.0",
+  "description": "Eleven Apify Actors in one MCP server: 3D assets, token safety, EVM RPC benchmarks, SVG icons, WCAG design-system tokens, supply-chain hazards, startup names, CC0 museum art, business-day/FX settlement, Steam Deck deals, and drone flight weather.",
   "author": {
     "name": "Jet Elation",
     "url": "https://apify.com/jet_elation"
@@ -21,6 +21,14 @@
     "web3",
     "latency",
     "svg-icons",
+    "wcag",
+    "color-palette",
+    "tailwind",
+    "design-system",
+    "design-tokens",
+    "accessibility",
+    "contrast",
+    "fonts",
     "supply-chain",
     "startup-tools",
     "museum-art",
