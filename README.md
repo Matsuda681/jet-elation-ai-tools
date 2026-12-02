@@ -158,7 +158,7 @@ Live listings:
 
 This repository contains the manifest in `server.json`. If the repository owner changes, update the `name` and `repository` fields before publishing a new version.
 
-> **Store status:** `wcag-design-system-token-generator` build 1.0.4 is deployed and included in the MCP URL. Its Apify Store publication is waiting for the account's daily publication quota to reset; the Actor is private until that `isPublic` flip completes.
+> **Store status:** `wcag-design-system-token-generator` build 1.0.5 is deployed and included in the MCP URL. Its Apify Store publication is waiting for the account's daily publication quota to reset; the Actor is private until that `isPublic` flip completes.
 
 See `directory-submissions.md` for the full submission checklist. Run `.\check-distribution.ps1` to check the Official MCP Registry, Glama, PulseMCP, mcp.so, and the eleven Apify Actors.
 
