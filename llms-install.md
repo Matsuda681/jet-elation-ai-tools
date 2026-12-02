@@ -76,7 +76,7 @@ Find the best Steam Deck deals under $15 with at least a Gold ProtonDB rating. R
 
 Pay-per-event. Current prices: 3D asset $0.005/record, token $0.01/token, SVG $0.003/icon, hazard $0.01/record, startup name $0.02/candidate, museum artwork $0.005/record, business-day/FX row $0.005/record, Steam Deck deal $0.01/record. See each Actor page for current pricing.
 
-Some clients show Actor tools as **destructive** because the hosted Apify MCP server uses a conservative default. These nine tools are read-only; approve the specific tool after reviewing its input.
+Some clients show Actor tools as **destructive** because the hosted Apify MCP server uses a conservative default. These ten tools are read-only; approve the specific tool after reviewing its input.
 
 ## More
 

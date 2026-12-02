@@ -11,12 +11,13 @@ Ten Apify Actors, one MCP connection. Give Claude, Cursor, VS Code, Codex, OpenC
 - **CC0 public-domain art** from The Met, Cleveland Museum of Art, and the Art Institute of Chicago, with print-ready metadata
 - **Business-day and FX settlement** for up to 20 countries, with T+N dates, UTC overlap, and ECB rates
 - **Steam Deck game deals** with live player counts, review scores, and ProtonDB compatibility
+- **Drone/UAV preflight safety** with altitude-aware wind, gusts, rain, visibility, daylight, NOAA Kp space weather, GO/CAUTION/NO_GO, and best flight windows
 
 All ten use limited permissions and return structured JSON for agents.
 
 ---
 
-## One connection, nine tools
+## One connection, ten tools
 
 ```json
 {
@@ -60,6 +61,7 @@ The server also loads the run/storage tools needed to read results: `get-actor-r
 | `jet_elation--cc0-public-domain-museum-art-hub` | Verified CC0 artwork from The Met, Cleveland Museum of Art, and the Art Institute of Chicago, with preview, high-res, archival TIFF, aspect ratio, orientation, and print readiness | “Find a public-domain ukiyo-e wave image with a high-resolution JPEG and print-ready metadata. Prefer portrait orientation.” | $0.005 per artwork record |
 | `jet_elation--global-business-day-fx-settlement` | Joint business days for up to 20 countries, T+N settlement date, UTC business-hour overlap, and ECB FX conversions with an auditable holiday/weekend breakdown | “What is T+2 for a USD 1,000 payment that must settle when JP, US, and GB are all open? Show blocking holidays and convert to JPY, EUR, and GBP.” | $0.005 per generated row |
 | `jet_elation--steam-deck-deals-and-players-hub` | CheapShark sale prices, live Steam player counts and review scores, ProtonDB Steam Deck tiers, and a 0–100 Deck Value Score | “Find the best Steam Deck deals under $15 with at least a Gold ProtonDB rating. Return the top 5 by Deck Value Score with player counts and Steam links.” | $0.01 per game deal |
+| `jet_elation--uav-drone-preflight-weather-gps-safety` | Hourly GO/CAUTION/NO_GO, effective wind at 10/80/120 m, gusts, rain, visibility, daylight, NOAA Kp, risk factors, and best contiguous GO windows | “Can I fly at Tokyo Bay tomorrow at 80 m with a 10 m/s wind limit and 13 m/s gust limit? Return the hourly GO/NO_GO verdicts, Kp risk, and best windows.” | $0.003 per flight slot |
 
 Pricing is pay-per-event. Always fetch the current price from the Actor's `.md` page before the first paid run of a session.
 
@@ -78,6 +80,7 @@ Pricing is pay-per-event. Always fetch the current price from the Actor's `.md` 
 | public-domain art, CC0 museum image, Met/Cleveland/AIC artwork, print-on-demand source | `jet_elation--cc0-public-domain-museum-art-hub` |
 | joint business days, T+2/T+N settlement, cross-border holiday check, business-hour overlap, ECB FX rate | `jet_elation--global-business-day-fx-settlement` |
 | Steam Deck deals, ProtonDB tier, cheap PC game, live player count, Deck Value Score | `jet_elation--steam-deck-deals-and-players-hub` |
+| drone/UAV preflight weather, wind at altitude, gust, rain, visibility, Kp index, GO/NO_GO window | `jet_elation--uav-drone-preflight-weather-gps-safety` |
 
 All ten public tools are **read-only**: they fetch public data and write normalized results. They never write to upstream services, sign transactions, register domains, or send alerts.
 
@@ -200,6 +203,33 @@ The agent calls `jet_elation--steam-deck-deals-and-players-hub` with:
 
 Then it reads `deckValueScore`, `protonDbTier`, `concurrentPlayers`, `steamPositivePct`, `steamStoreUrl`, and `cheapSharkRedirectUrl` from each record.
 
+### 9. Drone preflight weather and GPS safety
+
+```text
+Can I fly a drone at Tokyo Bay tomorrow at 80 m with a 10 m/s wind limit and
+13 m/s gust limit? Return GO/CAUTION/NO_GO by hour, the Kp risk, and the best
+continuous GO windows. Do not allow night flight.
+```
+
+The agent calls `jet_elation--uav-drone-preflight-weather-gps-safety` with:
+
+```json
+{
+  "locations": [
+    { "name": "Tokyo Bay", "lat": 35.63, "lon": 139.77 }
+  ],
+  "forecastDays": 2,
+  "flightAltitudeMeters": 80,
+  "maxWindMs": 10,
+  "maxGustMs": 13,
+  "minVisibilityMeters": 3000,
+  "allowNightFlight": false,
+  "onlyGoWindows": true
+}
+```
+
+Then it reads `flightStatus`, `effectiveWindMs`, `windGustMs`, `visibilityMeters`, `kpRiskLevel`, `riskFactors`, and `SUMMARY.locations[].bestFlightWindows`.
+
 ---
 
 ## REST API, SDK, and native tool calling
@@ -266,7 +296,7 @@ For clients that cannot use a remote MCP server:
         "-y",
         "@apify/actors-mcp-server@latest",
         "--tools",
-        "jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor,jet_elation/cc0-public-domain-museum-art-hub,jet_elation/global-business-day-fx-settlement,jet_elation/steam-deck-deals-and-players-hub"
+        "jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/multichain-public-rpc-benchmarker,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor,jet_elation/cc0-public-domain-museum-art-hub,jet_elation/global-business-day-fx-settlement,jet_elation/steam-deck-deals-and-players-hub,jet_elation/uav-drone-preflight-weather-gps-safety"
       ],
       "env": {
         "APIFY_TOKEN": "YOUR_APIFY_TOKEN"
@@ -283,13 +313,14 @@ For clients that cannot use a remote MCP server:
 - Every Actor is **pay-per-event**. The agent should state the pricing model and a cost estimate before the first paid run of a session.
 - Limit work with the Actor's own input (`maxResults`, `maxItems`, `candidateNames`, etc.). Those fields control how much work is done.
 - Limit the bill with `maxTotalChargeUsd` in `callOptions` when using `call-actor`, or as a query parameter on the REST run endpoints. It is not an Actor input field.
-- All nine public Actors use **limited permissions**. None requires a browser, proxy, or API key for its upstream data sources.
+- All ten public Actors use **limited permissions**. None requires a browser, proxy, or API key for its upstream data sources.
 - All ten public tools are **read-only**. They never write to upstream services, sign transactions, register domains, or send alerts.
 - Some MCP clients show Actor tools as **destructive** because the hosted Apify MCP server uses a conservative default for all Actor tools. For these ten Actors that hint is not accurate; approve the specific tool after reviewing its input.
 - Autonomous agents can use **Apify AGI prepaid tokens** (agentic payments) with the hosted MCP server, as long as the Actors keep limited permissions. The client's cost approval or auto-approve policy still applies.
 - Token safety output is **not financial advice** and is not a formal smart-contract audit.
 - Museum art records are CC0, but always verify the source page before commercial use.
 - Steam prices, player counts, review totals, and ProtonDB tiers are point-in-time data; verify the store page before buying.
+- Drone flight briefs are supplementary weather and space-weather intelligence, not an aviation clearance or a substitute for official briefings, NOTAMs, local rules, or the remote pilot's final judgment.
 
 ---
 
@@ -305,6 +336,7 @@ Agents can also find the Actors through the Apify MCP `search-actors` tool. Usef
 - `public domain art`, `CC0 art`, `met museum`, `cleveland museum`, `art institute chicago`, `print on demand`
 - `business day`, `T+2 settlement`, `joint business day`, `ECB FX`, `holiday calendar`, `payment settlement`
 - `Steam Deck deals`, `steam deal`, `ProtonDB`, `game price`, `player count`, `Deck compatibility`
+- `drone weather`, `UAV preflight`, `wind at 80m`, `Kp index`, `GPS drift`, `flight safety`, `GO NO_GO`
 
 Actor markdown pages:
 

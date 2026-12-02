@@ -1,6 +1,6 @@
 # REST API, SDK, and native tool calling
 
-Nine read-only Apify Actors, one API token, and the same JSON input whether you use REST, the Apify client, MCP, or a native function call.
+Ten read-only Apify Actors, one API token, and the same JSON input whether you use REST, the Apify client, MCP, or a native function call.
 
 - **Auth:** `Authorization: Bearer $APIFY_TOKEN` (or `?token=$APIFY_TOKEN`)
 - **Base URL:** `https://api.apify.com/v2`
@@ -20,6 +20,7 @@ Nine read-only Apify Actors, one API token, and the same JSON input whether you 
 | `search_public_domain_art` | `jet_elation/cc0-public-domain-museum-art-hub` | [openapi.json](https://api.apify.com/v2/acts/jet_elation~cc0-public-domain-museum-art-hub/builds/default/openapi.json) |
 | `calculate_business_days_fx` | `jet_elation/global-business-day-fx-settlement` | [openapi.json](https://api.apify.com/v2/acts/jet_elation~global-business-day-fx-settlement/builds/default/openapi.json) |
 | `search_steam_deck_deals` | `jet_elation/steam-deck-deals-and-players-hub` | [openapi.json](https://api.apify.com/v2/acts/jet_elation~steam-deck-deals-and-players-hub/builds/default/openapi.json) |
+| `check_drone_flight_weather` | `jet_elation/uav-drone-preflight-weather-gps-safety` | [openapi.json](https://api.apify.com/v2/acts/jet_elation~uav-drone-preflight-weather-gps-safety/builds/default/openapi.json) |
 
 Machine-readable native schemas: [native-tools.json](native-tools.json).
 
@@ -36,6 +37,7 @@ Machine-readable native schemas: [native-tools.json](native-tools.json).
 | Public Domain Art Search | `query` | `{"query":"ukiyo-e wave","orientation":"portrait","maxResults":10}` |
 | Business Day & FX Settlement | `countryCodes` | `{"countryCodes":["JP","US","GB"],"startDate":"2026-12-24","settlementOffsetDays":2,"targetCurrencies":["JPY","EUR","GBP"]}` |
 | Steam Deck Deals | none | `{"mode":"top_deals","maxPriceUsd":15,"minProtonTier":"gold_plus","maxResults":5}` |
+| Drone Flight Weather | `locations` | `{"locations":[{"name":"Tokyo Bay","lat":35.63,"lon":139.77}],"flightAltitudeMeters":80,"maxWindMs":10,"maxGustMs":13,"onlyGoWindows":true}` |
 
 ## Raw REST: synchronous run
 
