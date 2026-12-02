@@ -81,7 +81,7 @@ Run `.\check-distribution.ps1` to check these automatically.
 - **Registry:** Official MCP Registry republished as **1.1.0**; `server.json` validates.
 - **LobeHub:** updated from **0.25.0** to **0.26.0** with the museum tool and `readOnlyHint: true`.
 - **Docs:** README, AI_AGENTS, API, MCP_CLIENTS, llms.txt, llms-install, launch kit, and directory copy now describe six Actors.
-- **Actor build:** `cc0-public-domain-museum-art-hub` build **1.0.4**; live run returned 5/5 CC0 records across the three museums.
+- **Actor build:** `cc0-public-domain-museum-art-hub` build **1.0.5**; live run returned 5/5 CC0 records across the three museums.
 
 See `TOP4_READINESS.md` for evidence and repeatable checks.
 

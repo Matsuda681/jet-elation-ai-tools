@@ -145,7 +145,7 @@ Ownership is verified. The test profile uses **OAuth 2.0**, so Glama authenticat
 | `unified-svg-icons-and-brand-logos` | 1.0.6 |
 | `global-hazard-supply-chain-radar` | 1.0.7 |
 | `startup-brand-domain-registry-auditor` | 1.0.10 |
-| `cc0-public-domain-museum-art-hub` | 1.0.4 |
+| `cc0-public-domain-museum-art-hub` | 1.0.5 |
 
 Public repo: latest `main`.
 
