@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-01T05:01:20.458Z",
-  "note": "Native tool schemas generated from each Actor's public OpenAPI spec. All five tools are read-only and pay-per-event.",
+  "generatedAt": "2026-12-02T09:41:36.986Z",
+  "note": "Native tool schemas generated from each Actor's public OpenAPI spec. All six tools are read-only and pay-per-event.",
   "openai": [
     {
       "type": "function",
@@ -438,6 +438,75 @@
           }
         }
       }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "search_public_domain_art",
+        "description": "Search The Met, Cleveland Museum of Art, and the Art Institute of Chicago for verified CC0 public-domain artwork. Returns preview and high-resolution image URLs, archival TIFF URLs when available, artist, date, medium, aspect ratio, orientation, and print readiness. Read-only; pay-per-event. Use for print-on-demand, design sourcing, and commercial-safe art references.",
+        "parameters": {
+          "type": "object",
+          "required": [
+            "query"
+          ],
+          "properties": {
+            "query": {
+              "title": "Search query",
+              "minLength": 1,
+              "maxLength": 200,
+              "type": "string",
+              "description": "Artwork, artist, culture, or motif to search across all selected museums, for example 'ukiyo-e wave', 'Hokusai', 'botanical illustration', or 'Japanese landscape'."
+            },
+            "sources": {
+              "title": "Museum sources",
+              "minItems": 1,
+              "maxItems": 3,
+              "uniqueItems": true,
+              "type": "array",
+              "description": "Choose one or more museum APIs. The Met, Cleveland, and AIC all provide CC0 public-domain image URLs. Each source is isolated, so one museum outage does not suppress the others.",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "the_met",
+                  "cleveland_art",
+                  "chicago_aic"
+                ]
+              },
+              "default": [
+                "the_met",
+                "cleveland_art",
+                "chicago_aic"
+              ]
+            },
+            "orientation": {
+              "title": "Image orientation",
+              "enum": [
+                "all",
+                "portrait",
+                "landscape",
+                "square"
+              ],
+              "type": "string",
+              "description": "Filter results by the aspect orientation of the high-resolution image. 'unknown' records are excluded when a specific orientation is selected.",
+              "default": "all"
+            },
+            "maxResults": {
+              "title": "Maximum results",
+              "minimum": 1,
+              "maximum": 100,
+              "type": "integer",
+              "description": "Maximum number of verified CC0 artwork records written to the dataset, from 1 to 100. Results are interleaved fairly across the selected museums. Pay-per-event charging occurs only for records actually written.",
+              "default": 20
+            },
+            "useMockData": {
+              "title": "Use offline mock data",
+              "type": "boolean",
+              "description": "Use cached museum API responses from fixtures/mock_data.json instead of making network requests. Useful for offline demos, CI, and pay-per-event tests. CC0 filtering, print metrics, dataset writes, and charging still run normally.",
+              "default": false
+            }
+          }
+        }
+      }
     }
   ],
   "anthropic": [
@@ -862,6 +931,72 @@
           }
         }
       }
+    },
+    {
+      "name": "search_public_domain_art",
+      "description": "Search The Met, Cleveland Museum of Art, and the Art Institute of Chicago for verified CC0 public-domain artwork. Returns preview and high-resolution image URLs, archival TIFF URLs when available, artist, date, medium, aspect ratio, orientation, and print readiness. Read-only; pay-per-event. Use for print-on-demand, design sourcing, and commercial-safe art references.",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "query"
+        ],
+        "properties": {
+          "query": {
+            "title": "Search query",
+            "minLength": 1,
+            "maxLength": 200,
+            "type": "string",
+            "description": "Artwork, artist, culture, or motif to search across all selected museums, for example 'ukiyo-e wave', 'Hokusai', 'botanical illustration', or 'Japanese landscape'."
+          },
+          "sources": {
+            "title": "Museum sources",
+            "minItems": 1,
+            "maxItems": 3,
+            "uniqueItems": true,
+            "type": "array",
+            "description": "Choose one or more museum APIs. The Met, Cleveland, and AIC all provide CC0 public-domain image URLs. Each source is isolated, so one museum outage does not suppress the others.",
+            "items": {
+              "type": "string",
+              "enum": [
+                "the_met",
+                "cleveland_art",
+                "chicago_aic"
+              ]
+            },
+            "default": [
+              "the_met",
+              "cleveland_art",
+              "chicago_aic"
+            ]
+          },
+          "orientation": {
+            "title": "Image orientation",
+            "enum": [
+              "all",
+              "portrait",
+              "landscape",
+              "square"
+            ],
+            "type": "string",
+            "description": "Filter results by the aspect orientation of the high-resolution image. 'unknown' records are excluded when a specific orientation is selected.",
+            "default": "all"
+          },
+          "maxResults": {
+            "title": "Maximum results",
+            "minimum": 1,
+            "maximum": 100,
+            "type": "integer",
+            "description": "Maximum number of verified CC0 artwork records written to the dataset, from 1 to 100. Results are interleaved fairly across the selected museums. Pay-per-event charging occurs only for records actually written.",
+            "default": 20
+          },
+          "useMockData": {
+            "title": "Use offline mock data",
+            "type": "boolean",
+            "description": "Use cached museum API responses from fixtures/mock_data.json instead of making network requests. Useful for offline demos, CI, and pay-per-event tests. CC0 filtering, print metrics, dataset writes, and charging still run normally.",
+            "default": false
+          }
+        }
+      }
     }
   ],
   "mcp": [
@@ -904,6 +1039,14 @@
       "openapi": "https://api.apify.com/v2/acts/jet_elation~startup-brand-domain-registry-auditor/builds/default/openapi.json",
       "store": "https://apify.com/jet_elation/startup-brand-domain-registry-auditor",
       "docs": "https://apify.com/jet_elation/startup-brand-domain-registry-auditor.md"
+    },
+    {
+      "actor": "jet_elation~cc0-public-domain-museum-art-hub",
+      "tool": "jet_elation--cc0-public-domain-museum-art-hub",
+      "function": "search_public_domain_art",
+      "openapi": "https://api.apify.com/v2/acts/jet_elation~cc0-public-domain-museum-art-hub/builds/default/openapi.json",
+      "store": "https://apify.com/jet_elation/cc0-public-domain-museum-art-hub",
+      "docs": "https://apify.com/jet_elation/cc0-public-domain-museum-art-hub.md"
     }
   ]
 }

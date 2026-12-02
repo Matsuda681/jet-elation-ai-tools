@@ -1,13 +1,13 @@
 # Jet Elation AI Tools
 
-> Five Apify Actors in one MCP server for 3D assets, token safety, SVG icons, supply-chain risk, and startup names.
+> Six Apify Actors in one MCP server for 3D assets, token safety, SVG icons, supply-chain risk, startup names, and CC0 museum art.
 
 ## MCP server
 
-- URL: https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor
+- URL: https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor,jet_elation/cc0-public-domain-museum-art-hub
 - Transport: Streamable HTTP
 - Auth: OAuth via Apify on first connection; Bearer token supported
-- Read-only: all five tools fetch public data and write normalized results. They never write to upstream services, sign transactions, register domains, or send alerts.
+- Read-only: all six tools fetch public data and write normalized results. They never write to upstream services, sign transactions, register domains, or send alerts.
 
 ## Tools
 
@@ -16,6 +16,7 @@
 - [SVG Icon Search](https://apify.com/jet_elation/unified-svg-icons-and-brand-logos.md): SVG icons and brand logos from Iconify, SVGL, and Simple Icons, with raw SVG, recolored SVG, React TSX, data URIs, and license signals.
 - [Supply Chain Risk Monitor](https://apify.com/jet_elation/global-hazard-supply-chain-radar.md): earthquakes, floods, cyclones, wildfires, volcanoes, droughts, and landslides near factories, warehouses, ports, and suppliers.
 - [Startup Name Checker](https://apify.com/jet_elation/startup-brand-domain-registry-auditor.md): batch-audit startup/product names across RDAP domains, DNS, npm, PyPI, crates.io, RubyGems, Docker Hub, GitHub, GitLab, and Bluesky.
+- [Public Domain Art Search](https://apify.com/jet_elation/cc0-public-domain-museum-art-hub.md): verified CC0 artwork from The Met, Cleveland Museum of Art, and the Art Institute of Chicago, with preview, high-res, archival TIFF, aspect ratio, orientation, and print readiness.
 
 ## When to use
 
@@ -26,6 +27,7 @@
 | an SVG icon, brand logo, React TSX icon, data URI | `jet_elation--unified-svg-icons-and-brand-logos` |
 | earthquakes/floods/cyclones near a site, supplier/port risk | `jet_elation--global-hazard-supply-chain-radar` |
 | startup/product name, domain, npm/PyPI/GitHub availability | `jet_elation--startup-brand-domain-registry-auditor` |
+| public-domain art, CC0 museum image, Met/Cleveland/AIC artwork, print-on-demand source | `jet_elation--cc0-public-domain-museum-art-hub` |
 
 ## More
 

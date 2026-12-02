@@ -7,7 +7,7 @@ This is a hosted remote MCP server. Add it to Cline as a remote MCP server:
   "mcpServers": {
     "jet-elation-ai-tools": {
       "type": "streamableHttp",
-      "url": "https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor",
+      "url": "https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor,jet_elation/cc0-public-domain-museum-art-hub",
       "disabled": false,
       "autoApprove": []
     }
@@ -19,7 +19,7 @@ Set `type` to `streamableHttp` explicitly. Cline falls back to legacy SSE when t
 
 ```bash
 cline mcp add jet-elation \
-  "https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor" \
+  "https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor,jet_elation/cc0-public-domain-museum-art-hub" \
   --transport streamableHttp --yes
 ```
 
@@ -32,6 +32,7 @@ On first connection, complete Apify OAuth. No API key is required for OAuth clie
 - `jet_elation--unified-svg-icons-and-brand-logos` — raw SVG, recolored SVG, React TSX, data URIs, license signals
 - `jet_elation--global-hazard-supply-chain-radar` — earthquakes, floods, cyclones, wildfires near factories, ports, suppliers
 - `jet_elation--startup-brand-domain-registry-auditor` — domain, npm, PyPI, GitHub, GitLab, Bluesky availability
+- `jet_elation--cc0-public-domain-museum-art-hub` — verified CC0 artwork, high-res and archival TIFF URLs, print readiness, aspect ratio, orientation
 
 ## When to use
 
@@ -42,8 +43,9 @@ On first connection, complete Apify OAuth. No API key is required for OAuth clie
 | an SVG icon, brand logo, React TSX icon, data URI | `jet_elation--unified-svg-icons-and-brand-logos` |
 | earthquakes/floods/cyclones near a site, supplier/port risk | `jet_elation--global-hazard-supply-chain-radar` |
 | startup/product name, domain, npm/PyPI/GitHub availability | `jet_elation--startup-brand-domain-registry-auditor` |
+| public-domain art, CC0 museum image, Met/Cleveland/AIC artwork, print-on-demand source | `jet_elation--cc0-public-domain-museum-art-hub` |
 
-All five tools are **read-only**.
+All six tools are **read-only**.
 
 ## Example prompts
 
@@ -57,13 +59,15 @@ Get the Stripe logo as a React TSX component in the official brand color, plus t
 Which earthquakes, floods, or cyclones are within 300 km of Tokyo Port and 150 km of Rotterdam today?
 
 Check whether "veloxpulse" is available as a .com/.io domain, npm package, PyPI package, GitHub org, and Bluesky handle.
+
+Find a public-domain ukiyo-e wave image with a high-resolution JPEG and print-ready metadata.
 ```
 
 ## Pricing
 
-Pay-per-event. Current prices: 3D asset $0.005/record, token $0.01/token, SVG $0.003/icon, hazard $0.01/record, startup name $0.02/candidate. See each Actor page for current pricing.
+Pay-per-event. Current prices: 3D asset $0.005/record, token $0.01/token, SVG $0.003/icon, hazard $0.01/record, startup name $0.02/candidate, museum artwork $0.005/record. See each Actor page for current pricing.
 
-Some clients show Actor tools as **destructive** because the hosted Apify MCP server uses a conservative default. These five tools are read-only; approve the specific tool after reviewing its input.
+Some clients show Actor tools as **destructive** because the hosted Apify MCP server uses a conservative default. These six tools are read-only; approve the specific tool after reviewing its input.
 
 ## More
 

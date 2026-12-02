@@ -1,8 +1,8 @@
 {
   "author": "Matsuda681",
   "authorUrl": "https://github.com/Matsuda681",
-  "cloudEndpoint": "https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor",
-  "description": "Five Apify Actors for 3D assets, token safety, SVG icons, supply-chain risk, and startup names. Read-only, pay-per-event, and callable from Claude, Cursor, Codex, OpenCode, Gemini CLI, and Cline.",
+  "cloudEndpoint": "https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor,jet_elation/cc0-public-domain-museum-art-hub",
+  "description": "Six Apify Actors for 3D assets, token safety, SVG icons, supply-chain risk, startup names, and CC0 museum art. Read-only, pay-per-event, and callable from Claude, Cursor, Codex, OpenCode, Gemini CLI, and Cline.",
   "homepage": "https://github.com/Matsuda681/jet-elation-ai-tools",
   "icon": "https://raw.githubusercontent.com/Matsuda681/jet-elation-ai-tools/main/logo.png",
   "identifier": "matsuda681-jet-elation-ai-tools",
@@ -27,6 +27,10 @@
     {
       "name": "check-startup-name",
       "description": "Check a startup or product name across RDAP domains, DNS, npm, PyPI, GitHub, GitLab, and Bluesky."
+    },
+    {
+      "name": "find-public-domain-art",
+      "description": "Find verified CC0 museum artwork with a preview image, high-resolution image, archival TIFF when available, and print-ready metadata."
     }
   ],
   "resources": [
@@ -3741,9 +3745,450 @@
         "idempotentHint": true,
         "openWorldHint": false
       }
+    },
+    {
+      "name": "jet_elation--cc0-public-domain-museum-art-hub",
+      "title": "jet_elation/cc0-public-domain-museum-art-hub",
+      "description": "This tool calls the Actor \"jet_elation/cc0-public-domain-museum-art-hub\" and retrieves its output results.\nActor description: One query searches The Met, Cleveland Museum of Art, and the Art Institute of Chicago and returns verified CC0 artwork with high-resolution and archival TIFF URLs, aspect ratio, orientation, and print readiness. Use for print-on-demand and design sourcing. Read-only.",
+      "inputSchema": {
+        "title": "Public Domain Art Search: Met, Cleveland, Chicago",
+        "description": "Search The Met, Cleveland Museum of Art, and the Art Institute of Chicago in one call and return print-ready CC0 artwork records with high-resolution image URLs, aspect ratio, orientation, and print readiness. Only `query` is required; every other field has an MCP-friendly default. Read-only and pay-per-event: excluded or filtered records are never charged.",
+        "type": "object",
+        "properties": {
+          "query": {
+            "title": "Search query",
+            "description": "**REQUIRED** Artwork, artist, culture, or motif to search across all selected museums, for example 'ukiyo-e wave', 'Hokusai', 'botanical illustration', or 'Japanese landscape'.\nExample values: \"ukiyo-e wave\"",
+            "type": "string",
+            "prefill": "ukiyo-e wave",
+            "examples": [
+              "ukiyo-e wave"
+            ]
+          },
+          "sources": {
+            "title": "Museum sources",
+            "description": "Choose one or more museum APIs. The Met, Cleveland, and AIC all provide CC0 public-domain image URLs. Each source is isolated, so one museum outage does not suppress the others.\nExample values: [\"the_met\",\"cleveland_art\",\"chicago_aic\"]",
+            "type": "array",
+            "default": [
+              "the_met",
+              "cleveland_art",
+              "chicago_aic"
+            ],
+            "items": {
+              "type": "string",
+              "enum": [
+                "the_met",
+                "cleveland_art",
+                "chicago_aic"
+              ],
+              "enumTitles": [
+                "The Metropolitan Museum of Art (v1.1 API)",
+                "Cleveland Museum of Art Open Access",
+                "Art Institute of Chicago"
+              ]
+            },
+            "examples": [
+              "the_met",
+              "cleveland_art",
+              "chicago_aic"
+            ]
+          },
+          "orientation": {
+            "title": "Image orientation",
+            "description": "Filter results by the aspect orientation of the high-resolution image. 'unknown' records are excluded when a specific orientation is selected.\nExample values: \"all\"",
+            "type": "string",
+            "enum": [
+              "all",
+              "portrait",
+              "landscape",
+              "square"
+            ],
+            "default": "all",
+            "examples": [
+              "all"
+            ]
+          },
+          "maxResults": {
+            "title": "Maximum results",
+            "description": "Maximum number of verified CC0 artwork records written to the dataset, from 1 to 100. Results are interleaved fairly across the selected museums. Pay-per-event charging occurs only for records actually written.\nExample values: 20",
+            "type": "integer",
+            "default": 20,
+            "examples": [
+              20
+            ]
+          },
+          "useMockData": {
+            "title": "Use offline mock data",
+            "description": "Use cached museum API responses from fixtures/mock_data.json instead of making network requests. Useful for offline demos, CI, and pay-per-event tests. CC0 filtering, print metrics, dataset writes, and charging still run normally.",
+            "type": "boolean",
+            "default": false
+          },
+          "waitSecs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 45,
+            "default": 30,
+            "description": "Max seconds (0–45, default 30) to cap the wait for the Actor run to reach terminal state. For long-running Actors the response returns at the cap with the current run status; follow `nextStep` to poll via get-actor-run. Set to 0 to fire-and-forget."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false,
+        "$id": "https://apify.com/mcp/jet_elation--cc0-public-domain-museum-art-hub/schema.json"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "runId": {
+            "type": "string",
+            "description": "Actor run ID"
+          },
+          "apifyConsoleUrl": {
+            "type": "string",
+            "description": "Personalized Apify Console link to the run; present only for Console sessions"
+          },
+          "actorId": {
+            "type": "string",
+            "description": "Stable Apify Actor ID from the run record"
+          },
+          "actorName": {
+            "type": "string",
+            "description": "\"username/actor-name\""
+          },
+          "status": {
+            "type": "string",
+            "description": "Run status: READY | RUNNING | TIMING-OUT | TIMED-OUT | ABORTING | ABORTED | SUCCEEDED | FAILED"
+          },
+          "statusMessage": {
+            "type": "string",
+            "description": "Pass-through from Apify run.statusMessage"
+          },
+          "exitCode": {
+            "type": "number",
+            "description": "Actor process exit code; populated for terminal states (especially FAILED)"
+          },
+          "startedAt": {
+            "type": "string",
+            "description": "ISO timestamp when the run started"
+          },
+          "finishedAt": {
+            "type": "string",
+            "description": "ISO timestamp when the run finished (terminal states only)"
+          },
+          "stats": {
+            "type": "object",
+            "description": "Run statistics",
+            "properties": {
+              "runTimeSecs": {
+                "type": "number"
+              },
+              "computeUnits": {
+                "type": "number"
+              },
+              "memMaxBytes": {
+                "type": "number"
+              }
+            }
+          },
+          "storages": {
+            "type": "object",
+            "description": "Dataset and key-value store metadata, keyed by alias. \"default\" is always the primary entry.",
+            "properties": {
+              "datasets": {
+                "type": "object",
+                "description": "Map of dataset alias → metadata. Key \"default\" is always the run's primary dataset.",
+                "properties": {
+                  "default": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "Dataset ID"
+                      },
+                      "apifyConsoleUrl": {
+                        "type": "string",
+                        "description": "Personalized Apify Console link to the dataset; present only for Console sessions"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "itemCount": {
+                        "type": "number"
+                      },
+                      "inflatedBytes": {
+                        "type": "number",
+                        "description": "Approximate uncompressed byte size of the dataset. Use with itemCount to pick limit/fields before fetching."
+                      },
+                      "fields": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Paths that work as a fields selection (e.g. [\"results\", \"metadata.url\"]); an array field appears by its top-level name."
+                      },
+                      "itemsSchema": {
+                        "type": "object",
+                        "description": "JSON Schema for rows in the dataset at `storages.datasets.default.id`: the field names and types the Actor declares. It describes the row shape and is not part of the response, which does not include the rows either. Its top-level field names work in the `fields` selection of `get-dataset-items`.",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "source": {
+                            "type": "string"
+                          },
+                          "sourceId": {
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "artist": {
+                            "type": "string"
+                          },
+                          "creationDate": {
+                            "type": "string"
+                          },
+                          "mediumOrTechnique": {
+                            "type": "string"
+                          },
+                          "department": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "license": {
+                            "type": "string"
+                          },
+                          "commercialUseAllowed": {
+                            "type": "boolean"
+                          },
+                          "previewImageUrl": {
+                            "type": "string"
+                          },
+                          "highResImageUrl": {
+                            "type": "string"
+                          },
+                          "archivalTiffUrl": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "widthPx": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "heightPx": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "aspectOrientation": {
+                            "type": "string"
+                          },
+                          "aspectRatio": {
+                            "type": "string"
+                          },
+                          "printReadiness": {
+                            "type": "string"
+                          },
+                          "museumPageUrl": {
+                            "type": "string"
+                          },
+                          "attributionNote": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ]
+                  }
+                },
+                "required": [
+                  "default"
+                ],
+                "additionalProperties": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Dataset ID"
+                    },
+                    "apifyConsoleUrl": {
+                      "type": "string",
+                      "description": "Personalized Apify Console link to the dataset; present only for Console sessions"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "itemCount": {
+                      "type": "number"
+                    },
+                    "inflatedBytes": {
+                      "type": "number",
+                      "description": "Approximate uncompressed byte size of the dataset. Use with itemCount to pick limit/fields before fetching."
+                    },
+                    "fields": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Paths that work as a fields selection (e.g. [\"results\", \"metadata.url\"]); an array field appears by its top-level name."
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              },
+              "keyValueStores": {
+                "type": "object",
+                "description": "Map of key-value store alias → metadata. Key \"default\" is always the run's primary store.",
+                "properties": {
+                  "default": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "Key-value store ID"
+                      },
+                      "apifyConsoleUrl": {
+                        "type": "string",
+                        "description": "Personalized Apify Console link to the store; present only for Console sessions"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "keyCount": {
+                        "type": "number",
+                        "description": "Total number of keys (omitted when truncated)"
+                      },
+                      "keys": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Up to 50 key names"
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ]
+                  }
+                },
+                "required": [
+                  "default"
+                ],
+                "additionalProperties": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Key-value store ID"
+                    },
+                    "apifyConsoleUrl": {
+                      "type": "string",
+                      "description": "Personalized Apify Console link to the store; present only for Console sessions"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "keyCount": {
+                      "type": "number",
+                      "description": "Total number of keys (omitted when truncated)"
+                    },
+                    "keys": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Up to 50 key names"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              }
+            }
+          },
+          "tip": {
+            "type": "object",
+            "description": "Advisory guidance RAG Web Browser wrote to its key-value store under the reserved \"TIP\" key",
+            "properties": {
+              "message": {
+                "type": "string",
+                "description": "Truncated to 300 characters, with a trailing ellipsis if the Actor's message was longer"
+              },
+              "level": {
+                "type": "string",
+                "enum": [
+                  "info",
+                  "warning"
+                ],
+                "description": "Omitted when the Actor wrote an unrecognized level"
+              },
+              "recommendedActorId": {
+                "type": "string",
+                "description": "Apify Actor ID the tip recommends, when it names one"
+              },
+              "caveat": {
+                "type": "string",
+                "description": "Present when this session cannot run the Actor the tip recommends"
+              }
+            },
+            "required": [
+              "message"
+            ]
+          },
+          "summary": {
+            "type": "string",
+            "description": "Past-tense summary of the run state"
+          },
+          "nextStep": {
+            "type": "string",
+            "description": "One primary follow-up action with identifiers interpolated"
+          }
+        },
+        "required": [
+          "runId",
+          "actorId",
+          "status",
+          "storages",
+          "summary",
+          "nextStep"
+        ]
+      },
+      "annotations": {
+        "title": "jet_elation/cc0-public-domain-museum-art-hub",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "optional"
+      }
     }
   ],
-  "version": "0.25.0",
+  "version": "0.26.0",
   "category": "developer",
   "tags": [
     "mcp",
@@ -3757,14 +4202,17 @@
     "hazards",
     "startup",
     "domains",
+    "museum-art",
+    "public-domain",
+    "cc0",
     "ai-agents"
   ],
   "localizations": [
     {
       "locale": "ja-JP",
       "name": "Jet Elation AIツール",
-      "description": "3Dアセット、トークン安全、SVGアイコン、サプライチェーンリスク、スタートアップ名を調べる5つのApify Actor。読み取り専用・従量課金。",
-      "summary": "3D・トークン・SVG・災害・スタートアップ名を1つのMCP接続で。",
+      "description": "3Dアセット、トークン安全、SVGアイコン、サプライチェーンリスク、スタートアップ名、CC0美術館アートを調べる6つのApify Actor。読み取り専用・従量課金。",
+      "summary": "3D・トークン・SVG・災害・スタートアップ名・美術館アートを1つのMCP接続で。",
       "tags": [
         "MCP",
         "Apify",
@@ -3772,7 +4220,8 @@
         "トークン安全",
         "SVG",
         "サプライチェーン",
-        "スタートアップ"
+        "スタートアップ",
+        "美術館アート"
       ]
     }
   ]

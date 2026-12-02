@@ -1,12 +1,13 @@
 # Jet Elation AI Tools
 
-Five Apify Actors, one MCP server for AI agents. Connect once with Apify OAuth and let Claude, Cursor, VS Code, Codex, OpenCode, Gemini CLI, Cline, or your own agent use:
+Six Apify Actors, one MCP server for AI agents. Connect once with Apify OAuth and let Claude, Cursor, VS Code, Codex, OpenCode, Gemini CLI, Cline, or your own agent use:
 
 - 3D asset search across Poly Haven, ambientCG, and Sketchfab
 - Token safety checks for EVM and Solana
 - SVG icon and brand-logo generation
 - Supply-chain hazard proximity alerts
 - Startup name and domain availability checks
+- CC0 public-domain art search across The Met, Cleveland Museum of Art, and the Art Institute of Chicago
 
 ## MCP configuration
 
@@ -15,7 +16,7 @@ Five Apify Actors, one MCP server for AI agents. Connect once with Apify OAuth a
   "mcpServers": {
     "jet-elation-ai-tools": {
       "type": "http",
-      "url": "https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor"
+      "url": "https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor,jet_elation/cc0-public-domain-museum-art-hub"
     }
   }
 }
@@ -42,6 +43,7 @@ For clients that use a Bearer token:
 | `jet_elation--unified-svg-icons-and-brand-logos` | Raw SVG, recolored SVG, React TSX, data URIs, license signals |
 | `jet_elation--global-hazard-supply-chain-radar` | Earthquakes, floods, cyclones, wildfires near factories, ports, suppliers |
 | `jet_elation--startup-brand-domain-registry-auditor` | Domain, npm, PyPI, GitHub, GitLab, Bluesky availability |
+| `jet_elation--cc0-public-domain-museum-art-hub` | Verified CC0 artwork, high-res and archival TIFF URLs, print readiness, aspect ratio, orientation |
 
 The server also loads `get-actor-run`, `get-dataset-items`, `get-key-value-store-record`, and `abort-actor-run` automatically.
 
@@ -54,10 +56,11 @@ The server also loads `get-actor-run`, `get-dataset-items`, `get-key-value-store
 | an SVG icon, brand logo, React TSX icon, data URI | `jet_elation--unified-svg-icons-and-brand-logos` |
 | earthquakes/floods/cyclones near a site, supplier/port risk | `jet_elation--global-hazard-supply-chain-radar` |
 | startup/product name, domain, npm/PyPI/GitHub availability | `jet_elation--startup-brand-domain-registry-auditor` |
+| public-domain art, CC0 museum image, Met/Cleveland/AIC artwork, print-on-demand source | `jet_elation--cc0-public-domain-museum-art-hub` |
 
-All five tools are **read-only**. They never write to upstream services, sign transactions, register domains, or send alerts.
+All six tools are **read-only**. They never write to upstream services, sign transactions, register domains, or send alerts.
 
-Some MCP clients show Actor tools as **destructive** because the hosted Apify MCP server applies a conservative default to every Actor tool. For these five tools that hint is not accurate; approve the specific tool after reviewing its input.
+Some MCP clients show Actor tools as **destructive** because the hosted Apify MCP server applies a conservative default to every Actor tool. For these six tools that hint is not accurate; approve the specific tool after reviewing its input.
 
 ## Client setup
 
@@ -93,6 +96,8 @@ Get the Stripe logo as a React TSX component in the official brand color, plus t
 Which earthquakes, floods, or cyclones are within 300 km of Tokyo Port and 150 km of Rotterdam today?
 
 Check whether "veloxpulse" is available as a .com/.io domain, npm package, PyPI package, GitHub org, and Bluesky handle.
+
+Find a public-domain ukiyo-e wave image with a high-resolution JPEG, archival TIFF if available, and print-ready metadata.
 ```
 
 ## Links
@@ -108,21 +113,22 @@ Check whether "veloxpulse" is available as a .com/.io domain, npm package, PyPI 
 - SVG: https://apify.com/jet_elation/unified-svg-icons-and-brand-logos.md
 - Hazard: https://apify.com/jet_elation/global-hazard-supply-chain-radar.md
 - Startup: https://apify.com/jet_elation/startup-brand-domain-registry-auditor.md
+- Museum art: https://apify.com/jet_elation/cc0-public-domain-museum-art-hub.md
 
 ## Registry
 
-Published on the Official MCP Registry as [`io.github.Matsuda681/jet-elation-ai-tools@1.0.1`](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.Matsuda681/jet-elation-ai-tools).
+Published on the Official MCP Registry as [`io.github.Matsuda681/jet-elation-ai-tools@1.1.0`](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.Matsuda681/jet-elation-ai-tools).
 
 Live listings:
 
-- [LobeHub](https://lobehub.com/mcp/matsuda681-jet-elation-ai-tools) — published `0.25.0`
+- [LobeHub](https://lobehub.com/mcp/matsuda681-jet-elation-ai-tools) — published `0.26.0`
 - [mcpservers.org](https://mcpservers.org/servers/matsuda681/jet-elation-ai-tools)
 - [Cursor Directory](https://cursor.directory/plugins/jet-elation-ai-tools) — Add to Cursor
 - [Cline submission #4302](https://github.com/cline/mcp-marketplace/issues/4302) — pending review
 
 This repository contains the manifest in `server.json`. If the repository owner changes, update the `name` and `repository` fields before publishing a new version.
 
-See `directory-submissions.md` for the full submission checklist. Run `.\check-distribution.ps1` to check the Official MCP Registry, Glama, PulseMCP, mcp.so, and the five Apify Actors.
+See `directory-submissions.md` for the full submission checklist. Run `.\check-distribution.ps1` to check the Official MCP Registry, Glama, PulseMCP, mcp.so, and the six Apify Actors.
 
 ## Revenue check
 
@@ -135,4 +141,4 @@ Your own test runs do not show as revenue; `eventUsage` is omitted for runs star
 
 ## Pricing
 
-Pay-per-event. Current prices: 3D asset $0.005/record, token $0.01/token, SVG $0.003/icon, hazard $0.01/record, startup name $0.02/candidate. See each Actor page for current pricing.
+Pay-per-event. Current prices: 3D asset $0.005/record, token $0.01/token, SVG $0.003/icon, hazard $0.01/record, startup name $0.02/candidate, museum artwork $0.005/record. See each Actor page for current pricing.

@@ -1,25 +1,26 @@
 # Jet Elation AI Tools for AI Agents
 
-Five Apify Actors, one MCP connection. Give Claude, Cursor, VS Code, Codex, OpenCode, Gemini CLI, Cline, or your own agent access to:
+Six Apify Actors, one MCP connection. Give Claude, Cursor, VS Code, Codex, OpenCode, Gemini CLI, Cline, or your own agent access to:
 
 - **3D asset search** across Poly Haven, ambientCG, and Sketchfab
 - **Token safety** checks for EVM and Solana tokens
 - **SVG icon and brand logo** search across Iconify, SVGL, and Simple Icons
 - **Supply-chain hazard** proximity alerts from USGS, NASA EONET, and GDACS
 - **Startup name** availability across domains, npm, PyPI, GitHub, and more
+- **CC0 public-domain art** from The Met, Cleveland Museum of Art, and the Art Institute of Chicago, with print-ready metadata
 
-All five use limited permissions and return structured JSON for agents.
+All six use limited permissions and return structured JSON for agents.
 
 ---
 
-## One connection, five tools
+## One connection, six tools
 
 ```json
 {
   "mcpServers": {
     "jet-elation-ai-tools": {
       "type": "http",
-      "url": "https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor"
+      "url": "https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor,jet_elation/cc0-public-domain-museum-art-hub"
     }
   }
 }
@@ -37,7 +38,7 @@ Clients that use a Bearer token instead of OAuth can add:
 }
 ```
 
-> The museum-art Actor (`cc0-public-domain-museum-art-hub`) is currently private. It is not included in the public combined URL. Once published, append `,jet_elation/cc0-public-domain-museum-art-hub` to the `tools` list.
+The museum-art Actor is public and included in the combined URL. Its tool returns only records that passed the museum-specific CC0 check.
 
 The server also loads the run/storage tools needed to read results: `get-actor-run`, `get-dataset-items`, `get-key-value-store-record`, and `abort-actor-run`.
 
@@ -52,6 +53,7 @@ The server also loads the run/storage tools needed to read results: `get-actor-r
 | `jet_elation--unified-svg-icons-and-brand-logos` | Raw SVG, recolored SVG, React TSX, data URIs, SPDX license signals | “Get the Stripe logo as a React TSX component in the official brand color, plus the raw SVG and license.” | $0.003 per icon |
 | `jet_elation--global-hazard-supply-chain-radar` | Earthquakes, floods, cyclones, wildfires, volcanoes, droughts, landslides near factories, ports, and suppliers | “Which earthquakes, floods, or cyclones are within 300 km of Tokyo Port and 150 km of Rotterdam today? Return only orange/red alerts.” | $0.01 per hazard record |
 | `jet_elation--startup-brand-domain-registry-auditor` | Domain availability via RDAP/DNS, npm, PyPI, crates.io, RubyGems, Docker Hub, GitHub, GitLab, Bluesky | “Check whether ‘veloxpulse’ is available as a .com/.io domain, npm package, PyPI package, GitHub org, and Bluesky handle. Return the Brand Readiness Score.” | $0.02 per candidate |
+| `jet_elation--cc0-public-domain-museum-art-hub` | Verified CC0 artwork from The Met, Cleveland Museum of Art, and the Art Institute of Chicago, with preview, high-res, archival TIFF, aspect ratio, orientation, and print readiness | “Find a public-domain ukiyo-e wave image with a high-resolution JPEG and print-ready metadata. Prefer portrait orientation.” | $0.005 per artwork record |
 
 Pricing is pay-per-event. Always fetch the current price from the Actor's `.md` page before the first paid run of a session.
 
@@ -66,10 +68,9 @@ Pricing is pay-per-event. Always fetch the current price from the Actor's `.md` 
 | an SVG icon, brand logo, React TSX icon, data URI | `jet_elation--unified-svg-icons-and-brand-logos` |
 | earthquakes/floods/cyclones near a site, supplier/port risk | `jet_elation--global-hazard-supply-chain-radar` |
 | startup/product name, domain, npm/PyPI/GitHub availability | `jet_elation--startup-brand-domain-registry-auditor` |
+| public-domain art, CC0 museum image, Met/Cleveland/AIC artwork, print-on-demand source | `jet_elation--cc0-public-domain-museum-art-hub` |
 
-If the request is about 2D museum art, use the private `cc0-public-domain-museum-art-hub` only if it is available to your account.
-
-All five public tools are **read-only**: they fetch public data and write normalized results. They never write to upstream services, sign transactions, register domains, or send alerts.
+All six public tools are **read-only**: they fetch public data and write normalized results. They never write to upstream services, sign transactions, register domains, or send alerts.
 
 ---
 
@@ -125,6 +126,26 @@ PyPI package, GitHub org, and Bluesky handle. Return the Brand Readiness Score
 and the exact evidence for each check.
 ```
 
+### 6. Print-on-demand artwork sourcing
+
+```text
+Find a public-domain ukiyo-e wave image with a high-resolution JPEG.
+Prefer portrait orientation. Include the museum page, aspect ratio, and
+print-readiness label.
+```
+
+The agent calls `jet_elation--cc0-public-domain-museum-art-hub` with:
+
+```json
+{
+  "query": "ukiyo-e wave",
+  "orientation": "portrait",
+  "maxResults": 10
+}
+```
+
+Then it reads `highResImageUrl`, `archivalTiffUrl`, `printReadiness`, and `museumPageUrl` from the selected record.
+
 ---
 
 ## REST API, SDK, and native tool calling
@@ -145,7 +166,7 @@ Full examples, retries, and cost caps: [API.md](API.md).
 The hosted endpoint is Streamable HTTP and OAuth-first. One URL:
 
 ```text
-https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor
+https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor,jet_elation/cc0-public-domain-museum-art-hub
 ```
 
 | Client | Setup |
@@ -170,7 +191,7 @@ VS Code uses a `servers` key, not `mcpServers`:
   "servers": {
     "jet-elation-ai-tools": {
       "type": "http",
-      "url": "https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor"
+      "url": "https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor,jet_elation/cc0-public-domain-museum-art-hub"
     }
   }
 }
@@ -191,7 +212,7 @@ For clients that cannot use a remote MCP server:
         "-y",
         "@apify/actors-mcp-server@latest",
         "--tools",
-        "jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor"
+        "jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor,jet_elation/cc0-public-domain-museum-art-hub"
       ],
       "env": {
         "APIFY_TOKEN": "YOUR_APIFY_TOKEN"
@@ -208,9 +229,9 @@ For clients that cannot use a remote MCP server:
 - Every Actor is **pay-per-event**. The agent should state the pricing model and a cost estimate before the first paid run of a session.
 - Limit work with the Actor's own input (`maxResults`, `maxItems`, `candidateNames`, etc.). Those fields control how much work is done.
 - Limit the bill with `maxTotalChargeUsd` in `callOptions` when using `call-actor`, or as a query parameter on the REST run endpoints. It is not an Actor input field.
-- All five public Actors use **limited permissions**. None requires a browser, proxy, or API key for its upstream data sources.
-- All five public tools are **read-only**. They never write to upstream services, sign transactions, register domains, or send alerts.
-- Some MCP clients show Actor tools as **destructive** because the hosted Apify MCP server uses a conservative default for all Actor tools. For these five Actors that hint is not accurate; approve the specific tool after reviewing its input.
+- All six public Actors use **limited permissions**. None requires a browser, proxy, or API key for its upstream data sources.
+- All six public tools are **read-only**. They never write to upstream services, sign transactions, register domains, or send alerts.
+- Some MCP clients show Actor tools as **destructive** because the hosted Apify MCP server uses a conservative default for all Actor tools. For these six Actors that hint is not accurate; approve the specific tool after reviewing its input.
 - Autonomous agents can use **Apify AGI prepaid tokens** (agentic payments) with the hosted MCP server, as long as the Actors keep limited permissions. The client's cost approval or auto-approve policy still applies.
 - Token safety output is **not financial advice** and is not a formal smart-contract audit.
 - Museum art records are CC0, but always verify the source page before commercial use.
@@ -226,6 +247,7 @@ Agents can also find the Actors through the Apify MCP `search-actors` tool. Usef
 - `svg icon`, `brand logo`, `iconify`, `simple icons`
 - `supply chain risk`, `earthquake`, `flood`, `natural disaster`
 - `startup name`, `domain availability`, `brand name checker`
+- `public domain art`, `CC0 art`, `met museum`, `cleveland museum`, `art institute chicago`, `print on demand`
 
 Actor markdown pages:
 
@@ -234,11 +256,12 @@ Actor markdown pages:
 - https://apify.com/jet_elation/unified-svg-icons-and-brand-logos.md
 - https://apify.com/jet_elation/global-hazard-supply-chain-radar.md
 - https://apify.com/jet_elation/startup-brand-domain-registry-auditor.md
+- https://apify.com/jet_elation/cc0-public-domain-museum-art-hub.md
 
 Directory and registry status:
 
-- **Official MCP Registry:** [published 1.0.1](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.Matsuda681/jet-elation-ai-tools)
-- **LobeHub:** [published 0.25.0](https://lobehub.com/mcp/matsuda681-jet-elation-ai-tools)
+- **Official MCP Registry:** [published 1.1.0](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.Matsuda681/jet-elation-ai-tools)
+- **LobeHub:** [published 0.26.0](https://lobehub.com/mcp/matsuda681-jet-elation-ai-tools)
 - **Cursor Directory:** [Add to Cursor](https://cursor.directory/plugins/jet-elation-ai-tools)
 - **mcpservers.org:** [listed](https://mcpservers.org/servers/matsuda681/jet-elation-ai-tools)
 - **Cline:** [submission #4302 pending](https://github.com/cline/mcp-marketplace/issues/4302)

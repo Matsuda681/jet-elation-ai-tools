@@ -1,6 +1,6 @@
 # REST API, SDK, and native tool calling
 
-Five read-only Apify Actors, one API token, and the same JSON input whether you use REST, the Apify client, MCP, or a native function call.
+Six read-only Apify Actors, one API token, and the same JSON input whether you use REST, the Apify client, MCP, or a native function call.
 
 - **Auth:** `Authorization: Bearer $APIFY_TOKEN` (or `?token=$APIFY_TOKEN`)
 - **Base URL:** `https://api.apify.com/v2`
@@ -16,6 +16,7 @@ Five read-only Apify Actors, one API token, and the same JSON input whether you 
 | `search_svg_icons` | `jet_elation/unified-svg-icons-and-brand-logos` | [openapi.json](https://api.apify.com/v2/acts/jet_elation~unified-svg-icons-and-brand-logos/builds/default/openapi.json) |
 | `check_supply_chain_hazards` | `jet_elation/global-hazard-supply-chain-radar` | [openapi.json](https://api.apify.com/v2/acts/jet_elation~global-hazard-supply-chain-radar/builds/default/openapi.json) |
 | `check_startup_names` | `jet_elation/startup-brand-domain-registry-auditor` | [openapi.json](https://api.apify.com/v2/acts/jet_elation~startup-brand-domain-registry-auditor/builds/default/openapi.json) |
+| `search_public_domain_art` | `jet_elation/cc0-public-domain-museum-art-hub` | [openapi.json](https://api.apify.com/v2/acts/jet_elation~cc0-public-domain-museum-art-hub/builds/default/openapi.json) |
 
 Machine-readable native schemas: [native-tools.json](native-tools.json).
 
@@ -28,6 +29,7 @@ Machine-readable native schemas: [native-tools.json](native-tools.json).
 | SVG Icon Search | `query` | `{"query":"stripe","includeReactComponent":true}` |
 | Supply Chain Risk | none | `{"watchLocations":[{"name":"Tokyo Port","lat":35.6329,"lon":139.7753,"radiusKm":300}],"onlyMatchingLocations":true}` |
 | Startup Name Checker | `candidateNames` | `{"candidateNames":["veloxpulse","kurogane-ai"],"tlds":["com","ai","io"]}` |
+| Public Domain Art Search | `query` | `{"query":"ukiyo-e wave","orientation":"portrait","maxResults":10}` |
 
 ## Raw REST: synchronous run
 
@@ -106,6 +108,23 @@ const tokenRun = await client
 
 const { items: tokenReports } = await client
   .dataset(tokenRun.defaultDatasetId)
+  .listItems();
+```
+
+```js
+const artRun = await client
+  .actor("jet_elation/cc0-public-domain-museum-art-hub")
+  .call(
+    {
+      query: "ukiyo-e wave",
+      orientation: "portrait",
+      maxResults: 10,
+    },
+    { maxTotalChargeUsd: 0.10 },
+  );
+
+const { items: artworks } = await client
+  .dataset(artRun.defaultDatasetId)
   .listItems();
 ```
 
@@ -193,6 +212,7 @@ const ACTORS = {
   search_svg_icons: "jet_elation~unified-svg-icons-and-brand-logos",
   check_supply_chain_hazards: "jet_elation~global-hazard-supply-chain-radar",
   check_startup_names: "jet_elation~startup-brand-domain-registry-auditor",
+  search_public_domain_art: "jet_elation~cc0-public-domain-museum-art-hub",
 };
 
 export async function runTool(name, args, maxTotalChargeUsd = 0.10) {
@@ -225,7 +245,7 @@ export async function runTool(name, args, maxTotalChargeUsd = 0.10) {
 Use the hosted Apify MCP server if the client supports remote MCP:
 
 ```text
-https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor
+https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor,jet_elation/cc0-public-domain-museum-art-hub
 ```
 
 Setup examples for Claude, Cursor, VS Code, Codex CLI, OpenCode, Gemini CLI, and Cline are in [MCP_CLIENTS.md](MCP_CLIENTS.md).

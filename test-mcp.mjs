@@ -17,7 +17,7 @@ if (!token) {
 
 const url =
   process.env.MCP_URL ||
-  "https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor";
+  "https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor,jet_elation/cc0-public-domain-museum-art-hub";
 
 const headers = {
   Authorization: `Bearer ${token}`,
@@ -105,6 +105,7 @@ const expected = [
   "jet_elation--unified-svg-icons-and-brand-logos",
   "jet_elation--global-hazard-supply-chain-radar",
   "jet_elation--startup-brand-domain-registry-auditor",
+  "jet_elation--cc0-public-domain-museum-art-hub",
 ];
 const missing = expected.filter((name) => !tools.some((tool) => tool.name === name));
 if (missing.length) {

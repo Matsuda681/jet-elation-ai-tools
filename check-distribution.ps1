@@ -150,7 +150,8 @@ $actors = @(
     'multichain-token-safety-auditor',
     'unified-svg-icons-and-brand-logos',
     'global-hazard-supply-chain-radar',
-    'startup-brand-domain-registry-auditor'
+    'startup-brand-domain-registry-auditor',
+    'cc0-public-domain-museum-art-hub'
 )
 
 foreach ($actor in $actors) {
