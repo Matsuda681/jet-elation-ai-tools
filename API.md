@@ -120,6 +120,25 @@ const { items: tokenReports } = await client
 ```
 
 ```js
+const rpcRun = await client
+  .actor("jet_elation/multichain-public-rpc-benchmarker")
+  .call(
+    {
+      chainIds: [1, 8453, 42161],
+      onlyAlive: true,
+      checkArchive: true,
+      includeGasPrice: true,
+      maxRpcsPerChain: 20,
+    },
+    { maxTotalChargeUsd: 0.10 },
+  );
+
+const { items: rpcBenchmarks } = await client
+  .dataset(rpcRun.defaultDatasetId)
+  .listItems();
+```
+
+```js
 const artRun = await client
   .actor("jet_elation/cc0-public-domain-museum-art-hub")
   .call(
