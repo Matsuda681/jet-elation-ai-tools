@@ -13,7 +13,7 @@ Ten read-only Apify Actors, one API token, and the same JSON input whether you u
 |---|---|---|
 | `search_3d_assets` | `jet_elation/unified-3d-pbr-asset-search` | [openapi.json](https://api.apify.com/v2/acts/jet_elation~unified-3d-pbr-asset-search/builds/default/openapi.json) |
 | `check_token_safety` | `jet_elation/multichain-token-safety-auditor` | [openapi.json](https://api.apify.com/v2/acts/jet_elation~multichain-token-safety-auditor/builds/default/openapi.json) |
-| `benchmark_public_rpc` | `jet_elation/multichain-public-rpc-benchmarker` | [openapi.json](https://api.apify.com/v2/acts/jet_elation~multichain-public-rpc-benchmarker/builds/default/openapi.json) |
+| `benchmark_evm_rpc` | `jet_elation/multichain-public-rpc-benchmarker` | [openapi.json](https://api.apify.com/v2/acts/jet_elation~multichain-public-rpc-benchmarker/builds/default/openapi.json) |
 | `search_svg_icons` | `jet_elation/unified-svg-icons-and-brand-logos` | [openapi.json](https://api.apify.com/v2/acts/jet_elation~unified-svg-icons-and-brand-logos/builds/default/openapi.json) |
 | `check_supply_chain_hazards` | `jet_elation/global-hazard-supply-chain-radar` | [openapi.json](https://api.apify.com/v2/acts/jet_elation~global-hazard-supply-chain-radar/builds/default/openapi.json) |
 | `check_startup_names` | `jet_elation/startup-brand-domain-registry-auditor` | [openapi.json](https://api.apify.com/v2/acts/jet_elation~startup-brand-domain-registry-auditor/builds/default/openapi.json) |
@@ -254,7 +254,7 @@ Map the native function name to the Actor and call the REST endpoint. The follow
 const ACTORS = {
   search_3d_assets: "jet_elation~unified-3d-pbr-asset-search",
   check_token_safety: "jet_elation~multichain-token-safety-auditor",
-  benchmark_public_rpc: "jet_elation~multichain-public-rpc-benchmarker",
+  benchmark_evm_rpc: "jet_elation~multichain-public-rpc-benchmarker",
   search_svg_icons: "jet_elation~unified-svg-icons-and-brand-logos",
   check_supply_chain_hazards: "jet_elation~global-hazard-supply-chain-radar",
   check_startup_names: "jet_elation~startup-brand-domain-registry-auditor",

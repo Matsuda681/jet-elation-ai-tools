@@ -25,7 +25,7 @@ Endpoint: https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,je
 Transport: Streamable HTTP
 Authentication: OAuth via Apify
 
-Description: Ten Apify Actors for 3D assets, token safety, SVG icons, supply-chain risk, startup names, and CC0 museum art. The server exposes 3D asset search across Poly Haven, ambientCG, and Sketchfab; EVM/Solana token safety checks; SVG icon and brand-logo search; supply-chain hazard alerts; startup name/domain availability checks; and verified CC0 artwork from The Met, Cleveland Museum of Art, and the Art Institute of Chicago.
+Description: Ten Apify Actors for 3D assets, token safety, public EVM RPC benchmarking, SVG icons, supply-chain risk, startup names, CC0 museum art, business-day/FX settlement, Steam Deck deals, and drone flight weather/GPS safety. The server exposes 3D asset search across Poly Haven, ambientCG, and Sketchfab; EVM/Solana token safety checks; public RPC latency and archive checks; SVG icon and brand-logo search; supply-chain hazard alerts; startup name/domain availability checks; verified CC0 artwork from The Met, Cleveland Museum of Art, and the Art Institute of Chicago; joint business days and ECB FX; Steam Deck deal and ProtonDB data; and hourly GO/CAUTION/NO_GO drone flight briefs from Open-Meteo and NOAA SWPC.
 
 The server is published in the Official MCP Registry and answers MCP initialize/tools/list. The repository includes README.md, server.json, plugin.json, mcp.json, an MIT license, and setup examples for Claude, Cursor, VS Code, and Cline.
 

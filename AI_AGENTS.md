@@ -351,8 +351,8 @@ Actor markdown pages:
 
 Directory and registry status:
 
-- **Official MCP Registry:** [published 1.2.0](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.Matsuda681/jet-elation-ai-tools)
-- **LobeHub:** [published 0.27.0](https://lobehub.com/mcp/matsuda681-jet-elation-ai-tools)
+- **Official MCP Registry:** [published 1.3.0](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.Matsuda681/jet-elation-ai-tools)
+- **LobeHub:** [published 0.28.0](https://lobehub.com/mcp/matsuda681-jet-elation-ai-tools)
 - **Cursor Directory:** [Add to Cursor](https://cursor.directory/plugins/jet-elation-ai-tools)
 - **mcpservers.org:** [listed](https://mcpservers.org/servers/matsuda681/jet-elation-ai-tools)
 - **Cline:** [submission #4302 pending](https://github.com/cline/mcp-marketplace/issues/4302)

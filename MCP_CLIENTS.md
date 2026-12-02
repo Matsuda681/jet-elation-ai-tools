@@ -1,6 +1,6 @@
 # MCP client setup
 
-One remote MCP URL exposes all eight Jet Elation tools. OAuth is the default: connect once with Apify, and the client stores the token outside your config.
+One remote MCP URL exposes all ten Jet Elation tools. OAuth is the default: connect once with Apify, and the client stores the token outside your config.
 
 ```text
 https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/multichain-public-rpc-benchmarker,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor,jet_elation/cc0-public-domain-museum-art-hub,jet_elation/global-business-day-fx-settlement,jet_elation/steam-deck-deals-and-players-hub,jet_elation/uav-drone-preflight-weather-gps-safety

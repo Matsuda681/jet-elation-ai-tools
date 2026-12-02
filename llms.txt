@@ -1,6 +1,6 @@
 # Jet Elation AI Tools
 
-> Ten Apify Actors in one MCP server for 3D assets, token safety, SVG icons, supply-chain risk, startup names, and CC0 museum art.
+> Ten Apify Actors in one MCP server for 3D assets, token safety, EVM RPC benchmarks, SVG icons, supply-chain risk, startup names, CC0 museum art, business-day/FX settlement, Steam Deck deals, and drone flight weather.
 
 ## MCP server
 
@@ -13,12 +13,14 @@
 
 - [3D Asset Search](https://apify.com/jet_elation/unified-3d-pbr-asset-search.md): 3D models, PBR textures, HDRIs, CC0/commercial-use flags, and direct download URLs from Poly Haven, ambientCG, and Sketchfab.
 - [Token Safety Checker](https://apify.com/jet_elation/multichain-token-safety-auditor.md): batch-screen EVM and Solana tokens for honeypot, rug pull, mint/freeze authority, LP lock, holder concentration, tax, and liquidity risk.
+- [EVM Public RPC Benchmark](https://apify.com/jet_elation/multichain-public-rpc-benchmarker.md): benchmark public EVM RPC endpoints for latency, ChainID integrity, block lag, gas price, and archive-node support, with a per-chain rank.
 - [SVG Icon Search](https://apify.com/jet_elation/unified-svg-icons-and-brand-logos.md): SVG icons and brand logos from Iconify, SVGL, and Simple Icons, with raw SVG, recolored SVG, React TSX, data URIs, and license signals.
 - [Supply Chain Risk Monitor](https://apify.com/jet_elation/global-hazard-supply-chain-radar.md): earthquakes, floods, cyclones, wildfires, volcanoes, droughts, and landslides near factories, warehouses, ports, and suppliers.
 - [Startup Name Checker](https://apify.com/jet_elation/startup-brand-domain-registry-auditor.md): batch-audit startup/product names across RDAP domains, DNS, npm, PyPI, crates.io, RubyGems, Docker Hub, GitHub, GitLab, and Bluesky.
 - [Public Domain Art Search](https://apify.com/jet_elation/cc0-public-domain-museum-art-hub.md): verified CC0 artwork from The Met, Cleveland Museum of Art, and the Art Institute of Chicago, with preview, high-res, archival TIFF, aspect ratio, orientation, and print readiness.
 - [Business Day & FX Settlement](https://apify.com/jet_elation/global-business-day-fx-settlement.md): joint business days across up to 20 countries, T+N settlement dates, UTC business-hour overlap, and official ECB FX conversions with an auditable holiday/weekend breakdown.
 - [Steam Deck Deals](https://apify.com/jet_elation/steam-deck-deals-and-players-hub.md): cheap PC game deals with live Steam player counts, review scores, ProtonDB Steam Deck compatibility, and a Deck Value Score.
+- [Drone Weather & GPS Safety](https://apify.com/jet_elation/uav-drone-preflight-weather-gps-safety.md): hourly GO/CAUTION/NO_GO flight safety from Open-Meteo winds, gusts, rain, visibility, daylight, and NOAA Kp space weather.
 
 ## When to use
 
@@ -26,12 +28,14 @@
 |---|---|
 | a 3D model, PBR texture, HDRI, CC0 asset, glTF/download URL | `jet_elation--unified-3d-pbr-asset-search` |
 | “is this token safe?”, honeypot, rug pull, mint authority, LP lock | `jet_elation--multichain-token-safety-auditor` |
+| the fastest public RPC, RPC latency, ChainID mismatch, block lag, archive node, gas price | `jet_elation--multichain-public-rpc-benchmarker` |
 | an SVG icon, brand logo, React TSX icon, data URI | `jet_elation--unified-svg-icons-and-brand-logos` |
 | earthquakes/floods/cyclones near a site, supplier/port risk | `jet_elation--global-hazard-supply-chain-radar` |
 | startup/product name, domain, npm/PyPI/GitHub availability | `jet_elation--startup-brand-domain-registry-auditor` |
 | public-domain art, CC0 museum image, Met/Cleveland/AIC artwork, print-on-demand source | `jet_elation--cc0-public-domain-museum-art-hub` |
 | joint business days, T+2 settlement, holiday/weekend blockers, business-hour overlap, ECB FX | `jet_elation--global-business-day-fx-settlement` |
 | Steam Deck deals, ProtonDB tier, cheap PC game, live player count | `jet_elation--steam-deck-deals-and-players-hub` |
+| drone flight weather, UAV wind/gust/visibility, Kp index, GO/NO_GO window | `jet_elation--uav-drone-preflight-weather-gps-safety` |
 
 ## More
 

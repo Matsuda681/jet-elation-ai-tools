@@ -2,7 +2,7 @@
 
 Updated: 2026-12-02
 
-Scope: the four highest-priority channels for the six public Jet Elation Actors.
+Scope: the four highest-priority channels for the ten public Jet Elation Actors.
 
 1. MCP (hosted Apify MCP + client compatibility)
 2. REST API / SDK / native function calling
@@ -23,14 +23,14 @@ Scope: the four highest-priority channels for the six public Jet Elation Actors.
   - `get-key-value-store-record`
   - `abort-actor-run`
 - Smoke test: `node test-mcp.mjs`
-- Official Registry: `io.github.Matsuda681/jet-elation-ai-tools@1.1.0`, active, with the 400x400 PNG icon.
-- LobeHub: `matsuda681-jet-elation-ai-tools@0.26.0`, status **published**, public page HTTP 200.
+- Official Registry: `io.github.Matsuda681/jet-elation-ai-tools@1.3.0`, active, with the 400x400 PNG icon.
+- LobeHub: `matsuda681-jet-elation-ai-tools@0.28.0`, status **published**, public page HTTP 200.
 
 ### Files
 
 - `test-mcp.mjs` — dependency-free Streamable HTTP smoke test.
-- `server.json` — Official Registry manifest, v1.1.0.
-- `..\mcp\update-lobehub-manifest.mjs` — maintainer script that refreshes the six tool descriptions, sets read-only annotations, and bumps the LobeHub version.
+- `server.json` — Official Registry manifest, v1.3.0.
+- `..\mcp\update-lobehub-manifest.mjs` — maintainer script that refreshes the ten tool descriptions, sets read-only annotations, and bumps the LobeHub version.
 - LobeHub manifest in the public repo: `lhm.plugin.json`.
 
 ### Caveat
@@ -52,12 +52,12 @@ The hosted Apify MCP server exposes Actor tools with a conservative `destructive
   - a small native-tool dispatcher
   - error/retry guidance
 - `native-tools.json`:
-  - 6 OpenAI function schemas
-  - 6 Anthropic tool schemas
+  - 10 OpenAI function schemas
+  - 10 Anthropic tool schemas
   - Actor ID, MCP tool name, OpenAPI URL, Store URL, and `.md` URL for each
 - OpenAPI specs confirmed HTTP 200:
   - `https://api.apify.com/v2/acts/jet_elation~<actor>/builds/default/openapi.json`
-- All six Actor READMEs now link to MCP client setup and REST/API examples.
+- All ten Actor READMEs now link to MCP client setup and REST/API examples.
 
 ### Verification
 
@@ -109,8 +109,8 @@ Result: `status: installed`, no warnings. The test used `CLINE_MCP_SETTINGS_PATH
 
 | Destination | Status | Evidence / next action |
 |---|---|---|
-| **Official MCP Registry** | active `1.1.0` | Includes icon. Republish after changing `server.json`. |
-| **LobeHub** | published `0.26.0` | Public page HTTP 200. Bump version and run `plugin update` for future changes. |
+| **Official MCP Registry** | active `1.3.0` | Includes icon. Republish after changing `server.json`. |
+| **LobeHub** | published `0.28.0` | Public page HTTP 200. Bump version and run `plugin update` for future changes. |
 | **mcpservers.org** | live | `https://mcpservers.org/servers/matsuda681/jet-elation-ai-tools` |
 | **Cursor Directory** | live | `https://cursor.directory/plugins/jet-elation-ai-tools` |
 | **mcp.directory** | already submitted | Duplicate submission shows "This repository has already been submitted. We'll review it soon!" |
