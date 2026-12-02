@@ -90,7 +90,7 @@ Run `.\check-distribution.ps1` to check these automatically.
 
 ### WCAG design-system launch (2026-12-02)
 
-- **New Actor:** `wcag-design-system-token-generator`, build **1.0.2**, deployed with the `design-system-generated` pay-per-event at **$0.02 per valid design system**.
+- **New Actor:** `wcag-design-system-token-generator`, build **1.0.3**, deployed with the `design-system-generated` pay-per-event at **$0.02 per valid design system**.
 - **Platform verification:** mock run and live run both returned a valid 14/14 normal-text audit plus 14/14 large-text/UI checks; Fontsource was live with 2,103 catalog fonts.
 - **MCP:** added to the combined URL and the LobeHub manifest; native tool name `generate_design_system`.
 - **Publication:** Apify's account-wide daily publication quota (5 changes/day) blocked the final `isPublic` flip on the first attempt. The build, SEO title, SEO description, and categories are set; retry publication after the quota resets.

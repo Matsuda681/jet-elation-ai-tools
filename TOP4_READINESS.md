@@ -152,7 +152,7 @@ Ownership is verified. The test profile uses **OAuth 2.0**, so Glama authenticat
 | `steam-deck-deals-and-players-hub` | current |
 | `multichain-public-rpc-benchmarker` | 1.0.1 |
 | `uav-drone-preflight-weather-gps-safety` | current |
-| `wcag-design-system-token-generator` | 1.0.2 |
+| `wcag-design-system-token-generator` | 1.0.3 |
 
 Public repo: latest `main`.
 
