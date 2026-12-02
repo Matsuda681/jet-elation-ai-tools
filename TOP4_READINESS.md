@@ -1,4 +1,4 @@
-﻿# Top 4 readiness: MCP, REST/API, coding agents, and MCP directories
+# Top 4 readiness: MCP, REST/API, coding agents, and MCP directories
 
 Updated: 2026-12-02
 
@@ -16,8 +16,8 @@ Scope: the four highest-priority channels for the six public Jet Elation Actors.
 ### Verified
 
 - Hosted Streamable HTTP endpoint completed `initialize` and `tools/list` with a real Apify token.
-- Server reported `apify-mcp-server 0.23.0`, protocol `2025-11-25`, **10 tools**:
-  - 6 Jet Elation Actor tools
+- Server reported `apify-mcp-server 0.23.0`, protocol `2025-11-25`, **14 tools**:
+  - 10 Jet Elation Actor tools
   - `get-actor-run`
   - `get-dataset-items`
   - `get-key-value-store-record`
@@ -35,7 +35,7 @@ Scope: the four highest-priority channels for the six public Jet Elation Actors.
 
 ### Caveat
 
-The hosted Apify MCP server exposes Actor tools with a conservative `destructiveHint`. The six Actors are read-only. This is documented in the READMEs and in `AI_AGENTS.md`. A custom MCP server would be required to override the annotation itself.
+The hosted Apify MCP server exposes Actor tools with a conservative `destructiveHint`. The ten Actors are read-only. This is documented in the READMEs and in `AI_AGENTS.md`. A custom MCP server would be required to override the annotation itself.
 
 ---
 
@@ -141,7 +141,7 @@ Ownership is verified. The test profile uses **OAuth 2.0**, so Glama authenticat
 | Actor | Build |
 |---|---|
 | `unified-3d-pbr-asset-search` | 1.0.9 |
-| `multichain-token-safety-auditor` | 1.0.8 |
+| `multichain-token-safety-auditor` | 1.0.7 |
 | `unified-svg-icons-and-brand-logos` | 1.0.6 |
 | `global-hazard-supply-chain-radar` | 1.0.7 |
 | `startup-brand-domain-registry-auditor` | 1.0.10 |

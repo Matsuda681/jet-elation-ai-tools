@@ -1,13 +1,13 @@
 # Jet Elation AI Tools
 
-> Six Apify Actors in one MCP server for 3D assets, token safety, SVG icons, supply-chain risk, startup names, and CC0 museum art.
+> Ten Apify Actors in one MCP server for 3D assets, token safety, SVG icons, supply-chain risk, startup names, and CC0 museum art.
 
 ## MCP server
 
-- URL: https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor,jet_elation/cc0-public-domain-museum-art-hub
+- URL: https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/multichain-public-rpc-benchmarker,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor,jet_elation/cc0-public-domain-museum-art-hub,jet_elation/global-business-day-fx-settlement,jet_elation/steam-deck-deals-and-players-hub,jet_elation/uav-drone-preflight-weather-gps-safety
 - Transport: Streamable HTTP
 - Auth: OAuth via Apify on first connection; Bearer token supported
-- Read-only: all six tools fetch public data and write normalized results. They never write to upstream services, sign transactions, register domains, or send alerts.
+- Read-only: all ten tools fetch public data and write normalized results. They never write to upstream services, sign transactions, register domains, or send alerts.
 
 ## Tools
 
@@ -17,6 +17,8 @@
 - [Supply Chain Risk Monitor](https://apify.com/jet_elation/global-hazard-supply-chain-radar.md): earthquakes, floods, cyclones, wildfires, volcanoes, droughts, and landslides near factories, warehouses, ports, and suppliers.
 - [Startup Name Checker](https://apify.com/jet_elation/startup-brand-domain-registry-auditor.md): batch-audit startup/product names across RDAP domains, DNS, npm, PyPI, crates.io, RubyGems, Docker Hub, GitHub, GitLab, and Bluesky.
 - [Public Domain Art Search](https://apify.com/jet_elation/cc0-public-domain-museum-art-hub.md): verified CC0 artwork from The Met, Cleveland Museum of Art, and the Art Institute of Chicago, with preview, high-res, archival TIFF, aspect ratio, orientation, and print readiness.
+- [Business Day & FX Settlement](https://apify.com/jet_elation/global-business-day-fx-settlement.md): joint business days across up to 20 countries, T+N settlement dates, UTC business-hour overlap, and official ECB FX conversions with an auditable holiday/weekend breakdown.
+- [Steam Deck Deals](https://apify.com/jet_elation/steam-deck-deals-and-players-hub.md): cheap PC game deals with live Steam player counts, review scores, ProtonDB Steam Deck compatibility, and a Deck Value Score.
 
 ## When to use
 
@@ -28,6 +30,8 @@
 | earthquakes/floods/cyclones near a site, supplier/port risk | `jet_elation--global-hazard-supply-chain-radar` |
 | startup/product name, domain, npm/PyPI/GitHub availability | `jet_elation--startup-brand-domain-registry-auditor` |
 | public-domain art, CC0 museum image, Met/Cleveland/AIC artwork, print-on-demand source | `jet_elation--cc0-public-domain-museum-art-hub` |
+| joint business days, T+2 settlement, holiday/weekend blockers, business-hour overlap, ECB FX | `jet_elation--global-business-day-fx-settlement` |
+| Steam Deck deals, ProtonDB tier, cheap PC game, live player count | `jet_elation--steam-deck-deals-and-players-hub` |
 
 ## More
 

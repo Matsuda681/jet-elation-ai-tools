@@ -1,26 +1,29 @@
 # Jet Elation AI Tools for AI Agents
 
-Six Apify Actors, one MCP connection. Give Claude, Cursor, VS Code, Codex, OpenCode, Gemini CLI, Cline, or your own agent access to:
+Ten Apify Actors, one MCP connection. Give Claude, Cursor, VS Code, Codex, OpenCode, Gemini CLI, Cline, or your own agent access to:
 
 - **3D asset search** across Poly Haven, ambientCG, and Sketchfab
 - **Token safety** checks for EVM and Solana tokens
+- **Public RPC benchmarking** for EVM chains: latency, ChainID, block lag, gas price, archive support
 - **SVG icon and brand logo** search across Iconify, SVGL, and Simple Icons
 - **Supply-chain hazard** proximity alerts from USGS, NASA EONET, and GDACS
 - **Startup name** availability across domains, npm, PyPI, GitHub, and more
 - **CC0 public-domain art** from The Met, Cleveland Museum of Art, and the Art Institute of Chicago, with print-ready metadata
+- **Business-day and FX settlement** for up to 20 countries, with T+N dates, UTC overlap, and ECB rates
+- **Steam Deck game deals** with live player counts, review scores, and ProtonDB compatibility
 
-All six use limited permissions and return structured JSON for agents.
+All ten use limited permissions and return structured JSON for agents.
 
 ---
 
-## One connection, six tools
+## One connection, nine tools
 
 ```json
 {
   "mcpServers": {
     "jet-elation-ai-tools": {
       "type": "http",
-      "url": "https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor,jet_elation/cc0-public-domain-museum-art-hub"
+      "url": "https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/multichain-public-rpc-benchmarker,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor,jet_elation/cc0-public-domain-museum-art-hub,jet_elation/global-business-day-fx-settlement,jet_elation/steam-deck-deals-and-players-hub,jet_elation/uav-drone-preflight-weather-gps-safety"
     }
   }
 }
@@ -50,10 +53,13 @@ The server also loads the run/storage tools needed to read results: `get-actor-r
 |---|---|---|---|
 | `jet_elation--unified-3d-pbr-asset-search` | 3D models, PBR textures, HDRIs, CC0/commercial license flags, direct download URLs | “Find a CC0 wooden chair 3D model with a direct glTF URL and commercial-use license. Return the top 3 with thumbnails and licenses.” | $0.005 per asset record |
 | `jet_elation--multichain-token-safety-auditor` | EVM and Solana honeypot, rug-pull, mint/freeze authority, LP lock, holder concentration, liquidity risk | “Check this EVM token for honeypot and rug-pull risk: 0x… Return the 0–100 score and critical flags.” | $0.01 per token |
+| `jet_elation--multichain-public-rpc-benchmarker` | Public EVM RPC latency, ChainID integrity, latest block, block lag, sync status, gas price, archive-node heuristic, and per-chain rank from chainid.network and custom URLs | “Find the fastest synced public RPC for Ethereum, Base, and Arbitrum. Show latency, ChainID, block lag, archive support, and gas price, ranked per chain.” | $0.003 per benchmarked RPC |
 | `jet_elation--unified-svg-icons-and-brand-logos` | Raw SVG, recolored SVG, React TSX, data URIs, SPDX license signals | “Get the Stripe logo as a React TSX component in the official brand color, plus the raw SVG and license.” | $0.003 per icon |
 | `jet_elation--global-hazard-supply-chain-radar` | Earthquakes, floods, cyclones, wildfires, volcanoes, droughts, landslides near factories, ports, and suppliers | “Which earthquakes, floods, or cyclones are within 300 km of Tokyo Port and 150 km of Rotterdam today? Return only orange/red alerts.” | $0.01 per hazard record |
 | `jet_elation--startup-brand-domain-registry-auditor` | Domain availability via RDAP/DNS, npm, PyPI, crates.io, RubyGems, Docker Hub, GitHub, GitLab, Bluesky | “Check whether ‘veloxpulse’ is available as a .com/.io domain, npm package, PyPI package, GitHub org, and Bluesky handle. Return the Brand Readiness Score.” | $0.02 per candidate |
 | `jet_elation--cc0-public-domain-museum-art-hub` | Verified CC0 artwork from The Met, Cleveland Museum of Art, and the Art Institute of Chicago, with preview, high-res, archival TIFF, aspect ratio, orientation, and print readiness | “Find a public-domain ukiyo-e wave image with a high-resolution JPEG and print-ready metadata. Prefer portrait orientation.” | $0.005 per artwork record |
+| `jet_elation--global-business-day-fx-settlement` | Joint business days for up to 20 countries, T+N settlement date, UTC business-hour overlap, and ECB FX conversions with an auditable holiday/weekend breakdown | “What is T+2 for a USD 1,000 payment that must settle when JP, US, and GB are all open? Show blocking holidays and convert to JPY, EUR, and GBP.” | $0.005 per generated row |
+| `jet_elation--steam-deck-deals-and-players-hub` | CheapShark sale prices, live Steam player counts and review scores, ProtonDB Steam Deck tiers, and a 0–100 Deck Value Score | “Find the best Steam Deck deals under $15 with at least a Gold ProtonDB rating. Return the top 5 by Deck Value Score with player counts and Steam links.” | $0.01 per game deal |
 
 Pricing is pay-per-event. Always fetch the current price from the Actor's `.md` page before the first paid run of a session.
 
@@ -65,12 +71,15 @@ Pricing is pay-per-event. Always fetch the current price from the Actor's `.md` 
 |---|---|
 | a 3D model, PBR texture, HDRI, CC0 asset, glTF/download URL | `jet_elation--unified-3d-pbr-asset-search` |
 | “is this token safe?”, honeypot, rug pull, mint authority, LP lock | `jet_elation--multichain-token-safety-auditor` |
+| the fastest public RPC, RPC latency, ChainID mismatch, block lag, archive node, gas price | `jet_elation--multichain-public-rpc-benchmarker` |
 | an SVG icon, brand logo, React TSX icon, data URI | `jet_elation--unified-svg-icons-and-brand-logos` |
 | earthquakes/floods/cyclones near a site, supplier/port risk | `jet_elation--global-hazard-supply-chain-radar` |
 | startup/product name, domain, npm/PyPI/GitHub availability | `jet_elation--startup-brand-domain-registry-auditor` |
 | public-domain art, CC0 museum image, Met/Cleveland/AIC artwork, print-on-demand source | `jet_elation--cc0-public-domain-museum-art-hub` |
+| joint business days, T+2/T+N settlement, cross-border holiday check, business-hour overlap, ECB FX rate | `jet_elation--global-business-day-fx-settlement` |
+| Steam Deck deals, ProtonDB tier, cheap PC game, live player count, Deck Value Score | `jet_elation--steam-deck-deals-and-players-hub` |
 
-All six public tools are **read-only**: they fetch public data and write normalized results. They never write to upstream services, sign transactions, register domains, or send alerts.
+All ten public tools are **read-only**: they fetch public data and write normalized results. They never write to upstream services, sign transactions, register domains, or send alerts.
 
 ---
 
@@ -146,6 +155,51 @@ The agent calls `jet_elation--cc0-public-domain-museum-art-hub` with:
 
 Then it reads `highResImageUrl`, `archivalTiffUrl`, `printReadiness`, and `museumPageUrl` from the selected record.
 
+### 7. Cross-border settlement date and FX
+
+```text
+Calculate T+2 for a USD 1,000 payment that must settle when Japan, the US,
+and the UK are all open. Use 2026-12-24 as the trade date. Show every blocking
+holiday in the next 14 days, the UTC business-hour overlap, and the ECB
+conversion to JPY, EUR, and GBP.
+```
+
+The agent calls `jet_elation--global-business-day-fx-settlement` with:
+
+```json
+{
+  "countryCodes": ["JP", "US", "GB"],
+  "startDate": "2026-12-24",
+  "horizonDays": 14,
+  "settlementOffsetDays": 2,
+  "targetCurrencies": ["JPY", "EUR", "GBP"],
+  "amountToConvert": 1000
+}
+```
+
+Then it reads `calculatedSettlementDate`, `jointBusinessDaysCount`, `blockedByCountries`, `utcOverlapWindowForBusinessHours`, and `fxConversion.rateEffectiveDate`.
+
+### 8. Steam Deck deal hunting
+
+```text
+Find the cheapest Steam Deck deals under $15 with at least a Gold ProtonDB
+rating. Prefer games with active players and strong review scores. Return the
+top 5 by Deck Value Score with the Steam page and deal reference.
+```
+
+The agent calls `jet_elation--steam-deck-deals-and-players-hub` with:
+
+```json
+{
+  "mode": "top_deals",
+  "maxPriceUsd": 15,
+  "minProtonTier": "gold_plus",
+  "maxResults": 5
+}
+```
+
+Then it reads `deckValueScore`, `protonDbTier`, `concurrentPlayers`, `steamPositivePct`, `steamStoreUrl`, and `cheapSharkRedirectUrl` from each record.
+
 ---
 
 ## REST API, SDK, and native tool calling
@@ -166,7 +220,7 @@ Full examples, retries, and cost caps: [API.md](API.md).
 The hosted endpoint is Streamable HTTP and OAuth-first. One URL:
 
 ```text
-https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor,jet_elation/cc0-public-domain-museum-art-hub
+https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/multichain-public-rpc-benchmarker,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor,jet_elation/cc0-public-domain-museum-art-hub,jet_elation/global-business-day-fx-settlement,jet_elation/steam-deck-deals-and-players-hub,jet_elation/uav-drone-preflight-weather-gps-safety
 ```
 
 | Client | Setup |
@@ -191,7 +245,7 @@ VS Code uses a `servers` key, not `mcpServers`:
   "servers": {
     "jet-elation-ai-tools": {
       "type": "http",
-      "url": "https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor,jet_elation/cc0-public-domain-museum-art-hub"
+      "url": "https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/multichain-public-rpc-benchmarker,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor,jet_elation/cc0-public-domain-museum-art-hub,jet_elation/global-business-day-fx-settlement,jet_elation/steam-deck-deals-and-players-hub,jet_elation/uav-drone-preflight-weather-gps-safety"
     }
   }
 }
@@ -212,7 +266,7 @@ For clients that cannot use a remote MCP server:
         "-y",
         "@apify/actors-mcp-server@latest",
         "--tools",
-        "jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor,jet_elation/cc0-public-domain-museum-art-hub"
+        "jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor,jet_elation/cc0-public-domain-museum-art-hub,jet_elation/global-business-day-fx-settlement,jet_elation/steam-deck-deals-and-players-hub"
       ],
       "env": {
         "APIFY_TOKEN": "YOUR_APIFY_TOKEN"
@@ -229,12 +283,13 @@ For clients that cannot use a remote MCP server:
 - Every Actor is **pay-per-event**. The agent should state the pricing model and a cost estimate before the first paid run of a session.
 - Limit work with the Actor's own input (`maxResults`, `maxItems`, `candidateNames`, etc.). Those fields control how much work is done.
 - Limit the bill with `maxTotalChargeUsd` in `callOptions` when using `call-actor`, or as a query parameter on the REST run endpoints. It is not an Actor input field.
-- All six public Actors use **limited permissions**. None requires a browser, proxy, or API key for its upstream data sources.
-- All six public tools are **read-only**. They never write to upstream services, sign transactions, register domains, or send alerts.
-- Some MCP clients show Actor tools as **destructive** because the hosted Apify MCP server uses a conservative default for all Actor tools. For these six Actors that hint is not accurate; approve the specific tool after reviewing its input.
+- All nine public Actors use **limited permissions**. None requires a browser, proxy, or API key for its upstream data sources.
+- All ten public tools are **read-only**. They never write to upstream services, sign transactions, register domains, or send alerts.
+- Some MCP clients show Actor tools as **destructive** because the hosted Apify MCP server uses a conservative default for all Actor tools. For these ten Actors that hint is not accurate; approve the specific tool after reviewing its input.
 - Autonomous agents can use **Apify AGI prepaid tokens** (agentic payments) with the hosted MCP server, as long as the Actors keep limited permissions. The client's cost approval or auto-approve policy still applies.
 - Token safety output is **not financial advice** and is not a formal smart-contract audit.
 - Museum art records are CC0, but always verify the source page before commercial use.
+- Steam prices, player counts, review totals, and ProtonDB tiers are point-in-time data; verify the store page before buying.
 
 ---
 
@@ -248,6 +303,8 @@ Agents can also find the Actors through the Apify MCP `search-actors` tool. Usef
 - `supply chain risk`, `earthquake`, `flood`, `natural disaster`
 - `startup name`, `domain availability`, `brand name checker`
 - `public domain art`, `CC0 art`, `met museum`, `cleveland museum`, `art institute chicago`, `print on demand`
+- `business day`, `T+2 settlement`, `joint business day`, `ECB FX`, `holiday calendar`, `payment settlement`
+- `Steam Deck deals`, `steam deal`, `ProtonDB`, `game price`, `player count`, `Deck compatibility`
 
 Actor markdown pages:
 
@@ -257,11 +314,13 @@ Actor markdown pages:
 - https://apify.com/jet_elation/global-hazard-supply-chain-radar.md
 - https://apify.com/jet_elation/startup-brand-domain-registry-auditor.md
 - https://apify.com/jet_elation/cc0-public-domain-museum-art-hub.md
+- https://apify.com/jet_elation/global-business-day-fx-settlement.md
+- https://apify.com/jet_elation/steam-deck-deals-and-players-hub.md
 
 Directory and registry status:
 
-- **Official MCP Registry:** [published 1.1.0](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.Matsuda681/jet-elation-ai-tools)
-- **LobeHub:** [published 0.26.0](https://lobehub.com/mcp/matsuda681-jet-elation-ai-tools)
+- **Official MCP Registry:** [published 1.2.0](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.Matsuda681/jet-elation-ai-tools)
+- **LobeHub:** [published 0.27.0](https://lobehub.com/mcp/matsuda681-jet-elation-ai-tools)
 - **Cursor Directory:** [Add to Cursor](https://cursor.directory/plugins/jet-elation-ai-tools)
 - **mcpservers.org:** [listed](https://mcpservers.org/servers/matsuda681/jet-elation-ai-tools)
 - **Cline:** [submission #4302 pending](https://github.com/cline/mcp-marketplace/issues/4302)

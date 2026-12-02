@@ -151,7 +151,10 @@ $actors = @(
     'unified-svg-icons-and-brand-logos',
     'global-hazard-supply-chain-radar',
     'startup-brand-domain-registry-auditor',
-    'cc0-public-domain-museum-art-hub'
+    'cc0-public-domain-museum-art-hub',
+    'global-business-day-fx-settlement',
+    'steam-deck-deals-and-players-hub',
+    'multichain-public-rpc-benchmarker'
 )
 
 foreach ($actor in $actors) {

@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-02T09:41:36.986Z",
-  "note": "Native tool schemas generated from each Actor's public OpenAPI spec. All six tools are read-only and pay-per-event.",
+  "generatedAt": "2026-12-02T13:06:25.369Z",
+  "note": "Native tool schemas generated from each Actor's public OpenAPI spec. All tools are read-only and pay-per-event.",
   "openai": [
     {
       "type": "function",
@@ -144,6 +144,85 @@
               "title": "Use offline mock data",
               "type": "boolean",
               "description": "Use bundled DEX Screener, GoPlus, and RugCheck fixtures instead of making network requests. Normalization, scoring, dataset writes, and pay-per-event charging still run. Useful for local development, CI, and MCP integration tests.",
+              "default": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "benchmark_evm_rpc",
+        "description": "Benchmark public EVM RPC endpoints from chainid.network and custom URLs. Measure latency, ChainID, block lag, gas price, and archive support, then rank the best RPC for Ethereum, Base, Arbitrum, BSC, Polygon, Optimism, and other EVM chains. Read-only; pay-per-event.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "chainIds": {
+              "title": "Chain IDs",
+              "minItems": 1,
+              "maxItems": 50,
+              "uniqueItems": true,
+              "type": "array",
+              "description": "EVM chain IDs to benchmark from https://chainid.network/chains.json. Defaults to Ethereum (1), Base (8453), and Arbitrum (42161). Add BSC (56), Polygon (137), Optimism (10), or any other chain present in the catalog. The catalog is downloaded once per run with a 15-second timeout.",
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "default": [
+                1,
+                8453,
+                42161
+              ]
+            },
+            "customRpcUrls": {
+              "title": "Custom RPC URLs",
+              "maxItems": 50,
+              "type": "array",
+              "description": "Extra HTTPS RPC endpoints to benchmark alongside the catalog. Each URL is probed with eth_chainId and associated with the chain it actually reports, so it can add a chain that is not listed in chainIds. WebSocket URLs, HTTP URLs, API-key placeholders (for example ${INFURA_API_KEY}), and localhost/private-network URLs are rejected and listed in SUMMARY.",
+              "items": {
+                "type": "string",
+                "maxLength": 2048
+              }
+            },
+            "onlyAlive": {
+              "title": "Return only live, matching endpoints",
+              "type": "boolean",
+              "description": "When enabled (recommended), only endpoints that answer both eth_chainId and eth_blockNumber and report the expected ChainID are written to the dataset and charged. Dead endpoints and ChainID mismatches are kept in SUMMARY diagnostics for free. Disable to receive dead/mismatched rows as free diagnostic records; they are never ranked or charged.",
+              "default": true
+            },
+            "checkArchive": {
+              "title": "Check archive-node support",
+              "type": "boolean",
+              "description": "Send eth_getBalance for the zero address at block 0x1. A valid hex balance marks the endpoint as a likely archive node. This is a fast heuristic, not a formal archive guarantee: some providers use partial history or routing that can pass or fail this probe.",
+              "default": true
+            },
+            "includeGasPrice": {
+              "title": "Include gas price",
+              "type": "boolean",
+              "description": "Call eth_gasPrice on live, ChainID-matched endpoints and convert the hex result to Gwei. Disable for a faster, cheaper probe or for chains where a legacy gas price is not meaningful.",
+              "default": true
+            },
+            "timeoutMs": {
+              "title": "Per-request timeout (ms)",
+              "minimum": 1000,
+              "maximum": 15000,
+              "type": "integer",
+              "description": "Hard timeout for each JSON-RPC HTTP request, from 1000 to 15000 ms. A shorter timeout finds the fastest responders; a longer timeout gives slow public nodes a chance to answer. The catalog download has its own fixed 15-second timeout.",
+              "default": 4000
+            },
+            "maxRpcsPerChain": {
+              "title": "Maximum catalog RPCs per chain",
+              "minimum": 1,
+              "maximum": 50,
+              "type": "integer",
+              "description": "Maximum number of clean HTTPS endpoints selected from the chainid.network catalog for each requested chain, from 1 to 50. Custom RPC URLs are explicit additions and are always tested even when this catalog cap is reached. Endpoints are probed with at most 10 concurrent requests per chain.",
+              "default": 20
+            },
+            "useMockData": {
+              "title": "Use offline mock data",
+              "type": "boolean",
+              "description": "Run the complete benchmark pipeline against fixtures/mock_data.json without making any external network requests. Catalog filtering, batch fallback, ChainID checks, ranking, dataset writes, and pay-per-event charging all run normally. Use for CI, demos, and billing tests.",
               "default": false
             }
           }
@@ -507,6 +586,342 @@
           }
         }
       }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "calculate_business_days_fx",
+        "description": "Calculate joint business days across up to 20 countries, the common T+N settlement date, UTC business-hour overlap, and official ECB FX conversions. Returns a summary plus an auditable daily holiday/weekend breakdown. Read-only; pay-per-event. Use for cross-border payments, treasury, payroll, and settlement scheduling.",
+        "parameters": {
+          "type": "object",
+          "required": [
+            "countryCodes"
+          ],
+          "properties": {
+            "mode": {
+              "title": "Calculation mode",
+              "enum": [
+                "settlement_and_calendar"
+              ],
+              "type": "string",
+              "description": "The calculation mode. settlement_and_calendar returns the joint-business-day calendar, T+N settlement date, UTC overlap window, and FX conversion.",
+              "default": "settlement_and_calendar"
+            },
+            "countryCodes": {
+              "title": "Country codes",
+              "minItems": 1,
+              "maxItems": 20,
+              "uniqueItems": true,
+              "type": "array",
+              "description": "ISO 3166-1 alpha-2 codes for the countries that must all be open on the same day. Up to 20. Examples: JP, US, GB, DE, SG, AE. Regional holidays are excluded by default.",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z]{2}$",
+                "minLength": 2,
+                "maxLength": 2
+              }
+            },
+            "startDate": {
+              "title": "Start date (trade date T)",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "type": "string",
+              "description": "Trade date in YYYY-MM-DD format. Leave empty to use today's UTC date. A past date requests that date's ECB rate; today or a future date uses the latest ECB rate."
+            },
+            "horizonDays": {
+              "title": "Calendar horizon (days)",
+              "minimum": 1,
+              "maximum": 365,
+              "type": "integer",
+              "description": "Number of calendar days to evaluate, including the start date. Range: 1 to 365. Default: 14. The T+N settlement date may fall after this window.",
+              "default": 14
+            },
+            "settlementOffsetDays": {
+              "title": "Settlement offset (business days)",
+              "minimum": 0,
+              "maximum": 30,
+              "type": "integer",
+              "description": "Count forward this many joint business days after the trade date. T+2 is the default. T+0 returns the start date. Range: 0 to 30.",
+              "default": 2
+            },
+            "weekendDays": {
+              "title": "Weekend days",
+              "minItems": 0,
+              "maxItems": 7,
+              "uniqueItems": true,
+              "type": "array",
+              "description": "Day numbers treated as weekend: 0=Sunday, 1=Monday, ... 6=Saturday. Default [0,6]. Use [5,6] for Friday/Saturday weekends in parts of the Middle East.",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 6
+              },
+              "default": [
+                0,
+                6
+              ]
+            },
+            "includeRegionalHolidays": {
+              "title": "Include regional holidays",
+              "type": "boolean",
+              "description": "When false (default), only nationwide holidays are treated as non-working days: global === true or counties === null. When true, state-, province-, and county-specific holidays also block a day. Keep false for country-level settlement.",
+              "default": false
+            },
+            "includeDailyBreakdown": {
+              "title": "Write daily breakdown records",
+              "type": "boolean",
+              "description": "Write one dataset record per calendar day with weekend/holiday blockers and ignored regional holidays. When false, only the summary record is written.",
+              "default": true
+            },
+            "baseCurrency": {
+              "title": "Base currency",
+              "pattern": "^[A-Za-z]{3}$",
+              "type": "string",
+              "description": "Three-letter ISO 4217 base currency. Default USD. Must be an ECB/Frankfurter reference currency for FX conversion.",
+              "default": "USD"
+            },
+            "targetCurrencies": {
+              "title": "Target currencies",
+              "minItems": 0,
+              "maxItems": 20,
+              "uniqueItems": true,
+              "type": "array",
+              "description": "Three-letter ISO 4217 target currencies. Default JPY, EUR, GBP. ECB-supported currencies return an official rate and convertedAmount; unsupported currencies (for example AED or SAR) return null with a clear fxUnavailableReason.",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z]{3}$",
+                "minLength": 3,
+                "maxLength": 3
+              },
+              "default": [
+                "JPY",
+                "EUR",
+                "GBP"
+              ]
+            },
+            "amountToConvert": {
+              "title": "Amount to convert",
+              "minimum": 0,
+              "maximum": 1000000000000000,
+              "type": "number",
+              "description": "Amount in the base currency. Default 1000. The result for each supported currency is amountToConvert multiplied by the ECB rate.",
+              "default": 1000
+            },
+            "businessHoursStartLocal": {
+              "title": "Local business hours start",
+              "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+              "type": "string",
+              "description": "Local opening time in 24-hour HH:MM format. Default 09:00.",
+              "default": "09:00"
+            },
+            "businessHoursEndLocal": {
+              "title": "Local business hours end",
+              "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+              "type": "string",
+              "description": "Local closing time in 24-hour HH:MM format. Default 17:00.",
+              "default": "17:00"
+            },
+            "timezoneOverrides": {
+              "title": "Timezone overrides",
+              "type": "object",
+              "description": "Optional map of country code to fixed UTC offset, for countries with several time zones or for choosing a representative business zone. Example: {\"US\":\"UTC-05:00\",\"AU\":\"UTC+10:00\"}. When omitted, the first REST Countries offset or the built-in fallback is used.",
+              "default": {}
+            },
+            "useMockData": {
+              "title": "Use offline mock data",
+              "type": "boolean",
+              "description": "Use fixtures/mock_data.json and make no external network requests. The full calendar, settlement, FX, dataset, and pay-per-event paths still run. Ideal for offline demos, CI, and billing tests.",
+              "default": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "search_steam_deck_deals",
+        "description": "Find the cheapest PC game deals with live Steam player counts, review scores, and ProtonDB Steam Deck compatibility. Returns one normalized record per game with a 0-100 Deck Value Score. Read-only; pay-per-event. Use for Steam Deck deal hunting, ProtonDB compatibility checks, and player-activity research.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "title": "Mode",
+              "enum": [
+                "top_deals",
+                "search"
+              ],
+              "type": "string",
+              "description": "`top_deals` scans the current CheapShark deal feed (Steam-only by default). `search` resolves a game title to a Steam AppID and returns its current best deal.",
+              "default": "top_deals"
+            },
+            "query": {
+              "title": "Game title",
+              "minLength": 1,
+              "maxLength": 200,
+              "type": "string",
+              "description": "Game title to search for when mode is `search`, for example `Hades`, `Hades II`, or `SteamWorld Dig 2`. Ignored in `top_deals` mode. Required when mode is `search`."
+            },
+            "maxPriceUsd": {
+              "title": "Maximum sale price (USD)",
+              "minimum": 0,
+              "maximum": 50,
+              "type": "number",
+              "description": "Maximum current sale price in US dollars. CheapShark supports an upper bound of $50 for its deal feed. Records above this price are excluded and are never charged.",
+              "default": 20
+            },
+            "onlySteamStore": {
+              "title": "Steam store only",
+              "type": "boolean",
+              "description": "In `top_deals`, query CheapShark with storeID=1 (Steam). In `search`, keep only titles that have a Steam AppID. Turn off to include GOG, Fanatical, Humble, and other CheapShark stores.",
+              "default": true
+            },
+            "minProtonTier": {
+              "title": "Minimum ProtonDB tier",
+              "enum": [
+                "any",
+                "silver_plus",
+                "gold_plus",
+                "platinum_only"
+              ],
+              "type": "string",
+              "description": "Exclude games below this ProtonDB compatibility tier. Filtered records are free. `silver_plus` includes platinum, gold, and silver; `gold_plus` includes platinum and gold; `platinum_only` includes platinum only.",
+              "default": "gold_plus"
+            },
+            "includeStoreMetadata": {
+              "title": "Include Steam store metadata",
+              "type": "boolean",
+              "description": "Fetch Steam appdetails for genres, categories, platforms, and the native Linux flag. This adds one polite request per game. If Steam rate-limits the detail call, the record is still returned with `genres: []` and the other data intact.",
+              "default": true
+            },
+            "maxResults": {
+              "title": "Maximum results",
+              "minimum": 1,
+              "maximum": 50,
+              "type": "integer",
+              "description": "Maximum number of enriched game records written to the dataset, from 1 to 50. Candidates are enriched first, then ranked by Deck Value Score. Pay-per-event charging occurs only for records actually written.",
+              "default": 20
+            },
+            "useMockData": {
+              "title": "Use offline mock data",
+              "type": "boolean",
+              "description": "Use cached CheapShark, Steam, and ProtonDB responses from `fixtures/mock_data.json` instead of making network requests. Useful for offline demos, CI, and pay-per-event tests. Filtering, scoring, dataset writes, and charging still run normally.",
+              "default": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "check_drone_flight_weather",
+        "description": "Get hourly GO/CAUTION/NO_GO drone flight safety for any coordinates from Open-Meteo winds at 10/80/120 m, gusts, rain, visibility, daylight, and NOAA Kp space weather. Returns risk factors and best continuous GO windows. Read-only; pay-per-event.",
+        "parameters": {
+          "type": "object",
+          "required": [
+            "locations"
+          ],
+          "properties": {
+            "locations": {
+              "title": "Flight locations",
+              "minItems": 1,
+              "maxItems": 50,
+              "type": "array",
+              "description": "One or more worksites, launch points, or flight corridors. Each item needs `name`, `lat` (WGS84), and `lon` (WGS84). The prefilled Tokyo Bay example can be replaced or extended. Each location is evaluated independently and gets its own best-flight-window summary.",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "title": "Location name",
+                    "type": "string",
+                    "description": "Human-readable label used in every dataset record and in the per-location SUMMARY.",
+                    "maxLength": 120
+                  },
+                  "lat": {
+                    "title": "Latitude",
+                    "type": "number",
+                    "description": "WGS84 latitude, -90 to 90.",
+                    "minimum": -90,
+                    "maximum": 90
+                  },
+                  "lon": {
+                    "title": "Longitude",
+                    "type": "number",
+                    "description": "WGS84 longitude, -180 to 180.",
+                    "minimum": -180,
+                    "maximum": 180
+                  }
+                },
+                "required": [
+                  "name",
+                  "lat",
+                  "lon"
+                ],
+                "additionalProperties": false
+              },
+              "default": []
+            },
+            "forecastDays": {
+              "title": "Forecast days",
+              "minimum": 1,
+              "maximum": 7,
+              "type": "integer",
+              "description": "Number of forecast days per location, 1 to 7. Each day produces up to 24 hourly records per location. The default two-day window is enough for next-day flight planning and keeps pay-per-event costs predictable.",
+              "default": 2
+            },
+            "flightAltitudeMeters": {
+              "title": "Flight altitude (m AGL)",
+              "minimum": 10,
+              "maximum": 150,
+              "type": "integer",
+              "description": "Planned flight altitude above ground, 10 to 150 m. The Actor linearly interpolates between Open-Meteo wind_speed_10m, wind_speed_80m, and wind_speed_120m at this height. Wind direction is interpolated circularly.",
+              "default": 80
+            },
+            "maxWindMs": {
+              "title": "Maximum sustained wind (m/s)",
+              "minimum": 0.1,
+              "maximum": 60,
+              "type": "number",
+              "description": "Aircraft or operation wind limit in m/s. Effective wind above this value is NO_GO; 75%-100% of this value is CAUTION. Default 10 m/s (about 19.4 kt or 36 km/h).",
+              "default": 10
+            },
+            "maxGustMs": {
+              "title": "Maximum gust (m/s)",
+              "minimum": 0.1,
+              "maximum": 80,
+              "type": "number",
+              "description": "Aircraft or operation gust limit in m/s, compared with Open-Meteo wind_gusts_10m. Gusts above this value are NO_GO; 75%-100% of this value is CAUTION. Default 13 m/s (about 25.3 kt or 46.8 km/h).",
+              "default": 13
+            },
+            "minVisibilityMeters": {
+              "title": "Minimum visibility (m)",
+              "minimum": 100,
+              "maximum": 100000,
+              "type": "integer",
+              "description": "Visibility below this value is NO_GO. Default 3000 m. Open-Meteo visibility is returned in metres.",
+              "default": 3000
+            },
+            "allowNightFlight": {
+              "title": "Allow night flight",
+              "type": "boolean",
+              "description": "When false (default), hourly slots before sunrise or at/after sunset are NO_GO. When true, daylight is not used as a flight restriction, but sunrise, sunset, night, and golden-hour fields are still returned.",
+              "default": false
+            },
+            "onlyGoWindows": {
+              "title": "Only write GO hours",
+              "type": "boolean",
+              "description": "When true, only hourly slots with flightStatus GO are written to the dataset and charged. CAUTION and NO_GO hours still appear in the SUMMARY counts and still break best-flight windows. Use it for a low-cost 'when can I fly?' feed; bad-weather days can return zero records and zero charges.",
+              "default": false
+            },
+            "useMockData": {
+              "title": "Use offline mock data",
+              "type": "boolean",
+              "description": "Run against `fixtures/mock_data.json` with no external network requests. Weather normalization, altitude interpolation, NOAA object/table parsing, flight rules, best windows, dataset writes, and pay-per-event charging still execute. Recommended for CI, MCP demos, and cost-free wiring tests.",
+              "default": false
+            }
+          }
+        }
+      }
     }
   ],
   "anthropic": [
@@ -647,6 +1062,82 @@
             "title": "Use offline mock data",
             "type": "boolean",
             "description": "Use bundled DEX Screener, GoPlus, and RugCheck fixtures instead of making network requests. Normalization, scoring, dataset writes, and pay-per-event charging still run. Useful for local development, CI, and MCP integration tests.",
+            "default": false
+          }
+        }
+      }
+    },
+    {
+      "name": "benchmark_evm_rpc",
+      "description": "Benchmark public EVM RPC endpoints from chainid.network and custom URLs. Measure latency, ChainID, block lag, gas price, and archive support, then rank the best RPC for Ethereum, Base, Arbitrum, BSC, Polygon, Optimism, and other EVM chains. Read-only; pay-per-event.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "chainIds": {
+            "title": "Chain IDs",
+            "minItems": 1,
+            "maxItems": 50,
+            "uniqueItems": true,
+            "type": "array",
+            "description": "EVM chain IDs to benchmark from https://chainid.network/chains.json. Defaults to Ethereum (1), Base (8453), and Arbitrum (42161). Add BSC (56), Polygon (137), Optimism (10), or any other chain present in the catalog. The catalog is downloaded once per run with a 15-second timeout.",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "default": [
+              1,
+              8453,
+              42161
+            ]
+          },
+          "customRpcUrls": {
+            "title": "Custom RPC URLs",
+            "maxItems": 50,
+            "type": "array",
+            "description": "Extra HTTPS RPC endpoints to benchmark alongside the catalog. Each URL is probed with eth_chainId and associated with the chain it actually reports, so it can add a chain that is not listed in chainIds. WebSocket URLs, HTTP URLs, API-key placeholders (for example ${INFURA_API_KEY}), and localhost/private-network URLs are rejected and listed in SUMMARY.",
+            "items": {
+              "type": "string",
+              "maxLength": 2048
+            }
+          },
+          "onlyAlive": {
+            "title": "Return only live, matching endpoints",
+            "type": "boolean",
+            "description": "When enabled (recommended), only endpoints that answer both eth_chainId and eth_blockNumber and report the expected ChainID are written to the dataset and charged. Dead endpoints and ChainID mismatches are kept in SUMMARY diagnostics for free. Disable to receive dead/mismatched rows as free diagnostic records; they are never ranked or charged.",
+            "default": true
+          },
+          "checkArchive": {
+            "title": "Check archive-node support",
+            "type": "boolean",
+            "description": "Send eth_getBalance for the zero address at block 0x1. A valid hex balance marks the endpoint as a likely archive node. This is a fast heuristic, not a formal archive guarantee: some providers use partial history or routing that can pass or fail this probe.",
+            "default": true
+          },
+          "includeGasPrice": {
+            "title": "Include gas price",
+            "type": "boolean",
+            "description": "Call eth_gasPrice on live, ChainID-matched endpoints and convert the hex result to Gwei. Disable for a faster, cheaper probe or for chains where a legacy gas price is not meaningful.",
+            "default": true
+          },
+          "timeoutMs": {
+            "title": "Per-request timeout (ms)",
+            "minimum": 1000,
+            "maximum": 15000,
+            "type": "integer",
+            "description": "Hard timeout for each JSON-RPC HTTP request, from 1000 to 15000 ms. A shorter timeout finds the fastest responders; a longer timeout gives slow public nodes a chance to answer. The catalog download has its own fixed 15-second timeout.",
+            "default": 4000
+          },
+          "maxRpcsPerChain": {
+            "title": "Maximum catalog RPCs per chain",
+            "minimum": 1,
+            "maximum": 50,
+            "type": "integer",
+            "description": "Maximum number of clean HTTPS endpoints selected from the chainid.network catalog for each requested chain, from 1 to 50. Custom RPC URLs are explicit additions and are always tested even when this catalog cap is reached. Endpoints are probed with at most 10 concurrent requests per chain.",
+            "default": 20
+          },
+          "useMockData": {
+            "title": "Use offline mock data",
+            "type": "boolean",
+            "description": "Run the complete benchmark pipeline against fixtures/mock_data.json without making any external network requests. Catalog filtering, batch fallback, ChainID checks, ranking, dataset writes, and pay-per-event charging all run normally. Use for CI, demos, and billing tests.",
             "default": false
           }
         }
@@ -997,6 +1488,333 @@
           }
         }
       }
+    },
+    {
+      "name": "calculate_business_days_fx",
+      "description": "Calculate joint business days across up to 20 countries, the common T+N settlement date, UTC business-hour overlap, and official ECB FX conversions. Returns a summary plus an auditable daily holiday/weekend breakdown. Read-only; pay-per-event. Use for cross-border payments, treasury, payroll, and settlement scheduling.",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "countryCodes"
+        ],
+        "properties": {
+          "mode": {
+            "title": "Calculation mode",
+            "enum": [
+              "settlement_and_calendar"
+            ],
+            "type": "string",
+            "description": "The calculation mode. settlement_and_calendar returns the joint-business-day calendar, T+N settlement date, UTC overlap window, and FX conversion.",
+            "default": "settlement_and_calendar"
+          },
+          "countryCodes": {
+            "title": "Country codes",
+            "minItems": 1,
+            "maxItems": 20,
+            "uniqueItems": true,
+            "type": "array",
+            "description": "ISO 3166-1 alpha-2 codes for the countries that must all be open on the same day. Up to 20. Examples: JP, US, GB, DE, SG, AE. Regional holidays are excluded by default.",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z]{2}$",
+              "minLength": 2,
+              "maxLength": 2
+            }
+          },
+          "startDate": {
+            "title": "Start date (trade date T)",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string",
+            "description": "Trade date in YYYY-MM-DD format. Leave empty to use today's UTC date. A past date requests that date's ECB rate; today or a future date uses the latest ECB rate."
+          },
+          "horizonDays": {
+            "title": "Calendar horizon (days)",
+            "minimum": 1,
+            "maximum": 365,
+            "type": "integer",
+            "description": "Number of calendar days to evaluate, including the start date. Range: 1 to 365. Default: 14. The T+N settlement date may fall after this window.",
+            "default": 14
+          },
+          "settlementOffsetDays": {
+            "title": "Settlement offset (business days)",
+            "minimum": 0,
+            "maximum": 30,
+            "type": "integer",
+            "description": "Count forward this many joint business days after the trade date. T+2 is the default. T+0 returns the start date. Range: 0 to 30.",
+            "default": 2
+          },
+          "weekendDays": {
+            "title": "Weekend days",
+            "minItems": 0,
+            "maxItems": 7,
+            "uniqueItems": true,
+            "type": "array",
+            "description": "Day numbers treated as weekend: 0=Sunday, 1=Monday, ... 6=Saturday. Default [0,6]. Use [5,6] for Friday/Saturday weekends in parts of the Middle East.",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 6
+            },
+            "default": [
+              0,
+              6
+            ]
+          },
+          "includeRegionalHolidays": {
+            "title": "Include regional holidays",
+            "type": "boolean",
+            "description": "When false (default), only nationwide holidays are treated as non-working days: global === true or counties === null. When true, state-, province-, and county-specific holidays also block a day. Keep false for country-level settlement.",
+            "default": false
+          },
+          "includeDailyBreakdown": {
+            "title": "Write daily breakdown records",
+            "type": "boolean",
+            "description": "Write one dataset record per calendar day with weekend/holiday blockers and ignored regional holidays. When false, only the summary record is written.",
+            "default": true
+          },
+          "baseCurrency": {
+            "title": "Base currency",
+            "pattern": "^[A-Za-z]{3}$",
+            "type": "string",
+            "description": "Three-letter ISO 4217 base currency. Default USD. Must be an ECB/Frankfurter reference currency for FX conversion.",
+            "default": "USD"
+          },
+          "targetCurrencies": {
+            "title": "Target currencies",
+            "minItems": 0,
+            "maxItems": 20,
+            "uniqueItems": true,
+            "type": "array",
+            "description": "Three-letter ISO 4217 target currencies. Default JPY, EUR, GBP. ECB-supported currencies return an official rate and convertedAmount; unsupported currencies (for example AED or SAR) return null with a clear fxUnavailableReason.",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z]{3}$",
+              "minLength": 3,
+              "maxLength": 3
+            },
+            "default": [
+              "JPY",
+              "EUR",
+              "GBP"
+            ]
+          },
+          "amountToConvert": {
+            "title": "Amount to convert",
+            "minimum": 0,
+            "maximum": 1000000000000000,
+            "type": "number",
+            "description": "Amount in the base currency. Default 1000. The result for each supported currency is amountToConvert multiplied by the ECB rate.",
+            "default": 1000
+          },
+          "businessHoursStartLocal": {
+            "title": "Local business hours start",
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+            "type": "string",
+            "description": "Local opening time in 24-hour HH:MM format. Default 09:00.",
+            "default": "09:00"
+          },
+          "businessHoursEndLocal": {
+            "title": "Local business hours end",
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+            "type": "string",
+            "description": "Local closing time in 24-hour HH:MM format. Default 17:00.",
+            "default": "17:00"
+          },
+          "timezoneOverrides": {
+            "title": "Timezone overrides",
+            "type": "object",
+            "description": "Optional map of country code to fixed UTC offset, for countries with several time zones or for choosing a representative business zone. Example: {\"US\":\"UTC-05:00\",\"AU\":\"UTC+10:00\"}. When omitted, the first REST Countries offset or the built-in fallback is used.",
+            "default": {}
+          },
+          "useMockData": {
+            "title": "Use offline mock data",
+            "type": "boolean",
+            "description": "Use fixtures/mock_data.json and make no external network requests. The full calendar, settlement, FX, dataset, and pay-per-event paths still run. Ideal for offline demos, CI, and billing tests.",
+            "default": false
+          }
+        }
+      }
+    },
+    {
+      "name": "search_steam_deck_deals",
+      "description": "Find the cheapest PC game deals with live Steam player counts, review scores, and ProtonDB Steam Deck compatibility. Returns one normalized record per game with a 0-100 Deck Value Score. Read-only; pay-per-event. Use for Steam Deck deal hunting, ProtonDB compatibility checks, and player-activity research.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "title": "Mode",
+            "enum": [
+              "top_deals",
+              "search"
+            ],
+            "type": "string",
+            "description": "`top_deals` scans the current CheapShark deal feed (Steam-only by default). `search` resolves a game title to a Steam AppID and returns its current best deal.",
+            "default": "top_deals"
+          },
+          "query": {
+            "title": "Game title",
+            "minLength": 1,
+            "maxLength": 200,
+            "type": "string",
+            "description": "Game title to search for when mode is `search`, for example `Hades`, `Hades II`, or `SteamWorld Dig 2`. Ignored in `top_deals` mode. Required when mode is `search`."
+          },
+          "maxPriceUsd": {
+            "title": "Maximum sale price (USD)",
+            "minimum": 0,
+            "maximum": 50,
+            "type": "number",
+            "description": "Maximum current sale price in US dollars. CheapShark supports an upper bound of $50 for its deal feed. Records above this price are excluded and are never charged.",
+            "default": 20
+          },
+          "onlySteamStore": {
+            "title": "Steam store only",
+            "type": "boolean",
+            "description": "In `top_deals`, query CheapShark with storeID=1 (Steam). In `search`, keep only titles that have a Steam AppID. Turn off to include GOG, Fanatical, Humble, and other CheapShark stores.",
+            "default": true
+          },
+          "minProtonTier": {
+            "title": "Minimum ProtonDB tier",
+            "enum": [
+              "any",
+              "silver_plus",
+              "gold_plus",
+              "platinum_only"
+            ],
+            "type": "string",
+            "description": "Exclude games below this ProtonDB compatibility tier. Filtered records are free. `silver_plus` includes platinum, gold, and silver; `gold_plus` includes platinum and gold; `platinum_only` includes platinum only.",
+            "default": "gold_plus"
+          },
+          "includeStoreMetadata": {
+            "title": "Include Steam store metadata",
+            "type": "boolean",
+            "description": "Fetch Steam appdetails for genres, categories, platforms, and the native Linux flag. This adds one polite request per game. If Steam rate-limits the detail call, the record is still returned with `genres: []` and the other data intact.",
+            "default": true
+          },
+          "maxResults": {
+            "title": "Maximum results",
+            "minimum": 1,
+            "maximum": 50,
+            "type": "integer",
+            "description": "Maximum number of enriched game records written to the dataset, from 1 to 50. Candidates are enriched first, then ranked by Deck Value Score. Pay-per-event charging occurs only for records actually written.",
+            "default": 20
+          },
+          "useMockData": {
+            "title": "Use offline mock data",
+            "type": "boolean",
+            "description": "Use cached CheapShark, Steam, and ProtonDB responses from `fixtures/mock_data.json` instead of making network requests. Useful for offline demos, CI, and pay-per-event tests. Filtering, scoring, dataset writes, and charging still run normally.",
+            "default": false
+          }
+        }
+      }
+    },
+    {
+      "name": "check_drone_flight_weather",
+      "description": "Get hourly GO/CAUTION/NO_GO drone flight safety for any coordinates from Open-Meteo winds at 10/80/120 m, gusts, rain, visibility, daylight, and NOAA Kp space weather. Returns risk factors and best continuous GO windows. Read-only; pay-per-event.",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "locations"
+        ],
+        "properties": {
+          "locations": {
+            "title": "Flight locations",
+            "minItems": 1,
+            "maxItems": 50,
+            "type": "array",
+            "description": "One or more worksites, launch points, or flight corridors. Each item needs `name`, `lat` (WGS84), and `lon` (WGS84). The prefilled Tokyo Bay example can be replaced or extended. Each location is evaluated independently and gets its own best-flight-window summary.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "title": "Location name",
+                  "type": "string",
+                  "description": "Human-readable label used in every dataset record and in the per-location SUMMARY.",
+                  "maxLength": 120
+                },
+                "lat": {
+                  "title": "Latitude",
+                  "type": "number",
+                  "description": "WGS84 latitude, -90 to 90.",
+                  "minimum": -90,
+                  "maximum": 90
+                },
+                "lon": {
+                  "title": "Longitude",
+                  "type": "number",
+                  "description": "WGS84 longitude, -180 to 180.",
+                  "minimum": -180,
+                  "maximum": 180
+                }
+              },
+              "required": [
+                "name",
+                "lat",
+                "lon"
+              ],
+              "additionalProperties": false
+            },
+            "default": []
+          },
+          "forecastDays": {
+            "title": "Forecast days",
+            "minimum": 1,
+            "maximum": 7,
+            "type": "integer",
+            "description": "Number of forecast days per location, 1 to 7. Each day produces up to 24 hourly records per location. The default two-day window is enough for next-day flight planning and keeps pay-per-event costs predictable.",
+            "default": 2
+          },
+          "flightAltitudeMeters": {
+            "title": "Flight altitude (m AGL)",
+            "minimum": 10,
+            "maximum": 150,
+            "type": "integer",
+            "description": "Planned flight altitude above ground, 10 to 150 m. The Actor linearly interpolates between Open-Meteo wind_speed_10m, wind_speed_80m, and wind_speed_120m at this height. Wind direction is interpolated circularly.",
+            "default": 80
+          },
+          "maxWindMs": {
+            "title": "Maximum sustained wind (m/s)",
+            "minimum": 0.1,
+            "maximum": 60,
+            "type": "number",
+            "description": "Aircraft or operation wind limit in m/s. Effective wind above this value is NO_GO; 75%-100% of this value is CAUTION. Default 10 m/s (about 19.4 kt or 36 km/h).",
+            "default": 10
+          },
+          "maxGustMs": {
+            "title": "Maximum gust (m/s)",
+            "minimum": 0.1,
+            "maximum": 80,
+            "type": "number",
+            "description": "Aircraft or operation gust limit in m/s, compared with Open-Meteo wind_gusts_10m. Gusts above this value are NO_GO; 75%-100% of this value is CAUTION. Default 13 m/s (about 25.3 kt or 46.8 km/h).",
+            "default": 13
+          },
+          "minVisibilityMeters": {
+            "title": "Minimum visibility (m)",
+            "minimum": 100,
+            "maximum": 100000,
+            "type": "integer",
+            "description": "Visibility below this value is NO_GO. Default 3000 m. Open-Meteo visibility is returned in metres.",
+            "default": 3000
+          },
+          "allowNightFlight": {
+            "title": "Allow night flight",
+            "type": "boolean",
+            "description": "When false (default), hourly slots before sunrise or at/after sunset are NO_GO. When true, daylight is not used as a flight restriction, but sunrise, sunset, night, and golden-hour fields are still returned.",
+            "default": false
+          },
+          "onlyGoWindows": {
+            "title": "Only write GO hours",
+            "type": "boolean",
+            "description": "When true, only hourly slots with flightStatus GO are written to the dataset and charged. CAUTION and NO_GO hours still appear in the SUMMARY counts and still break best-flight windows. Use it for a low-cost 'when can I fly?' feed; bad-weather days can return zero records and zero charges.",
+            "default": false
+          },
+          "useMockData": {
+            "title": "Use offline mock data",
+            "type": "boolean",
+            "description": "Run against `fixtures/mock_data.json` with no external network requests. Weather normalization, altitude interpolation, NOAA object/table parsing, flight rules, best windows, dataset writes, and pay-per-event charging still execute. Recommended for CI, MCP demos, and cost-free wiring tests.",
+            "default": false
+          }
+        }
+      }
     }
   ],
   "mcp": [
@@ -1015,6 +1833,14 @@
       "openapi": "https://api.apify.com/v2/acts/jet_elation~multichain-token-safety-auditor/builds/default/openapi.json",
       "store": "https://apify.com/jet_elation/multichain-token-safety-auditor",
       "docs": "https://apify.com/jet_elation/multichain-token-safety-auditor.md"
+    },
+    {
+      "actor": "jet_elation~multichain-public-rpc-benchmarker",
+      "tool": "jet_elation--multichain-public-rpc-benchmarker",
+      "function": "benchmark_evm_rpc",
+      "openapi": "https://api.apify.com/v2/acts/jet_elation~multichain-public-rpc-benchmarker/builds/default/openapi.json",
+      "store": "https://apify.com/jet_elation/multichain-public-rpc-benchmarker",
+      "docs": "https://apify.com/jet_elation/multichain-public-rpc-benchmarker.md"
     },
     {
       "actor": "jet_elation~unified-svg-icons-and-brand-logos",
@@ -1047,6 +1873,30 @@
       "openapi": "https://api.apify.com/v2/acts/jet_elation~cc0-public-domain-museum-art-hub/builds/default/openapi.json",
       "store": "https://apify.com/jet_elation/cc0-public-domain-museum-art-hub",
       "docs": "https://apify.com/jet_elation/cc0-public-domain-museum-art-hub.md"
+    },
+    {
+      "actor": "jet_elation~global-business-day-fx-settlement",
+      "tool": "jet_elation--global-business-day-fx-settlement",
+      "function": "calculate_business_days_fx",
+      "openapi": "https://api.apify.com/v2/acts/jet_elation~global-business-day-fx-settlement/builds/default/openapi.json",
+      "store": "https://apify.com/jet_elation/global-business-day-fx-settlement",
+      "docs": "https://apify.com/jet_elation/global-business-day-fx-settlement.md"
+    },
+    {
+      "actor": "jet_elation~steam-deck-deals-and-players-hub",
+      "tool": "jet_elation--steam-deck-deals-and-players-hub",
+      "function": "search_steam_deck_deals",
+      "openapi": "https://api.apify.com/v2/acts/jet_elation~steam-deck-deals-and-players-hub/builds/default/openapi.json",
+      "store": "https://apify.com/jet_elation/steam-deck-deals-and-players-hub",
+      "docs": "https://apify.com/jet_elation/steam-deck-deals-and-players-hub.md"
+    },
+    {
+      "actor": "jet_elation~uav-drone-preflight-weather-gps-safety",
+      "tool": "jet_elation--uav-drone-preflight-weather-gps-safety",
+      "function": "check_drone_flight_weather",
+      "openapi": "https://api.apify.com/v2/acts/jet_elation~uav-drone-preflight-weather-gps-safety/builds/default/openapi.json",
+      "store": "https://apify.com/jet_elation/uav-drone-preflight-weather-gps-safety",
+      "docs": "https://apify.com/jet_elation/uav-drone-preflight-weather-gps-safety.md"
     }
   ]
 }

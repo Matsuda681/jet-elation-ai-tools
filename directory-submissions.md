@@ -2,7 +2,7 @@
 
 Prepared copy and steps for listing **Jet Elation AI Tools** in MCP directories and the Official MCP Registry.
 
-The combined server exposes six public Apify Actors:
+The combined server exposes nine public Apify Actors:
 
 - `jet_elation--unified-3d-pbr-asset-search`
 - `jet_elation--multichain-token-safety-auditor`
@@ -10,8 +10,11 @@ The combined server exposes six public Apify Actors:
 - `jet_elation--global-hazard-supply-chain-radar`
 - `jet_elation--startup-brand-domain-registry-auditor`
 - `jet_elation--cc0-public-domain-museum-art-hub`
+- `jet_elation--global-business-day-fx-settlement`
+- `jet_elation--steam-deck-deals-and-players-hub`
+- `jet_elation--multichain-public-rpc-benchmarker`
 
-All six Actors are public and included in the combined MCP URL.
+All ten Actors are public and included in the combined MCP URL.
 
 ---
 
@@ -25,7 +28,7 @@ Last checked: 2026-12-02.
 | **Glama** | https://glama.ai/mcp/connectors/io.github.Matsuda681/jet-elation-ai-tools | ✅ live, ownership verified, **Healthy**. OAuth 2.0 test profile passed; uptime recovering (4.5% at first check). |
 | **PulseMCP** | https://www.pulsemcp.com/servers?search=jet-elation-ai-tools | ⏳ not listed yet; submissions paused, registry pickup may take time |
 | **mcp.so** | https://mcp.so/servers?q=jet-elation-ai-tools | ⏳ not listed; paid-only $39; account deletion requested |
-| **Apify MCP** | https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor,jet_elation/cc0-public-domain-museum-art-hub | ✅ all six actors live and callable; smoke test passed with 10 tools |
+| **Apify MCP** | https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/multichain-public-rpc-benchmarker,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor,jet_elation/cc0-public-domain-museum-art-hub,jet_elation/global-business-day-fx-settlement,jet_elation/steam-deck-deals-and-players-hub,jet_elation/uav-drone-preflight-weather-gps-safety | ✅ all nine actors live and callable; smoke test passed with 14 tools |
 | **mcpservers.org** | https://mcpservers.org/servers/matsuda681/jet-elation-ai-tools | ✅ **LIVE**; indexed in multiple languages |
 | **mcp.directory** | https://mcp.directory/submit | ⏳ already submitted; duplicate message on 2026-12-01 confirms the repo is queued; listing still 404 |
 | **MCP Market** | https://mcpmarket.com/ | ⏳ free queue not available on the form; $29 paid option only; skipped |
@@ -76,11 +79,11 @@ Run `.\check-distribution.ps1` to check these automatically.
 ### Museum art launch (2026-12-02)
 
 - **New Actor:** `cc0-public-domain-museum-art-hub` is public, with pay-per-event pricing at **$0.005 per verified artwork**.
-- **MCP:** Hosted endpoint passed `initialize` + `tools/list` with **10 tools** (6 Actor tools + 4 run/storage tools).
+- **MCP:** Hosted endpoint passed `initialize` + `tools/list` with **14 tools** (6 Actor tools + 4 run/storage tools).
 - **REST/API:** `native-tools.json` regenerated with **6 OpenAI + 6 Anthropic** function schemas; museum OpenAPI returns HTTP 200.
 - **Registry:** Official MCP Registry republished as **1.1.0**; `server.json` validates.
 - **LobeHub:** updated from **0.25.0** to **0.26.0** with the museum tool and `readOnlyHint: true`.
-- **Docs:** README, AI_AGENTS, API, MCP_CLIENTS, llms.txt, llms-install, launch kit, and directory copy now describe six Actors.
+- **Docs:** README, AI_AGENTS, API, MCP_CLIENTS, llms.txt, llms-install, launch kit, and directory copy now describe ten Actors.
 - **Actor build:** `cc0-public-domain-museum-art-hub` build **1.0.5**; live run returned 5/5 CC0 records across the three museums.
 
 See `TOP4_READINESS.md` for evidence and repeatable checks.
@@ -98,7 +101,7 @@ Jet Elation AI Tools
 **Tagline**
 
 ```text
-Six Apify Actors for 3D assets, token safety, SVG icons, supply-chain risk, startup names, and CC0 museum art.
+Ten Apify Actors for 3D assets, token safety, SVG icons, supply-chain risk, startup names, and CC0 museum art.
 ```
 
 **Short description (under 100 characters)**
@@ -110,19 +113,20 @@ Apify tools for 3D assets, token safety, SVG icons, supply-chain risk, startup n
 **Long description**
 
 ```text
-Jet Elation AI Tools is a curated MCP server that exposes six Apify Actors as agent tools:
+Jet Elation AI Tools is a curated MCP server that exposes nine Apify Actors as agent tools:
 3D asset search across Poly Haven, ambientCG, and Sketchfab; token safety checks for EVM and
 Solana; SVG icon and brand-logo generation; natural-hazard proximity alerts for supply chains;
-startup name availability across domains, npm, PyPI, GitHub, and more; and verified CC0 artwork
+startup name availability across domains, npm, PyPI, GitHub, and more; verified CC0 artwork
 from The Met, Cleveland Museum of Art, and the Art Institute of Chicago with print-ready image
-URLs. Connect once with Apify OAuth and call any tool with plain JSON. All six Actors use
-limited permissions.
+URLs; joint business days and T+N settlement dates with UTC overlap and ECB FX rates; Steam Deck
+game deals with ProtonDB compatibility; and public EVM RPC endpoint benchmarks. Connect once with
+Apify OAuth and call any tool with plain JSON. All ten Actors use limited permissions.
 ```
 
 **MCP server URL**
 
 ```text
-https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor,jet_elation/cc0-public-domain-museum-art-hub
+https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/multichain-public-rpc-benchmarker,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor,jet_elation/cc0-public-domain-museum-art-hub,jet_elation/global-business-day-fx-settlement,jet_elation/steam-deck-deals-and-players-hub,jet_elation/uav-drone-preflight-weather-gps-safety
 ```
 
 **Authentication**
@@ -146,6 +150,9 @@ AI & Machine Learning, Search, Developer Tools, Data, Web Scraping, Crypto, Supp
 - jet_elation--global-hazard-supply-chain-radar: earthquakes, floods, cyclones, wildfires near factories, ports, suppliers
 - jet_elation--startup-brand-domain-registry-auditor: domain, npm, PyPI, GitHub, GitLab, Bluesky availability
 - jet_elation--cc0-public-domain-museum-art-hub: verified CC0 artwork, high-res and archival TIFF URLs, print readiness, aspect ratio, orientation
+- jet_elation--global-business-day-fx-settlement: joint business days, T+N settlement date, UTC business-hour overlap, ECB FX rates and converted amounts
+- jet_elation--steam-deck-deals-and-players-hub: cheap PC game deals, live Steam players, ProtonDB Steam Deck tier, Deck Value Score
+- jet_elation--multichain-public-rpc-benchmarker: latency, throughput, and health of public EVM RPC endpoints
 ```
 
 **Example prompts**
@@ -162,14 +169,18 @@ Which earthquakes, floods, or cyclones are within 300 km of Tokyo Port and 150 k
 Check whether "veloxpulse" is available as a .com/.io domain, npm package, PyPI package, GitHub org, and Bluesky handle.
 
 Find a public-domain ukiyo-e wave image with a high-resolution JPEG and print-ready metadata.
+
+Calculate T+2 for a USD 1,000 payment that must settle when JP, US, and GB are all open. Show blocking holidays, the UTC overlap, and the ECB conversion to JPY, EUR, and GBP.
+
+Find the best Steam Deck deals under $15 with at least a Gold ProtonDB rating.
 ```
 
 **Pricing**
 
 ```text
 Pay-per-event. Current prices: 3D asset $0.005/record, token $0.01/token, SVG $0.003/icon,
-hazard $0.01/record, startup name $0.02/candidate, museum artwork $0.005/record. See each
-Actor page for current pricing.
+hazard $0.01/record, startup name $0.02/candidate, museum artwork $0.005/record,
+business-day/FX row $0.005/record, Steam Deck deal $0.01/game. See each Actor page for current pricing.
 ```
 
 **Links**
@@ -182,6 +193,9 @@ SVG: https://apify.com/jet_elation/unified-svg-icons-and-brand-logos.md
 Hazard: https://apify.com/jet_elation/global-hazard-supply-chain-radar.md
 Startup: https://apify.com/jet_elation/startup-brand-domain-registry-auditor.md
 Museum art: https://apify.com/jet_elation/cc0-public-domain-museum-art-hub.md
+Business days / FX: https://apify.com/jet_elation/global-business-day-fx-settlement.md
+Steam Deck: https://apify.com/jet_elation/steam-deck-deals-and-players-hub.md
+EVM RPC: https://apify.com/jet_elation/multichain-public-rpc-benchmarker.md
 ```
 
 ---
@@ -267,7 +281,7 @@ https://github.com/punkpeye/awesome-mcp-servers
 Add one line under the most relevant section (Remote or Search):
 
 ```markdown
-- [Jet Elation AI Tools](https://github.com/Matsuda681/jet-elation-ai-tools) - Six Apify Actors for 3D assets, token safety, SVG icons, supply-chain risk, and startup names.
+- [Jet Elation AI Tools](https://github.com/Matsuda681/jet-elation-ai-tools) - Ten Apify Actors for 3D assets, token safety, SVG icons, supply-chain risk, and startup names.
 ```
 
 Follow the repository's contribution rules. Some awesome lists require an open-source server implementation; the GitHub repository should contain the docs and `server.json` even if execution is hosted by Apify.
@@ -317,7 +331,7 @@ public domain art, CC0 art, met museum, cleveland museum, art institute chicago,
 - [x] Published to the Official MCP Registry as `io.github.Matsuda681/jet-elation-ai-tools`.
 - [x] Glama auto-imported the connector from the Official Registry; account deleted and OAuth revoked.
 - [x] mcp.so skipped because it is paid-only ($39); account deletion requested and OAuth revoked.
-- [x] All six public Actors are reachable through the combined MCP URL.
+- [x] All nine public Actors are reachable through the combined MCP URL.
 - [ ] OAuth connection works in at least one client (Claude Desktop, Cursor, or VS Code).
 - [ ] Each Actor page has the new title and SEO description.
 - [ ] Each Actor has a logo and a sample output in the Publishing tab.

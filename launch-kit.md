@@ -1,6 +1,6 @@
 # Jet Elation AI Tools — Launch Kit
 
-Ready-to-use copy for launching the six-Actor MCP server to AI-agent users.
+Ready-to-use copy for launching the ten-Actor MCP server to AI-agent users.
 
 The repo is prepared for GitHub account `Matsuda681`. Update the name if you publish under a different account.
 
@@ -20,7 +20,7 @@ I gave Claude and Cursor six new tools with one MCP connection:
 
 One URL, Apify OAuth, plain JSON.
 
-https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor,jet_elation/cc0-public-domain-museum-art-hub
+https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/multichain-public-rpc-benchmarker,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor,jet_elation/cc0-public-domain-museum-art-hub,jet_elation/global-business-day-fx-settlement,jet_elation/steam-deck-deals-and-players-hub,jet_elation/uav-drone-preflight-weather-gps-safety
 
 #MCP #AIAgents #Apify #BuildInPublic
 ```
@@ -77,7 +77,7 @@ So I packaged six Apify Actors behind one MCP endpoint:
 
 The combined MCP URL is:
 
-https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor,jet_elation/cc0-public-domain-museum-art-hub
+https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/multichain-public-rpc-benchmarker,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor,jet_elation/cc0-public-domain-museum-art-hub,jet_elation/global-business-day-fx-settlement,jet_elation/steam-deck-deals-and-players-hub,jet_elation/uav-drone-preflight-weather-gps-safety
 
 It uses Apify OAuth, returns structured JSON, and every Actor uses limited permissions. Pricing is pay-per-event.
 

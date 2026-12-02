@@ -7,7 +7,7 @@ This is a hosted remote MCP server. Add it to Cline as a remote MCP server:
   "mcpServers": {
     "jet-elation-ai-tools": {
       "type": "streamableHttp",
-      "url": "https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor,jet_elation/cc0-public-domain-museum-art-hub",
+      "url": "https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/multichain-public-rpc-benchmarker,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor,jet_elation/cc0-public-domain-museum-art-hub,jet_elation/global-business-day-fx-settlement,jet_elation/steam-deck-deals-and-players-hub,jet_elation/uav-drone-preflight-weather-gps-safety",
       "disabled": false,
       "autoApprove": []
     }
@@ -19,7 +19,7 @@ Set `type` to `streamableHttp` explicitly. Cline falls back to legacy SSE when t
 
 ```bash
 cline mcp add jet-elation \
-  "https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor,jet_elation/cc0-public-domain-museum-art-hub" \
+  "https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/multichain-public-rpc-benchmarker,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor,jet_elation/cc0-public-domain-museum-art-hub,jet_elation/global-business-day-fx-settlement,jet_elation/steam-deck-deals-and-players-hub,jet_elation/uav-drone-preflight-weather-gps-safety" \
   --transport streamableHttp --yes
 ```
 
@@ -33,6 +33,9 @@ On first connection, complete Apify OAuth. No API key is required for OAuth clie
 - `jet_elation--global-hazard-supply-chain-radar` — earthquakes, floods, cyclones, wildfires near factories, ports, suppliers
 - `jet_elation--startup-brand-domain-registry-auditor` — domain, npm, PyPI, GitHub, GitLab, Bluesky availability
 - `jet_elation--cc0-public-domain-museum-art-hub` — verified CC0 artwork, high-res and archival TIFF URLs, print readiness, aspect ratio, orientation
+- `jet_elation--global-business-day-fx-settlement` - joint business days, T+N settlement date, UTC overlap, ECB FX rates
+- `jet_elation--steam-deck-deals-and-players-hub` - cheap PC game deals, live Steam players, ProtonDB tier, Deck Value Score
+- `jet_elation--multichain-public-rpc-benchmarker` - latency, throughput, and health of public EVM RPC endpoints
 
 ## When to use
 
@@ -44,8 +47,10 @@ On first connection, complete Apify OAuth. No API key is required for OAuth clie
 | earthquakes/floods/cyclones near a site, supplier/port risk | `jet_elation--global-hazard-supply-chain-radar` |
 | startup/product name, domain, npm/PyPI/GitHub availability | `jet_elation--startup-brand-domain-registry-auditor` |
 | public-domain art, CC0 museum image, Met/Cleveland/AIC artwork, print-on-demand source | `jet_elation--cc0-public-domain-museum-art-hub` |
+| joint business days, T+2 settlement, holiday/weekend blockers, business-hour overlap, ECB FX | `jet_elation--global-business-day-fx-settlement` |
+| Steam Deck deals, ProtonDB tier, cheap PC game, live player count | `jet_elation--steam-deck-deals-and-players-hub` |
 
-All six tools are **read-only**.
+All ten tools are **read-only**.
 
 ## Example prompts
 
@@ -61,13 +66,17 @@ Which earthquakes, floods, or cyclones are within 300 km of Tokyo Port and 150 k
 Check whether "veloxpulse" is available as a .com/.io domain, npm package, PyPI package, GitHub org, and Bluesky handle.
 
 Find a public-domain ukiyo-e wave image with a high-resolution JPEG and print-ready metadata.
+
+Calculate T+2 for a USD 1,000 payment that must settle when Japan, the US, and the UK are all open. Show blocking holidays, the UTC overlap, and the ECB conversion to JPY, EUR, and GBP.
+
+Find the best Steam Deck deals under $15 with at least a Gold ProtonDB rating. Return the top 5 by Deck Value Score with current player counts and Steam links.
 ```
 
 ## Pricing
 
-Pay-per-event. Current prices: 3D asset $0.005/record, token $0.01/token, SVG $0.003/icon, hazard $0.01/record, startup name $0.02/candidate, museum artwork $0.005/record. See each Actor page for current pricing.
+Pay-per-event. Current prices: 3D asset $0.005/record, token $0.01/token, SVG $0.003/icon, hazard $0.01/record, startup name $0.02/candidate, museum artwork $0.005/record, business-day/FX row $0.005/record, Steam Deck deal $0.01/record. See each Actor page for current pricing.
 
-Some clients show Actor tools as **destructive** because the hosted Apify MCP server uses a conservative default. These six tools are read-only; approve the specific tool after reviewing its input.
+Some clients show Actor tools as **destructive** because the hosted Apify MCP server uses a conservative default. These nine tools are read-only; approve the specific tool after reviewing its input.
 
 ## More
 

@@ -22,6 +22,7 @@ $actorNames = [ordered]@{
     'WkTl6QuOrsyhg5SAk' = 'SVG Icon Search'
     'ulkew4WlPmODQitIn' = 'Supply Chain Risk Monitor'
     'hIgQkJWFDr2VcNQtF' = 'Startup Name Checker'
+    '6Ur13gjB55mS1vlXY' = 'Business Day & FX Settlement'
 }
 
 $stats = @{}

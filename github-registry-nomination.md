@@ -21,11 +21,11 @@ Name: Jet Elation AI Tools
 Registry name: io.github.Matsuda681/jet-elation-ai-tools
 Registry entry: https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.Matsuda681/jet-elation-ai-tools
 Repository: https://github.com/Matsuda681/jet-elation-ai-tools
-Endpoint: https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor,jet_elation/cc0-public-domain-museum-art-hub
+Endpoint: https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/multichain-public-rpc-benchmarker,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor,jet_elation/cc0-public-domain-museum-art-hub,jet_elation/global-business-day-fx-settlement,jet_elation/steam-deck-deals-and-players-hub,jet_elation/uav-drone-preflight-weather-gps-safety
 Transport: Streamable HTTP
 Authentication: OAuth via Apify
 
-Description: Six Apify Actors for 3D assets, token safety, SVG icons, supply-chain risk, startup names, and CC0 museum art. The server exposes 3D asset search across Poly Haven, ambientCG, and Sketchfab; EVM/Solana token safety checks; SVG icon and brand-logo search; supply-chain hazard alerts; startup name/domain availability checks; and verified CC0 artwork from The Met, Cleveland Museum of Art, and the Art Institute of Chicago.
+Description: Ten Apify Actors for 3D assets, token safety, SVG icons, supply-chain risk, startup names, and CC0 museum art. The server exposes 3D asset search across Poly Haven, ambientCG, and Sketchfab; EVM/Solana token safety checks; SVG icon and brand-logo search; supply-chain hazard alerts; startup name/domain availability checks; and verified CC0 artwork from The Met, Cleveland Museum of Art, and the Art Institute of Chicago.
 
 The server is published in the Official MCP Registry and answers MCP initialize/tools/list. The repository includes README.md, server.json, plugin.json, mcp.json, an MIT license, and setup examples for Claude, Cursor, VS Code, and Cline.
 

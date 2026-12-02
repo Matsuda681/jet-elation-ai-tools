@@ -1,6 +1,6 @@
 # REST API, SDK, and native tool calling
 
-Six read-only Apify Actors, one API token, and the same JSON input whether you use REST, the Apify client, MCP, or a native function call.
+Nine read-only Apify Actors, one API token, and the same JSON input whether you use REST, the Apify client, MCP, or a native function call.
 
 - **Auth:** `Authorization: Bearer $APIFY_TOKEN` (or `?token=$APIFY_TOKEN`)
 - **Base URL:** `https://api.apify.com/v2`
@@ -13,10 +13,13 @@ Six read-only Apify Actors, one API token, and the same JSON input whether you u
 |---|---|---|
 | `search_3d_assets` | `jet_elation/unified-3d-pbr-asset-search` | [openapi.json](https://api.apify.com/v2/acts/jet_elation~unified-3d-pbr-asset-search/builds/default/openapi.json) |
 | `check_token_safety` | `jet_elation/multichain-token-safety-auditor` | [openapi.json](https://api.apify.com/v2/acts/jet_elation~multichain-token-safety-auditor/builds/default/openapi.json) |
+| `benchmark_public_rpc` | `jet_elation/multichain-public-rpc-benchmarker` | [openapi.json](https://api.apify.com/v2/acts/jet_elation~multichain-public-rpc-benchmarker/builds/default/openapi.json) |
 | `search_svg_icons` | `jet_elation/unified-svg-icons-and-brand-logos` | [openapi.json](https://api.apify.com/v2/acts/jet_elation~unified-svg-icons-and-brand-logos/builds/default/openapi.json) |
 | `check_supply_chain_hazards` | `jet_elation/global-hazard-supply-chain-radar` | [openapi.json](https://api.apify.com/v2/acts/jet_elation~global-hazard-supply-chain-radar/builds/default/openapi.json) |
 | `check_startup_names` | `jet_elation/startup-brand-domain-registry-auditor` | [openapi.json](https://api.apify.com/v2/acts/jet_elation~startup-brand-domain-registry-auditor/builds/default/openapi.json) |
 | `search_public_domain_art` | `jet_elation/cc0-public-domain-museum-art-hub` | [openapi.json](https://api.apify.com/v2/acts/jet_elation~cc0-public-domain-museum-art-hub/builds/default/openapi.json) |
+| `calculate_business_days_fx` | `jet_elation/global-business-day-fx-settlement` | [openapi.json](https://api.apify.com/v2/acts/jet_elation~global-business-day-fx-settlement/builds/default/openapi.json) |
+| `search_steam_deck_deals` | `jet_elation/steam-deck-deals-and-players-hub` | [openapi.json](https://api.apify.com/v2/acts/jet_elation~steam-deck-deals-and-players-hub/builds/default/openapi.json) |
 
 Machine-readable native schemas: [native-tools.json](native-tools.json).
 
@@ -26,10 +29,13 @@ Machine-readable native schemas: [native-tools.json](native-tools.json).
 |---|---|---|
 | 3D Asset Search | `query` | `{"query":"wooden chair","assetType":"models","cc0Only":true,"maxResults":5}` |
 | Token Safety | `tokenAddresses` | `{"tokenAddresses":["So11111111111111111111111111111111111111112","0x532f27101965dd16442E59d40670FaF5eBB142E4"]}` |
+| Public RPC Benchmark | none | `{"chainIds":[1,8453,42161],"onlyAlive":true,"checkArchive":true,"includeGasPrice":true,"maxRpcsPerChain":20}` |
 | SVG Icon Search | `query` | `{"query":"stripe","includeReactComponent":true}` |
 | Supply Chain Risk | none | `{"watchLocations":[{"name":"Tokyo Port","lat":35.6329,"lon":139.7753,"radiusKm":300}],"onlyMatchingLocations":true}` |
 | Startup Name Checker | `candidateNames` | `{"candidateNames":["veloxpulse","kurogane-ai"],"tlds":["com","ai","io"]}` |
 | Public Domain Art Search | `query` | `{"query":"ukiyo-e wave","orientation":"portrait","maxResults":10}` |
+| Business Day & FX Settlement | `countryCodes` | `{"countryCodes":["JP","US","GB"],"startDate":"2026-12-24","settlementOffsetDays":2,"targetCurrencies":["JPY","EUR","GBP"]}` |
+| Steam Deck Deals | none | `{"mode":"top_deals","maxPriceUsd":15,"minProtonTier":"gold_plus","maxResults":5}` |
 
 ## Raw REST: synchronous run
 
@@ -128,6 +134,43 @@ const { items: artworks } = await client
   .listItems();
 ```
 
+```js
+const settlementRun = await client
+  .actor("jet_elation/global-business-day-fx-settlement")
+  .call(
+    {
+      countryCodes: ["JP", "US", "GB"],
+      startDate: "2026-12-24",
+      settlementOffsetDays: 2,
+      targetCurrencies: ["JPY", "EUR", "GBP"],
+      amountToConvert: 1000,
+    },
+    { maxTotalChargeUsd: 0.08 },
+  );
+
+const { items: settlementRows } = await client
+  .dataset(settlementRun.defaultDatasetId)
+  .listItems();
+```
+
+```js
+const deckRun = await client
+  .actor("jet_elation/steam-deck-deals-and-players-hub")
+  .call(
+    {
+      mode: "top_deals",
+      maxPriceUsd: 15,
+      minProtonTier: "gold_plus",
+      maxResults: 5,
+    },
+    { maxTotalChargeUsd: 0.10 },
+  );
+
+const { items: deckDeals } = await client
+  .dataset(deckRun.defaultDatasetId)
+  .listItems();
+```
+
 ## Python with `apify-client`
 
 ```bash
@@ -209,10 +252,13 @@ Map the native function name to the Actor and call the REST endpoint. The follow
 const ACTORS = {
   search_3d_assets: "jet_elation~unified-3d-pbr-asset-search",
   check_token_safety: "jet_elation~multichain-token-safety-auditor",
+  benchmark_public_rpc: "jet_elation~multichain-public-rpc-benchmarker",
   search_svg_icons: "jet_elation~unified-svg-icons-and-brand-logos",
   check_supply_chain_hazards: "jet_elation~global-hazard-supply-chain-radar",
   check_startup_names: "jet_elation~startup-brand-domain-registry-auditor",
   search_public_domain_art: "jet_elation~cc0-public-domain-museum-art-hub",
+  calculate_business_days_fx: "jet_elation~global-business-day-fx-settlement",
+  search_steam_deck_deals: "jet_elation~steam-deck-deals-and-players-hub",
 };
 
 export async function runTool(name, args, maxTotalChargeUsd = 0.10) {
@@ -245,7 +291,7 @@ export async function runTool(name, args, maxTotalChargeUsd = 0.10) {
 Use the hosted Apify MCP server if the client supports remote MCP:
 
 ```text
-https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor,jet_elation/cc0-public-domain-museum-art-hub
+https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/multichain-public-rpc-benchmarker,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor,jet_elation/cc0-public-domain-museum-art-hub,jet_elation/global-business-day-fx-settlement,jet_elation/steam-deck-deals-and-players-hub,jet_elation/uav-drone-preflight-weather-gps-safety
 ```
 
 Setup examples for Claude, Cursor, VS Code, Codex CLI, OpenCode, Gemini CLI, and Cline are in [MCP_CLIENTS.md](MCP_CLIENTS.md).
@@ -253,7 +299,7 @@ Setup examples for Claude, Cursor, VS Code, Codex CLI, OpenCode, Gemini CLI, and
 ## Cost control
 
 - Set `maxTotalChargeUsd` on every run; it is the hard ceiling for pay-per-event charges.
-- Limit work with the Actor's own inputs too: `maxResults`, `maxTokens`, `candidateNames`, `onlyMatchingLocations`.
+- Limit work with the Actor's own inputs too: `maxResults`, `maxTokens`, `candidateNames`, `maxRpcsPerChain`, `onlyMatchingLocations`.
 - A zero-result hazard check with `onlyMatchingLocations: true` is free.
 - Fetch the current price from the Actor's `.md` page before the first paid run of a session.
 
