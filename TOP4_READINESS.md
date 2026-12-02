@@ -144,7 +144,7 @@ Ownership is verified. The test profile uses **OAuth 2.0**, so Glama authenticat
 | `multichain-token-safety-auditor` | 1.0.7 |
 | `unified-svg-icons-and-brand-logos` | 1.0.6 |
 | `global-hazard-supply-chain-radar` | 1.0.7 |
-| `startup-brand-domain-registry-auditor` | 1.0.9 |
+| `startup-brand-domain-registry-auditor` | 1.0.10 |
 
 Public repo: latest `main`.
 
