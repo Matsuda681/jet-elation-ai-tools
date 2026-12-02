@@ -22,15 +22,15 @@ Scope: the four highest-priority channels for the five public Jet Elation Actors
   - `get-dataset-items`
   - `get-key-value-store-record`
   - `abort-actor-run`
-- Smoke test: `node mcp/test-mcp.mjs`
+- Smoke test: `node test-mcp.mjs`
 - Official Registry: `io.github.Matsuda681/jet-elation-ai-tools@1.0.1`, active, with the 400x400 PNG icon.
 - LobeHub: `matsuda681-jet-elation-ai-tools@0.25.0`, status **published**, public page HTTP 200.
 
 ### Files
 
-- `mcp/test-mcp.mjs` — dependency-free Streamable HTTP smoke test.
-- `mcp/server.json` — Official Registry manifest, v1.0.1.
-- `mcp/update-lobehub-manifest.mjs` — refreshes the five tool descriptions, sets read-only annotations, and bumps the LobeHub version.
+- `test-mcp.mjs` — dependency-free Streamable HTTP smoke test.
+- `server.json` — Official Registry manifest, v1.0.1.
+- `..\mcp\update-lobehub-manifest.mjs` — maintainer script that refreshes the five tool descriptions, sets read-only annotations, and bumps the LobeHub version.
 - LobeHub manifest in the public repo: `lhm.plugin.json`.
 
 ### Caveat
@@ -62,7 +62,7 @@ The hosted Apify MCP server exposes Actor tools with a conservative `destructive
 ### Verification
 
 ```bash
-node mcp/build-native-tools.mjs --workspace . --out ..\jet-elation-ai-tools\native-tools.json
+node mcp\build-native-tools.mjs --workspace . --out .\public-repo\native-tools.json
 ```
 
 The generated file contains `openai`, `anthropic`, and `mcp` arrays.
@@ -157,19 +157,23 @@ Public repo: latest `main`.
 
 ## Repeatable checks
 
-```bash
+Run from the `Apify` workspace root.
+
+```powershell
 # MCP endpoint
 $env:APIFY_TOKEN = (npx apify-cli auth token).Trim()
-node mcp/test-mcp.mjs
+node .\public-repo\test-mcp.mjs
 
 # Official Registry manifest
+Push-Location .\public-repo
 & "$env:TEMP\mcp-publisher.exe" validate
 & "$env:TEMP\mcp-publisher.exe" publish
+Pop-Location
 
 # LobeHub
 npx @lobehub/market-cli plugin list --output json
-npx @lobehub/market-cli plugin update --dir ..\jet-elation-ai-tools
+npx @lobehub/market-cli plugin update --dir .\public-repo
 
 # Native tool schemas
-node mcp/build-native-tools.mjs --workspace . --out ..\jet-elation-ai-tools\native-tools.json
+node mcp\build-native-tools.mjs --workspace . --out .\public-repo\native-tools.json
 ```

@@ -244,7 +244,7 @@ Directory and registry status:
 - **Cline:** [submission #4302 pending](https://github.com/cline/mcp-marketplace/issues/4302)
 - **mcp.directory:** submitted; queued for review
 - **mcp.so:** submit the remote server URL at https://mcp.so/submit
-- **Glama:** add the server at https://glama.ai/mcp/servers
+- **Glama:** [listed and Healthy](https://glama.ai/mcp/connectors/io.github.Matsuda681/jet-elation-ai-tools)
 - **PulseMCP:** submissions are temporarily paused; use the Official MCP Registry.
 - **Smithery:** its MCP proxy/managed identity shut down on 2026-10-31; skip it.
 

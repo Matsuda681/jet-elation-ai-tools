@@ -4,7 +4,7 @@
  *
  * Usage:
  *   $env:APIFY_TOKEN = (npx apify-cli auth token).Trim()
- *   node mcp/test-mcp.mjs
+ *   node test-mcp.mjs
  *
  * Optional:
  *   $env:MCP_URL = "https://mcp.apify.com?tools=..."
