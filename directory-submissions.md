@@ -25,7 +25,7 @@ Last checked: 2026-12-02.
 
 | Destination | Where to look | Status |
 |---|---|---|
-| **Official MCP Registry** | https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.Matsuda681/jet-elation-ai-tools | ✅ active, **v1.1.0** with 400×400 icon |
+| **Official MCP Registry** | https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.Matsuda681/jet-elation-ai-tools | ✅ active, **v1.3.0** with 400×400 icon |
 | **Glama** | https://glama.ai/mcp/connectors/io.github.Matsuda681/jet-elation-ai-tools | ✅ live, ownership verified, **Healthy**. OAuth 2.0 test profile passed; uptime recovering (4.5% at first check). |
 | **PulseMCP** | https://www.pulsemcp.com/servers?search=jet-elation-ai-tools | ⏳ not listed yet; submissions paused, registry pickup may take time |
 | **mcp.so** | https://mcp.so/servers?q=jet-elation-ai-tools | ⏳ not listed; paid-only $39; account deletion requested |
@@ -37,7 +37,7 @@ Last checked: 2026-12-02.
 | **Cline** | https://github.com/cline/mcp-marketplace/issues/4302 | ⏳ free submission posted 2026-12-01; Cline CLI accepted the server config; pending review |
 | **GitHub MCP Registry** | https://github.com/mcp | ⏳ free but curated; not immediate |
 | **Awesome Remote MCP Servers** | https://github.com/punkpeye/awesome-remote-mcp-servers/pull/6420 | ⏳ PR #6420 open; CI passed; not merged |
-| **LobeHub** | https://lobehub.com/mcp/matsuda681-jet-elation-ai-tools | ✅ **published 0.26.0**; public page HTTP 200 |
+| **LobeHub** | https://lobehub.com/mcp/matsuda681-jet-elation-ai-tools | ✅ **published 0.28.0**; public page HTTP 200 |
 | **Smithery** | https://smithery.ai | closed (MCP proxy shut down 2026-10-31) |
 
 The Official MCP Registry is the canonical source. If the entry is active there, aggregators can pull it. Glama already did. PulseMCP and mcp.so may lag or require manual submission.
@@ -80,10 +80,10 @@ Run `.\check-distribution.ps1` to check these automatically.
 ### Museum art launch (2026-12-02)
 
 - **New Actor:** `cc0-public-domain-museum-art-hub` is public, with pay-per-event pricing at **$0.005 per verified artwork**.
-- **MCP:** Hosted endpoint passed `initialize` + `tools/list` with **14 tools** (6 Actor tools + 4 run/storage tools).
-- **REST/API:** `native-tools.json` regenerated with **6 OpenAI + 6 Anthropic** function schemas; museum OpenAPI returns HTTP 200.
-- **Registry:** Official MCP Registry republished as **1.1.0**; `server.json` validates.
-- **LobeHub:** updated from **0.25.0** to **0.26.0** with the museum tool and `readOnlyHint: true`.
+- **MCP:** Hosted endpoint passed `initialize` + `tools/list` with **14 tools** (10 Actor tools + 4 run/storage tools).
+- **REST/API:** `native-tools.json` regenerated with **10 OpenAI + 10 Anthropic** function schemas; all OpenAPI specs return HTTP 200.
+- **Registry:** Official MCP Registry republished as **1.3.0**; `server.json` validates.
+- **LobeHub:** updated to **0.28.0** with the RPC benchmark, museum, Steam Deck, and drone tools and `readOnlyHint: true`.
 - **Docs:** README, AI_AGENTS, API, MCP_CLIENTS, llms.txt, llms-install, launch kit, and directory copy now describe ten Actors.
 - **Actor build:** `cc0-public-domain-museum-art-hub` build **1.0.5**; live run returned 5/5 CC0 records across the three museums.
 
@@ -291,7 +291,7 @@ https://github.com/punkpeye/awesome-mcp-servers
 Add one line under the most relevant section (Remote or Search):
 
 ```markdown
-- [Jet Elation AI Tools](https://github.com/Matsuda681/jet-elation-ai-tools) - Ten Apify Actors for 3D assets, token safety, SVG icons, supply-chain risk, and startup names.
+- [Jet Elation AI Tools](https://github.com/Matsuda681/jet-elation-ai-tools) - Ten Apify Actors for 3D assets, token safety, EVM RPC benchmarks, SVG icons, supply-chain risk, startup names, CC0 art, FX settlement, Steam Deck deals, and drone flight weather.
 ```
 
 Follow the repository's contribution rules. Some awesome lists require an open-source server implementation; the GitHub repository should contain the docs and `server.json` even if execution is hosted by Apify.

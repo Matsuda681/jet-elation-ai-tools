@@ -18,11 +18,14 @@ if (-not $Token) {
 $actorNames = [ordered]@{
     'fVVXdQQGrxoYwGDpr' = '3D Asset Search'
     'p57SdpDYlNRPZRUCd' = 'Token Safety Checker'
-    'dGLLrfbW1Fde8EY2B' = 'Public Domain Art Search'
+    'sy5OdwUO80RPpBrD0' = 'Public RPC Benchmark'
     'WkTl6QuOrsyhg5SAk' = 'SVG Icon Search'
     'ulkew4WlPmODQitIn' = 'Supply Chain Risk Monitor'
     'hIgQkJWFDr2VcNQtF' = 'Startup Name Checker'
+    'dGLLrfbW1Fde8EY2B' = 'Public Domain Art Search'
     '6Ur13gjB55mS1vlXY' = 'Business Day & FX Settlement'
+    'ZgsHzsENBCEQ9fAP5' = 'Steam Deck Deals'
+    '0IooXFKO5dyIFO8TG' = 'Drone Flight Weather'
 }
 
 $stats = @{}

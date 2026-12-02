@@ -146,6 +146,10 @@ Ownership is verified. The test profile uses **OAuth 2.0**, so Glama authenticat
 | `global-hazard-supply-chain-radar` | 1.0.7 |
 | `startup-brand-domain-registry-auditor` | 1.0.10 |
 | `cc0-public-domain-museum-art-hub` | 1.0.5 |
+| `global-business-day-fx-settlement` | current |
+| `steam-deck-deals-and-players-hub` | current |
+| `multichain-public-rpc-benchmarker` | 1.0.1 |
+| `uav-drone-preflight-weather-gps-safety` | current |
 
 Public repo: latest `main`.
 

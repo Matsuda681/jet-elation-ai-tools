@@ -154,7 +154,8 @@ $actors = @(
     'cc0-public-domain-museum-art-hub',
     'global-business-day-fx-settlement',
     'steam-deck-deals-and-players-hub',
-    'multichain-public-rpc-benchmarker'
+    'multichain-public-rpc-benchmarker',
+    'uav-drone-preflight-weather-gps-safety'
 )
 
 foreach ($actor in $actors) {

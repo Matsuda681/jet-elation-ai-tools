@@ -2,7 +2,7 @@
   "author": "Matsuda681",
   "authorUrl": "https://github.com/Matsuda681",
   "cloudEndpoint": "https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/multichain-public-rpc-benchmarker,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor,jet_elation/cc0-public-domain-museum-art-hub,jet_elation/global-business-day-fx-settlement,jet_elation/steam-deck-deals-and-players-hub,jet_elation/uav-drone-preflight-weather-gps-safety",
-  "description": "Ten Apify Actors for 3D assets, token safety, EVM RPC benchmarks, SVG icons, supply-chain risk, startup names, CC0 museum art, business-day/FX settlement, Steam Deck game deals, and drone flight weather/GPS safety. Read-only, pay-per-event, and callable from Claude, Cursor, Codex, OpenCode, Gemini CLI, and Cline.",
+  "description": "Ten Apify Actors for 3D assets, token safety, EVM RPC benchmarks, SVG icons, supply-chain risk, startup names, CC0 museum art, global business-day/FX settlement, Steam Deck game deals, and drone flight weather/GPS safety. Read-only, pay-per-event, and callable from Claude, Cursor, Codex, OpenCode, Gemini CLI, and Cline.",
   "homepage": "https://github.com/Matsuda681/jet-elation-ai-tools",
   "icon": "https://raw.githubusercontent.com/Matsuda681/jet-elation-ai-tools/main/logo.png",
   "identifier": "matsuda681-jet-elation-ai-tools",
@@ -15,6 +15,10 @@
     {
       "name": "check-token-safety",
       "description": "Check an EVM or Solana token for honeypot, rug pull, mint/freeze authority, LP lock, holder concentration, tax, and liquidity risk."
+    },
+    {
+      "name": "benchmark-public-rpc",
+      "description": "Benchmark public EVM RPC endpoints for latency, ChainID integrity, block lag, gas price, and archive support, then rank the best RPC per chain."
     },
     {
       "name": "get-svg-icon",
@@ -33,16 +37,16 @@
       "description": "Find verified CC0 museum artwork with a preview image, high-resolution image, archival TIFF when available, and print-ready metadata."
     },
     {
-      "name": "calculate-business-days",
-      "description": "Calculate joint business days, the common T+N settlement date, UTC business-hour overlap, and ECB FX rates across countries."
-    },
-    {
       "name": "find-steam-deck-deals",
       "description": "Find cheap PC game deals with live Steam player counts, review scores, and ProtonDB Steam Deck compatibility, ranked by Deck Value Score."
     },
     {
+      "name": "calculate-business-days-fx",
+      "description": "Calculate joint business days, a T+N settlement date, UTC business-hour overlap, and ECB FX conversions for cross-border payments."
+    },
+    {
       "name": "check-drone-flight-weather",
-      "description": "Get hourly GO/CAUTION/NO_GO drone flight safety from Open-Meteo winds at 10/80/120 m, rain, visibility, daylight, and NOAA Kp space weather, plus best continuous GO windows."
+      "description": "Get hourly GO/CAUTION/NO_GO drone flight safety from Open-Meteo winds, rain, visibility, daylight, and NOAA Kp space weather."
     }
   ],
   "resources": [
@@ -6798,6 +6802,12 @@
     "3d",
     "pbr",
     "token-safety",
+    "rpc",
+    "evm",
+    "web3",
+    "latency",
+    "chainid",
+    "archive",
     "svg",
     "icons",
     "supply-chain",
@@ -6807,19 +6817,22 @@
     "museum-art",
     "public-domain",
     "cc0",
-    "business-days",
-    "fx",
     "steam",
     "steam-deck",
     "game-deals",
     "protondb",
+    "business-days",
+    "fx",
+    "settlement",
+    "payments",
+    "treasury",
+    "holidays",
+    "timezone",
     "drone",
     "uav",
     "weather",
-    "space-weather",
-    "gps",
-    "kp-index",
     "flight-safety",
+    "space-weather",
     "ai-agents"
   ],
   "localizations": [
