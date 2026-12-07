@@ -30,7 +30,7 @@ Last checked: 2026-12-02.
 | **Glama** | https://glama.ai/mcp/connectors/io.github.Matsuda681/jet-elation-ai-tools | ✅ live, ownership verified, **Healthy**. OAuth 2.0 test profile passed; uptime recovering (4.5% at first check). |
 | **PulseMCP** | https://www.pulsemcp.com/servers?search=jet-elation-ai-tools | ⏳ not listed yet; submissions paused, registry pickup may take time |
 | **mcp.so** | https://mcp.so/servers?q=jet-elation-ai-tools | ⏳ not listed; paid-only $39; account deletion requested |
-| **Apify MCP** | https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/multichain-public-rpc-benchmarker,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor,jet_elation/cc0-public-domain-museum-art-hub,jet_elation/global-business-day-fx-settlement,jet_elation/steam-deck-deals-and-players-hub,jet_elation/uav-drone-preflight-weather-gps-safety,jet_elation/wcag-design-system-token-generator | ✅ 15 tools with owner auth; WCAG actor is deployed but awaits Apify Store publication (daily quota) |
+| **Apify MCP** | https://mcp.apify.com?tools=jet_elation/unified-3d-pbr-asset-search,jet_elation/multichain-token-safety-auditor,jet_elation/multichain-public-rpc-benchmarker,jet_elation/unified-svg-icons-and-brand-logos,jet_elation/global-hazard-supply-chain-radar,jet_elation/startup-brand-domain-registry-auditor,jet_elation/cc0-public-domain-museum-art-hub,jet_elation/global-business-day-fx-settlement,jet_elation/steam-deck-deals-and-players-hub,jet_elation/uav-drone-preflight-weather-gps-safety,jet_elation/wcag-design-system-token-generator | ✅ all eleven actors live and callable; smoke test passed with 15 tools |
 | **mcpservers.org** | https://mcpservers.org/servers/matsuda681/jet-elation-ai-tools | ✅ **LIVE**; indexed in multiple languages |
 | **mcp.directory** | https://mcp.directory/submit | ⏳ already submitted; duplicate message on 2026-12-01 confirms the repo is queued; listing still 404 |
 | **MCP Market** | https://mcpmarket.com/ | ⏳ free queue not available on the form; $29 paid option only; skipped |
@@ -93,7 +93,7 @@ Run `.\check-distribution.ps1` to check these automatically.
 - **New Actor:** `wcag-design-system-token-generator`, build **1.0.5**, deployed with the `design-system-generated` pay-per-event at **$0.02 per valid design system**.
 - **Platform verification:** mock run and live run both returned a valid 14/14 normal-text audit plus 14/14 large-text/UI checks; Fontsource was live with 2,103 catalog fonts.
 - **MCP:** added to the combined URL and the LobeHub manifest; native tool name `generate_design_system`.
-- **Publication:** Apify's account-wide daily publication quota (5 changes/day) blocked the final `isPublic` flip on the first attempt. The build, SEO title, SEO description, and categories are set; retry publication after the quota resets.
+- **Publication:** The Actor is **live in Apify Store** (HTTP 200) at `https://apify.com/jet_elation/wcag-design-system-token-generator`, with SEO title, SEO description, and categories set. The public 15-tool MCP smoke test passes.
 - **Docs:** README, AI_AGENTS, API, MCP_CLIENTS, llms.txt, llms-install, launch kit, and directory copy now describe eleven Actors.
 
 See `TOP4_READINESS.md` for evidence and repeatable checks.

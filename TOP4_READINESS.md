@@ -37,7 +37,7 @@ Scope: the four highest-priority channels for the eleven public Jet Elation Acto
 
 The hosted Apify MCP server exposes Actor tools with a conservative `destructiveHint`. The eleven Actors are read-only. This is documented in the READMEs and in `AI_AGENTS.md`. A custom MCP server would be required to override the annotation itself.
 
-The owner-auth smoke test lists all 15 tools, including `jet_elation--wcag-design-system-token-generator`. The WCAG Actor is deployed but still private while Apify's 5-per-day publication quota is exhausted; public Store and MCP access will appear after the `isPublic` flip.
+The smoke test lists all 15 tools, including `jet_elation--wcag-design-system-token-generator`. The WCAG Actor is now public in Apify Store (HTTP 200), so the combined MCP URL is callable by external users.
 
 ---
 
